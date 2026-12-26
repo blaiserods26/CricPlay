@@ -1,0 +1,7575 @@
+[
+  {
+    "id": "ruturaj_gaikwad",
+    "name": "Ruturaj Gaikwad",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 89,
+        "plc": 88,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 20,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "rachin_ravindra",
+    "name": "Rachin Ravindra",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 81,
+        "con": 78,
+        "plc": 80,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 64,
+        "ecn": 68,
+        "dth": 52,
+        "var": 65
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "ajinkya_rahane",
+    "name": "Ajinkya Rahane",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 80,
+        "plc": 82,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "daryl_mitchell",
+    "name": "Daryl Mitchell",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 82,
+        "plc": 81,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 60,
+        "ecn": 65,
+        "dth": 58,
+        "var": 62
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "shivam_dube",
+    "name": "Shivam Dube",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 92,
+        "con": 74,
+        "plc": 70,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 58,
+        "ecn": 62,
+        "dth": 50,
+        "var": 56
+      },
+      "fld": 72
+    },
+    "traits": [
+      "SPIN_BASHER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "ravindra_jadeja",
+    "name": "Ravindra Jadeja",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 79,
+        "plc": 77,
+        "clt": 87
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 86,
+        "dth": 74,
+        "var": 80
+      },
+      "fld": 96
+    },
+    "traits": [
+      "CHOKE_ARTIST",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "ms_dhoni",
+    "name": "MS Dhoni",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 82,
+        "plc": 78,
+        "clt": 96
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 94
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "mitchell_santner",
+    "name": "Mitchell Santner",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": true,
+    "set": "SPINNERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 66,
+        "con": 70,
+        "plc": 72,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 87,
+        "dth": 74,
+        "var": 82
+      },
+      "fld": 88
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "shardul_thakur",
+    "name": "Shardul Thakur",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 58,
+        "plc": 60,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 66,
+        "dth": 70,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "deepak_chahar",
+    "name": "Deepak Chahar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 58,
+        "con": 56,
+        "plc": 55,
+        "clt": 65
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 78,
+        "dth": 64,
+        "var": 74
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "mustafizur_rahman",
+    "name": "Mustafizur Rahman",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 30,
+        "plc": 28,
+        "clt": 35
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 80,
+        "dth": 87,
+        "var": 89
+      },
+      "fld": 72
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "tushar_deshpande",
+    "name": "Tushar Deshpande",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 30,
+        "plc": 28,
+        "clt": 35
+      },
+      "bowl": {
+        "wkt": 77,
+        "ecn": 68,
+        "dth": 74,
+        "var": 72
+      },
+      "fld": 70
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "matheesha_pathirana",
+    "name": "Matheesha Pathirana",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 88,
+        "ecn": 82,
+        "dth": 93,
+        "var": 86
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_SPECIALIST",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "sameer_rizvi",
+    "name": "Sameer Rizvi",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 66,
+        "plc": 65,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 32,
+        "ecn": 36,
+        "dth": 25,
+        "var": 34
+      },
+      "fld": 76
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "devon_conway",
+    "name": "Devon Conway",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 79,
+        "con": 88,
+        "plc": 86,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "virat_kohli",
+    "name": "Virat Kohli",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 94,
+        "plc": 93,
+        "clt": 92
+      },
+      "bowl": {
+        "wkt": 18,
+        "ecn": 25,
+        "dth": 12,
+        "var": 18
+      },
+      "fld": 92
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "faf_du_plessis",
+    "name": "Faf du Plessis",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 85,
+        "con": 83,
+        "plc": 82,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 90
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "rajat_patidar",
+    "name": "Rajat Patidar",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 80,
+        "plc": 79,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "glenn_maxwell",
+    "name": "Glenn Maxwell",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 92,
+        "con": 68,
+        "plc": 72,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 76,
+        "dth": 62,
+        "var": 76
+      },
+      "fld": 90
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "cameron_green",
+    "name": "Cameron Green",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 78,
+        "plc": 77,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 74,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 88
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "dinesh_karthik",
+    "name": "Dinesh Karthik",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 77,
+        "plc": 79,
+        "clt": 90
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "UNORTHODOX_360"
+    ]
+  },
+  {
+    "id": "mahipal_lomror",
+    "name": "Mahipal Lomror",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 81,
+        "con": 68,
+        "plc": 69,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 52,
+        "ecn": 58,
+        "dth": 45,
+        "var": 52
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "will_jacks",
+    "name": "Will Jacks",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 74,
+        "plc": 75,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 66,
+        "ecn": 70,
+        "dth": 56,
+        "var": 66
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "anuj_rawat",
+    "name": "Anuj Rawat",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 68,
+        "plc": 70,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "karn_sharma",
+    "name": "Karn Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 46,
+        "plc": 45,
+        "clt": 52
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 72,
+        "dth": 62,
+        "var": 76
+      },
+      "fld": 72
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "mohammed_siraj",
+    "name": "Mohammed Siraj",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 84,
+        "ecn": 77,
+        "dth": 76,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "yash_dayal",
+    "name": "Yash Dayal",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 25,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 75,
+        "dth": 79,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "lockie_ferguson",
+    "name": "Lockie Ferguson",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 28,
+        "con": 30,
+        "plc": 28,
+        "clt": 35
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 71,
+        "dth": 75,
+        "var": 76
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "mayank_dagar",
+    "name": "Mayank Dagar",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 52,
+        "con": 56,
+        "plc": 58,
+        "clt": 55
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 76,
+        "dth": 62,
+        "var": 68
+      },
+      "fld": 82
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "alzarri_joseph",
+    "name": "Alzarri Joseph",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 44,
+        "con": 42,
+        "plc": 40,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 66,
+        "dth": 70,
+        "var": 68
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "rohit_sharma",
+    "name": "Rohit Sharma",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 81,
+        "plc": 82,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 15,
+        "ecn": 22,
+        "dth": 12,
+        "var": 15
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "ishan_kishan",
+    "name": "Ishan Kishan",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 76,
+        "plc": 76,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "suryakumar_yadav",
+    "name": "Suryakumar Yadav",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 85,
+        "plc": 88,
+        "clt": 87
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "tilak_varma",
+    "name": "Tilak Varma",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 84,
+        "plc": 83,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 44,
+        "ecn": 52,
+        "dth": 40,
+        "var": 48
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "hardik_pandya",
+    "name": "Hardik Pandya",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 77,
+        "plc": 76,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 75,
+        "dth": 78,
+        "var": 78
+      },
+      "fld": 88
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "tim_david",
+    "name": "Tim David",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 94,
+        "con": 70,
+        "plc": 66,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 35,
+        "ecn": 42,
+        "dth": 30,
+        "var": 38
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "romario_shepherd",
+    "name": "Romario Shepherd",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 66,
+        "plc": 62,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 73,
+        "ecn": 66,
+        "dth": 70,
+        "var": 72
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "gerald_coetzee",
+    "name": "Gerald Coetzee",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 40,
+        "plc": 38,
+        "clt": 46
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 70,
+        "dth": 74,
+        "var": 72
+      },
+      "fld": 80
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "jasprit_bumrah",
+    "name": "Jasprit Bumrah",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 30,
+        "plc": 28,
+        "clt": 38
+      },
+      "bowl": {
+        "wkt": 95,
+        "ecn": 95,
+        "dth": 97,
+        "var": 94
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_SPECIALIST",
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "akash_madhwal",
+    "name": "Akash Madhwal",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 72,
+        "dth": 80,
+        "var": 72
+      },
+      "fld": 72
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "piyush_chawla",
+    "name": "Piyush Chawla",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 48,
+        "con": 50,
+        "plc": 48,
+        "clt": 56
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 77,
+        "dth": 66,
+        "var": 80
+      },
+      "fld": 70
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "naman_dhir",
+    "name": "Naman Dhir",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 72,
+        "plc": 73,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 54,
+        "ecn": 60,
+        "dth": 46,
+        "var": 56
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "nehal_wadhera",
+    "name": "Nehal Wadhera",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 75,
+        "plc": 76,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "nuwan_thushara",
+    "name": "Nuwan Thushara",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 74,
+        "dth": 83,
+        "var": 78
+      },
+      "fld": 74
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "mohammad_nabi",
+    "name": "Mohammad Nabi",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 74,
+        "plc": 74,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 82,
+        "dth": 68,
+        "var": 78
+      },
+      "fld": 80
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "phil_salt",
+    "name": "Phil Salt",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 91,
+        "con": 78,
+        "plc": 76,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "sunil_narine",
+    "name": "Sunil Narine",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 64,
+        "plc": 62,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 86,
+        "ecn": 92,
+        "dth": 82,
+        "var": 92
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST",
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "angkrish_raghuvanshi",
+    "name": "Angkrish Raghuvanshi",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 78,
+        "plc": 80,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "shreyas_iyer",
+    "name": "Shreyas Iyer",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 81,
+        "con": 84,
+        "plc": 84,
+        "clt": 83
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SPIN_BASHER",
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "venkatesh_iyer",
+    "name": "Venkatesh Iyer",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 78,
+        "plc": 77,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 62,
+        "ecn": 64,
+        "dth": 56,
+        "var": 62
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "rinku_singh",
+    "name": "Rinku Singh",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 82,
+        "plc": 81,
+        "clt": 93
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 88
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "andre_russell",
+    "name": "Andre Russell",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 97,
+        "con": 71,
+        "plc": 66,
+        "clt": 88
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 72,
+        "dth": 81,
+        "var": 80
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DESTROYER",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "ramandeep_singh",
+    "name": "Ramandeep Singh",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 71,
+        "plc": 70,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 60,
+        "ecn": 64,
+        "dth": 58,
+        "var": 60
+      },
+      "fld": 88
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "mitchell_starc",
+    "name": "Mitchell Starc",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 44,
+        "plc": 42,
+        "clt": 52
+      },
+      "bowl": {
+        "wkt": 89,
+        "ecn": 76,
+        "dth": 86,
+        "var": 82
+      },
+      "fld": 80
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "harshit_rana",
+    "name": "Harshit Rana",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 44,
+        "con": 42,
+        "plc": 40,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 74,
+        "dth": 80,
+        "var": 78
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "varun_chakaravarthy",
+    "name": "Varun Chakaravarthy",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 87,
+        "ecn": 86,
+        "dth": 76,
+        "var": 91
+      },
+      "fld": 74
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "suyash_sharma",
+    "name": "Suyash Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 18,
+        "con": 22,
+        "plc": 20,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 77,
+        "ecn": 73,
+        "dth": 64,
+        "var": 80
+      },
+      "fld": 72
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "vaibhav_arora",
+    "name": "Vaibhav Arora",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 25,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 74,
+        "dth": 68,
+        "var": 70
+      },
+      "fld": 72
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "manish_pandey",
+    "name": "Manish Pandey",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 78,
+        "plc": 80,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 88
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "rahmanullah_gurbaz",
+    "name": "Rahmanullah Gurbaz",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 73,
+        "plc": 74,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "yashasvi_jaiswal",
+    "name": "Yashasvi Jaiswal",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 83,
+        "plc": 83,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 14,
+        "ecn": 20,
+        "dth": 10,
+        "var": 14
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "jos_buttler",
+    "name": "Jos Buttler",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 92,
+        "con": 86,
+        "plc": 85,
+        "clt": 89
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "UNORTHODOX_360"
+    ]
+  },
+  {
+    "id": "sanju_samson",
+    "name": "Sanju Samson",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 87,
+        "con": 82,
+        "plc": 82,
+        "clt": 81
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "riyan_parag",
+    "name": "Riyan Parag",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 85,
+        "con": 80,
+        "plc": 80,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 62,
+        "ecn": 68,
+        "dth": 55,
+        "var": 66
+      },
+      "fld": 86
+    },
+    "traits": [
+      "SPIN_BASHER",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "dhruv_jurel",
+    "name": "Dhruv Jurel",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 80,
+        "plc": 81,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "shimron_hetmyer",
+    "name": "Shimron Hetmyer",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 91,
+        "con": 75,
+        "plc": 72,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "ravichandran_ashwin",
+    "name": "Ravichandran Ashwin",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 64,
+        "con": 68,
+        "plc": 70,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 86,
+        "dth": 72,
+        "var": 88
+      },
+      "fld": 74
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "trent_boult",
+    "name": "Trent Boult",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 32,
+        "con": 34,
+        "plc": 32,
+        "clt": 40
+      },
+      "bowl": {
+        "wkt": 88,
+        "ecn": 83,
+        "dth": 78,
+        "var": 80
+      },
+      "fld": 84
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "avesh_khan",
+    "name": "Avesh Khan",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 74,
+        "dth": 80,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "sandeep_sharma",
+    "name": "Sandeep Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 84,
+        "dth": 86,
+        "var": 85
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "yuzvendra_chahal",
+    "name": "Yuzvendra Chahal",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 18,
+        "con": 22,
+        "plc": 20,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 89,
+        "ecn": 80,
+        "dth": 74,
+        "var": 88
+      },
+      "fld": 72
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "rovman_powell",
+    "name": "Rovman Powell",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 91,
+        "con": 68,
+        "plc": 64,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 50,
+        "ecn": 56,
+        "dth": 48,
+        "var": 52
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "nandre_burger",
+    "name": "Nandre Burger",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 74,
+        "dth": 74,
+        "var": 72
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "tanush_kotian",
+    "name": "Tanush Kotian",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 66,
+        "con": 70,
+        "plc": 72,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 76,
+        "dth": 62,
+        "var": 72
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "keshav_maharaj",
+    "name": "Keshav Maharaj",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": true,
+    "set": "SPINNERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 48,
+        "con": 52,
+        "plc": 52,
+        "clt": 58
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 84,
+        "dth": 70,
+        "var": 78
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "travis_head",
+    "name": "Travis Head",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 94,
+        "con": 82,
+        "plc": 81,
+        "clt": 88
+      },
+      "bowl": {
+        "wkt": 46,
+        "ecn": 54,
+        "dth": 40,
+        "var": 50
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "abhishek_sharma",
+    "name": "Abhishek Sharma",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 92,
+        "con": 78,
+        "plc": 78,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 64,
+        "ecn": 70,
+        "dth": 56,
+        "var": 66
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "aiden_markram",
+    "name": "Aiden Markram",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 79,
+        "con": 83,
+        "plc": 84,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 64,
+        "ecn": 72,
+        "dth": 58,
+        "var": 66
+      },
+      "fld": 90
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "heinrich_klaasen",
+    "name": "Heinrich Klaasen",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 95,
+        "con": 84,
+        "plc": 80,
+        "clt": 90
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SPIN_BASHER",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "nitish_kumar_reddy",
+    "name": "Nitish Kumar Reddy",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 79,
+        "plc": 78,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 72,
+        "dth": 68,
+        "var": 72
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "abdul_samad",
+    "name": "Abdul Samad",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 66,
+        "plc": 65,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 42,
+        "ecn": 48,
+        "dth": 36,
+        "var": 46
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "shahbaz_ahmed",
+    "name": "Shahbaz Ahmed",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 72,
+        "plc": 74,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 73,
+        "ecn": 77,
+        "dth": 65,
+        "var": 74
+      },
+      "fld": 82
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "pat_cummins",
+    "name": "Pat Cummins",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 66,
+        "plc": 64,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 86,
+        "ecn": 83,
+        "dth": 84,
+        "var": 84
+      },
+      "fld": 84
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "bhuvneshwar_kumar",
+    "name": "Bhuvneshwar Kumar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 44,
+        "con": 50,
+        "plc": 48,
+        "clt": 56
+      },
+      "bowl": {
+        "wkt": 83,
+        "ecn": 85,
+        "dth": 82,
+        "var": 84
+      },
+      "fld": 78
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "jaydev_unadkat",
+    "name": "Jaydev Unadkat",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 36,
+        "con": 40,
+        "plc": 38,
+        "clt": 44
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 73,
+        "dth": 76,
+        "var": 80
+      },
+      "fld": 74
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "t_natarajan",
+    "name": "T Natarajan",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 18,
+        "con": 22,
+        "plc": 20,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 83,
+        "ecn": 80,
+        "dth": 90,
+        "var": 82
+      },
+      "fld": 72
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "mayank_markande",
+    "name": "Mayank Markande",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 28,
+        "con": 32,
+        "plc": 30,
+        "clt": 36
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 74,
+        "dth": 64,
+        "var": 78
+      },
+      "fld": 74
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "umran_malik",
+    "name": "Umran Malik",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 64,
+        "dth": 66,
+        "var": 66
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "glenn_phillips",
+    "name": "Glenn Phillips",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": true,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 77,
+        "plc": 76,
+        "clt": 84
+      },
+      "bowl": {
+        "wkt": 66,
+        "ecn": 72,
+        "dth": 58,
+        "var": 68
+      },
+      "fld": 96
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "washington_sundar",
+    "name": "Washington Sundar",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 72,
+        "con": 76,
+        "plc": 78,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 85,
+        "dth": 70,
+        "var": 78
+      },
+      "fld": 80
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "prithvi_shaw",
+    "name": "Prithvi Shaw",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 70,
+        "plc": 72,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 74
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "jake_fraser_mcgurk",
+    "name": "Jake Fraser-McGurk",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 93,
+        "con": 66,
+        "plc": 68,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 86
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "abishek_porel",
+    "name": "Abishek Porel",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 81,
+        "con": 74,
+        "plc": 76,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "shai_hope",
+    "name": "Shai Hope",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 82,
+        "plc": 83,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "rishabh_pant",
+    "name": "Rishabh Pant",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 81,
+        "plc": 80,
+        "clt": 88
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "tristan_stubbs",
+    "name": "Tristan Stubbs",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": true,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 91,
+        "con": 79,
+        "plc": 78,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 52,
+        "ecn": 58,
+        "dth": 46,
+        "var": 56
+      },
+      "fld": 88
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "UNORTHODOX_360"
+    ]
+  },
+  {
+    "id": "axar_patel",
+    "name": "Axar Patel",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 80,
+        "plc": 79,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 88,
+        "dth": 76,
+        "var": 82
+      },
+      "fld": 88
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "kuldeep_yadav",
+    "name": "Kuldeep Yadav",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_WRIST",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 34,
+        "con": 40,
+        "plc": 38,
+        "clt": 44
+      },
+      "bowl": {
+        "wkt": 89,
+        "ecn": 84,
+        "dth": 74,
+        "var": 92
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER",
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "khaleel_ahmed",
+    "name": "Khaleel Ahmed",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 18,
+        "con": 22,
+        "plc": 20,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 77,
+        "dth": 75,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "mukesh_kumar",
+    "name": "Mukesh Kumar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 76,
+        "dth": 83,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "ishant_sharma",
+    "name": "Ishant Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 77,
+        "ecn": 78,
+        "dth": 72,
+        "var": 74
+      },
+      "fld": 70
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "anrich_nortje",
+    "name": "Anrich Nortje",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 73,
+        "dth": 78,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "jhye_richardson",
+    "name": "Jhye Richardson",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 44,
+        "con": 46,
+        "plc": 44,
+        "clt": 50
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 76,
+        "dth": 78,
+        "var": 76
+      },
+      "fld": 80
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "lalit_yadav",
+    "name": "Lalit Yadav",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 68,
+        "plc": 70,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 66,
+        "ecn": 72,
+        "dth": 60,
+        "var": 68
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "kumar_kushagra",
+    "name": "Kumar Kushagra",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 77,
+        "con": 70,
+        "plc": 72,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "shikhar_dhawan",
+    "name": "Shikhar Dhawan",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 86,
+        "plc": 86,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "jonny_bairstow",
+    "name": "Jonny Bairstow",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 78,
+        "plc": 77,
+        "clt": 81
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "prabhsimran_singh",
+    "name": "Prabhsimran Singh",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 73,
+        "plc": 74,
+        "clt": 75
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "sam_curran",
+    "name": "Sam Curran",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 76,
+        "plc": 76,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 78,
+        "dth": 84,
+        "var": 83
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DEATH_SPECIALIST",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "jitesh_sharma",
+    "name": "Jitesh Sharma",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 73,
+        "plc": 72,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "liam_livingstone",
+    "name": "Liam Livingstone",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 94,
+        "con": 70,
+        "plc": 68,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 72,
+        "dth": 62,
+        "var": 78
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DESTROYER",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "shashank_singh",
+    "name": "Shashank Singh",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 80,
+        "plc": 79,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 48,
+        "ecn": 54,
+        "dth": 44,
+        "var": 50
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "ashutosh_sharma",
+    "name": "Ashutosh Sharma",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 72,
+        "plc": 71,
+        "clt": 84
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "UNORTHODOX_360"
+    ]
+  },
+  {
+    "id": "harpreet_brar",
+    "name": "Harpreet Brar",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 64,
+        "con": 66,
+        "plc": 68,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 84,
+        "dth": 70,
+        "var": 76
+      },
+      "fld": 80
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "harshal_patel",
+    "name": "Harshal Patel",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 54,
+        "con": 52,
+        "plc": 50,
+        "clt": 60
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 72,
+        "dth": 84,
+        "var": 90
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "kagiso_rabada",
+    "name": "Kagiso Rabada",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 40,
+        "con": 42,
+        "plc": 40,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 88,
+        "ecn": 80,
+        "dth": 83,
+        "var": 80
+      },
+      "fld": 82
+    },
+    "traits": [
+      "EXPRESS_PACE",
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "arshdeep_singh",
+    "name": "Arshdeep Singh",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 86,
+        "ecn": 81,
+        "dth": 89,
+        "var": 84
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "rahul_chahar",
+    "name": "Rahul Chahar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 36,
+        "con": 40,
+        "plc": 38,
+        "clt": 44
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 77,
+        "dth": 66,
+        "var": 80
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "nathan_ellis",
+    "name": "Nathan Ellis",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 32,
+        "con": 36,
+        "plc": 34,
+        "clt": 42
+      },
+      "bowl": {
+        "wkt": 83,
+        "ecn": 82,
+        "dth": 88,
+        "var": 88
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "vidwath_kaverappa",
+    "name": "Vidwath Kaverappa",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 75,
+        "dth": 68,
+        "var": 72
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "shubman_gill",
+    "name": "Shubman Gill",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 90,
+        "plc": 90,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "sai_sudharsan",
+    "name": "Sai Sudharsan",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 79,
+        "con": 89,
+        "plc": 89,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "kane_williamson",
+    "name": "Kane Williamson",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 88,
+        "plc": 90,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 28,
+        "ecn": 36,
+        "dth": 24,
+        "var": 32
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "sharath_br",
+    "name": "Sharath BR",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 70,
+        "plc": 72,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "vijay_shankar",
+    "name": "Vijay Shankar",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 75,
+        "plc": 76,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 62,
+        "ecn": 66,
+        "dth": 58,
+        "var": 62
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "rahul_tewatia",
+    "name": "Rahul Tewatia",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 75,
+        "plc": 74,
+        "clt": 92
+      },
+      "bowl": {
+        "wkt": 68,
+        "ecn": 72,
+        "dth": 60,
+        "var": 72
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "rashid_khan",
+    "name": "Rashid Khan",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 68,
+        "plc": 66,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 92,
+        "ecn": 93,
+        "dth": 86,
+        "var": 95
+      },
+      "fld": 88
+    },
+    "traits": [
+      "CHOKE_ARTIST",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "umesh_yadav",
+    "name": "Umesh Yadav",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 44,
+        "con": 40,
+        "plc": 38,
+        "clt": 46
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 72,
+        "dth": 66,
+        "var": 70
+      },
+      "fld": 72
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "spencer_johnson",
+    "name": "Spencer Johnson",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 74,
+        "dth": 76,
+        "var": 74
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "mohit_sharma",
+    "name": "Mohit Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 79,
+        "dth": 86,
+        "var": 89
+      },
+      "fld": 74
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "noor_ahmad",
+    "name": "Noor Ahmad",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_WRIST",
+    "isWK": false,
+    "overseas": true,
+    "set": "SPINNERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 84,
+        "dth": 74,
+        "var": 89
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "darshan_nalkande",
+    "name": "Darshan Nalkande",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 34,
+        "con": 38,
+        "plc": 36,
+        "clt": 40
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 70,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "david_miller",
+    "name": "David Miller",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 83,
+        "plc": 81,
+        "clt": 90
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 90
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "shahrukh_khan",
+    "name": "Shahrukh Khan",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 87,
+        "con": 70,
+        "plc": 68,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 46,
+        "ecn": 52,
+        "dth": 40,
+        "var": 48
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "sai_kishore",
+    "name": "Sai Kishore",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 38,
+        "con": 42,
+        "plc": 40,
+        "clt": 46
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 83,
+        "dth": 70,
+        "var": 78
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "kl_rahul",
+    "name": "KL Rahul",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 89,
+        "plc": 89,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "quinton_de_kock",
+    "name": "Quinton de Kock",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 87,
+        "con": 82,
+        "plc": 82,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "devdutt_padikkal",
+    "name": "Devdutt Padikkal",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 77,
+        "con": 78,
+        "plc": 80,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "marcus_stoinis",
+    "name": "Marcus Stoinis",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 77,
+        "plc": 76,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 73,
+        "dth": 74,
+        "var": 76
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DESTROYER",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "nicholas_pooran",
+    "name": "Nicholas Pooran",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 95,
+        "con": 81,
+        "plc": 78,
+        "clt": 89
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "DESTROYER",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "ayush_badoni",
+    "name": "Ayush Badoni",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 79,
+        "con": 78,
+        "plc": 80,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 46,
+        "ecn": 52,
+        "dth": 42,
+        "var": 48
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "krunal_pandya",
+    "name": "Krunal Pandya",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 75,
+        "plc": 76,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 85,
+        "dth": 72,
+        "var": 78
+      },
+      "fld": 84
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "ravi_bishnoi",
+    "name": "Ravi Bishnoi",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 83,
+        "dth": 74,
+        "var": 88
+      },
+      "fld": 86
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "yash_thakur",
+    "name": "Yash Thakur",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 73,
+        "dth": 80,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "naveen_ul_haq",
+    "name": "Naveen-ul-Haq",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 79,
+        "dth": 85,
+        "var": 87
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "mayank_yadav",
+    "name": "Mayank Yadav",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 86,
+        "ecn": 78,
+        "dth": 80,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "amit_mishra",
+    "name": "Amit Mishra",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 34,
+        "con": 38,
+        "plc": 36,
+        "clt": 42
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 77,
+        "dth": 66,
+        "var": 82
+      },
+      "fld": 68
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "mohsin_khan",
+    "name": "Mohsin Khan",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 80,
+        "dth": 82,
+        "var": 78
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "shamar_joseph",
+    "name": "Shamar Joseph",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 28,
+        "con": 30,
+        "plc": 28,
+        "clt": 36
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 70,
+        "dth": 72,
+        "var": 72
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "arshad_khan",
+    "name": "Arshad Khan",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 62,
+        "plc": 62,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 70,
+        "dth": 70,
+        "var": 70
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "chris_gayle",
+    "name": "Chris Gayle",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 99,
+        "con": 76,
+        "plc": 64,
+        "clt": 86
+      },
+      "bowl": {
+        "wkt": 42,
+        "ecn": 54,
+        "dth": 30,
+        "var": 48
+      },
+      "fld": 68
+    },
+    "traits": [
+      "DESTROYER",
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "ab_de_villiers",
+    "name": "AB de Villiers",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 96,
+        "con": 91,
+        "plc": 92,
+        "clt": 95
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 94
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "dewald_brevis",
+    "name": "Dewald Brevis",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 90,
+        "con": 74,
+        "plc": 74,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 46,
+        "ecn": 52,
+        "dth": 40,
+        "var": 48
+      },
+      "fld": 84
+    },
+    "traits": [
+      "DESTROYER",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "ayush_mhatre",
+    "name": "Ayush Mhatre",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 76,
+        "plc": 77,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "urvil_patel",
+    "name": "Urvil Patel",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 85,
+        "con": 72,
+        "plc": 73,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "sarfaraz_khan",
+    "name": "Sarfaraz Khan",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 82,
+        "plc": 83,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 74
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "aman_hakim_khan",
+    "name": "Aman Hakim Khan",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 68,
+        "plc": 68,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 64,
+        "ecn": 68,
+        "dth": 62,
+        "var": 64
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "anshul_kamboj",
+    "name": "Anshul Kamboj",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 48,
+        "con": 50,
+        "plc": 48,
+        "clt": 54
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 78,
+        "dth": 74,
+        "var": 74
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "ramakrishna_ghosh",
+    "name": "Ramakrishna Ghosh",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 72,
+        "con": 68,
+        "plc": 68,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 68,
+        "ecn": 70,
+        "dth": 64,
+        "var": 66
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "jamie_overton",
+    "name": "Jamie Overton",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 68,
+        "plc": 66,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 71,
+        "dth": 74,
+        "var": 72
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DESTROYER",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "shreyas_gopal",
+    "name": "Shreyas Gopal",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 52,
+        "con": 54,
+        "plc": 54,
+        "clt": 58
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 78,
+        "dth": 66,
+        "var": 80
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "prashant_veer",
+    "name": "Prashant Veer",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 74,
+        "plc": 75,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 78,
+        "dth": 68,
+        "var": 74
+      },
+      "fld": 82
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "matthew_short",
+    "name": "Matthew Short",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 76,
+        "plc": 76,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 68,
+        "ecn": 74,
+        "dth": 60,
+        "var": 70
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "zak_foulkes",
+    "name": "Zak Foulkes",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 72,
+        "con": 68,
+        "plc": 68,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 77,
+        "ecn": 75,
+        "dth": 72,
+        "var": 74
+      },
+      "fld": 80
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "kartik_sharma",
+    "name": "Kartik Sharma",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 75,
+        "plc": 75,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "mukesh_choudhary",
+    "name": "Mukesh Choudhary",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 75,
+        "dth": 72,
+        "var": 74
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "gurjapneet_singh",
+    "name": "Gurjapneet Singh",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 74,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "ryan_rickelton",
+    "name": "Ryan Rickelton",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 80,
+        "plc": 80,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "robin_minz",
+    "name": "Robin Minz",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 70,
+        "plc": 70,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "sherfane_rutherford",
+    "name": "Sherfane Rutherford",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 74,
+        "plc": 72,
+        "clt": 82
+      },
+      "bowl": {
+        "wkt": 48,
+        "ecn": 54,
+        "dth": 46,
+        "var": 50
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DEATH_FINISHER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "danish_malewar",
+    "name": "Danish Malewar",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 76,
+        "plc": 77,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "mayank_rawat",
+    "name": "Mayank Rawat",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 70,
+        "plc": 70,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 64,
+        "ecn": 68,
+        "dth": 58,
+        "var": 66
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "corbin_bosch",
+    "name": "Corbin Bosch",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 72,
+        "plc": 72,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 76,
+        "dth": 76,
+        "var": 76
+      },
+      "fld": 82
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "raj_bawa",
+    "name": "Raj Bawa",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 70,
+        "plc": 70,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 72,
+        "dth": 66,
+        "var": 68
+      },
+      "fld": 80
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "atharva_ankolekar",
+    "name": "Atharva Ankolekar",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 68,
+        "plc": 70,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 76,
+        "dth": 64,
+        "var": 72
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "allah_ghazanfar",
+    "name": "Allah Ghazanfar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "SPINNERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 30,
+        "plc": 28,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 84,
+        "dth": 74,
+        "var": 90
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "ashwani_kumar",
+    "name": "Ashwani Kumar",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 74,
+        "dth": 76,
+        "var": 74
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "raghu_sharma",
+    "name": "Raghu Sharma",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 74,
+        "dth": 64,
+        "var": 76
+      },
+      "fld": 72
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "mohammad_izhar",
+    "name": "Mohammad Izhar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 72,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 72
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "jordan_cox",
+    "name": "Jordan Cox",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 78,
+        "plc": 79,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "UNORTHODOX_360"
+    ]
+  },
+  {
+    "id": "vihaan_malhotra",
+    "name": "Vihaan Malhotra",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 75,
+        "plc": 76,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "jacob_bethell",
+    "name": "Jacob Bethell",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 76,
+        "plc": 78,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 74,
+        "dth": 62,
+        "var": 72
+      },
+      "fld": 86
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "swapnil_singh",
+    "name": "Swapnil Singh",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 64,
+        "con": 66,
+        "plc": 68,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 80,
+        "dth": 68,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "kanishk_chouhan",
+    "name": "Kanishk Chouhan",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 68,
+        "plc": 68,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 68,
+        "ecn": 72,
+        "dth": 60,
+        "var": 68
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "satvik_deswal",
+    "name": "Satvik Deswal",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 68,
+        "plc": 68,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 68,
+        "ecn": 70,
+        "dth": 64,
+        "var": 66
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "manvanth_kumar",
+    "name": "Manvanth Kumar",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 66,
+        "plc": 66,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 72,
+        "dth": 68,
+        "var": 70
+      },
+      "fld": 78
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "josh_hazlewood",
+    "name": "Josh Hazlewood",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 24,
+        "con": 28,
+        "plc": 26,
+        "clt": 34
+      },
+      "bowl": {
+        "wkt": 89,
+        "ecn": 91,
+        "dth": 88,
+        "var": 84
+      },
+      "fld": 80
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "jacob_duffy",
+    "name": "Jacob Duffy",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 78,
+        "dth": 76,
+        "var": 76
+      },
+      "fld": 78
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "rasikh_salam",
+    "name": "Rasikh Salam",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 76,
+        "dth": 84,
+        "var": 82
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "mangesh_yadav",
+    "name": "Mangesh Yadav",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 73,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "vicky_ostwal",
+    "name": "Vicky Ostwal",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 36,
+        "con": 40,
+        "plc": 40,
+        "clt": 44
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 78,
+        "dth": 66,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "abhinandan_singh",
+    "name": "Abhinandan Singh",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 72,
+        "dth": 70,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "finn_allen",
+    "name": "Finn Allen",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 92,
+        "con": 70,
+        "plc": 70,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "tim_seifert",
+    "name": "Tim Seifert",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 85,
+        "con": 76,
+        "plc": 76,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "rahul_tripathi",
+    "name": "Rahul Tripathi",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 77,
+        "plc": 79,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "sarthak_ranjan",
+    "name": "Sarthak Ranjan",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 72,
+        "plc": 74,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 76
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "daksh_kamra",
+    "name": "Daksh Kamra",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 75,
+        "con": 72,
+        "plc": 73,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "anukul_roy",
+    "name": "Anukul Roy",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 70,
+        "plc": 70,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 73,
+        "ecn": 78,
+        "dth": 66,
+        "var": 74
+      },
+      "fld": 88
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "kartik_tyagi",
+    "name": "Kartik Tyagi",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 72,
+        "dth": 78,
+        "var": 74
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "prashant_solanki",
+    "name": "Prashant Solanki",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 74,
+        "dth": 64,
+        "var": 76
+      },
+      "fld": 74
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "akash_deep",
+    "name": "Akash Deep",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 40,
+        "con": 42,
+        "plc": 40,
+        "clt": 46
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 78,
+        "dth": 76,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "vaibhav_sooryavanshi",
+    "name": "Vaibhav Sooryavanshi",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 89,
+        "con": 72,
+        "plc": 74,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "shubham_dubey",
+    "name": "Shubham Dubey",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 72,
+        "plc": 72,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "lhuan_dre_pretorius",
+    "name": "Lhuan-dre Pretorius",
+    "role": "WK",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 85,
+        "con": 76,
+        "plc": 76,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "donovan_ferreira",
+    "name": "Donovan Ferreira",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 70,
+        "plc": 70,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 58,
+        "ecn": 64,
+        "dth": 52,
+        "var": 60
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DESTROYER",
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "mayank_agarwal",
+    "name": "Mayank Agarwal",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 79,
+        "con": 80,
+        "plc": 82,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "dasun_shanaka",
+    "name": "Dasun Shanaka",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 73,
+        "plc": 74,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 72,
+        "dth": 70,
+        "var": 74
+      },
+      "fld": 82
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "yudhvir_singh_charak",
+    "name": "Yudhvir Singh Charak",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 62,
+        "con": 58,
+        "plc": 58,
+        "clt": 64
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 72,
+        "dth": 70,
+        "var": 70
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "jofra_archer",
+    "name": "Jofra Archer",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 56,
+        "con": 52,
+        "plc": 50,
+        "clt": 62
+      },
+      "bowl": {
+        "wkt": 90,
+        "ecn": 86,
+        "dth": 89,
+        "var": 84
+      },
+      "fld": 84
+    },
+    "traits": [
+      "EXPRESS_PACE",
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "kwena_maphaka",
+    "name": "Kwena Maphaka",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 80,
+        "ecn": 72,
+        "dth": 74,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "emanjot_chahal",
+    "name": "Emanjot Chahal",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 73,
+        "ecn": 72,
+        "dth": 70,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "aniket_verma",
+    "name": "Aniket Verma",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 86,
+        "con": 72,
+        "plc": 72,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DESTROYER",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "r_smaran",
+    "name": "R Smaran",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 76,
+        "plc": 78,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "salil_arora",
+    "name": "Salil Arora",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 72,
+        "plc": 73,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "kamindu_mendis",
+    "name": "Kamindu Mendis",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 81,
+        "plc": 82,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 76,
+        "dth": 64,
+        "var": 78
+      },
+      "fld": 84
+    },
+    "traits": [
+      "SHEET_ANCHOR",
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "harsh_dubey",
+    "name": "Harsh Dubey",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 70,
+        "plc": 70,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 78,
+        "dth": 66,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "shivam_mavi",
+    "name": "Shivam Mavi",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 44,
+        "plc": 42,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 78,
+        "ecn": 74,
+        "dth": 74,
+        "var": 74
+      },
+      "fld": 78
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "jack_edwards",
+    "name": "Jack Edwards",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 74,
+        "plc": 74,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 72,
+        "dth": 68,
+        "var": 70
+      },
+      "fld": 82
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "shivang_kumar",
+    "name": "Shivang Kumar",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 68,
+        "plc": 68,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 74,
+        "dth": 62,
+        "var": 70
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "omkar_tarmale",
+    "name": "Omkar Tarmale",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 66,
+        "plc": 66,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 70,
+        "dth": 66,
+        "var": 68
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "brydon_carse",
+    "name": "Brydon Carse",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 62,
+        "con": 60,
+        "plc": 58,
+        "clt": 66
+      },
+      "bowl": {
+        "wkt": 83,
+        "ecn": 77,
+        "dth": 80,
+        "var": 78
+      },
+      "fld": 82
+    },
+    "traits": [
+      "EXPRESS_PACE",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "eshan_malinga",
+    "name": "Eshan Malinga",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 77,
+        "dth": 85,
+        "var": 80
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "zeeshan_ansari",
+    "name": "Zeeshan Ansari",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 77,
+        "ecn": 75,
+        "dth": 66,
+        "var": 80
+      },
+      "fld": 74
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "sakib_hussain",
+    "name": "Sakib Hussain",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 26
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 71,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "amit_kumar",
+    "name": "Amit Kumar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 74,
+        "dth": 64,
+        "var": 74
+      },
+      "fld": 74
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "karun_nair",
+    "name": "Karun Nair",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 81,
+        "con": 84,
+        "plc": 85,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 82
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "nitish_rana",
+    "name": "Nitish Rana",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 84,
+        "con": 79,
+        "plc": 80,
+        "clt": 79
+      },
+      "bowl": {
+        "wkt": 56,
+        "ecn": 62,
+        "dth": 48,
+        "var": 60
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "vipraj_nigam",
+    "name": "Vipraj Nigam",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 72,
+        "plc": 72,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 78,
+        "dth": 70,
+        "var": 82
+      },
+      "fld": 80
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "madhav_tiwari",
+    "name": "Madhav Tiwari",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 70,
+        "con": 68,
+        "plc": 68,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 72,
+        "dth": 66,
+        "var": 68
+      },
+      "fld": 76
+    },
+    "traits": [
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "tripurana_vijay",
+    "name": "Tripurana Vijay",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 68,
+        "plc": 70,
+        "clt": 68
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 74,
+        "dth": 62,
+        "var": 70
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "ajay_mandal",
+    "name": "Ajay Mandal",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 68,
+        "con": 68,
+        "plc": 70,
+        "clt": 70
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 76,
+        "dth": 64,
+        "var": 72
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "dushmantha_chameera",
+    "name": "Dushmantha Chameera",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 76,
+        "dth": 78,
+        "var": 76
+      },
+      "fld": 78
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "auqib_dar",
+    "name": "Auqib Dar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 30,
+        "con": 34,
+        "plc": 32,
+        "clt": 38
+      },
+      "bowl": {
+        "wkt": 81,
+        "ecn": 78,
+        "dth": 78,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "priyansh_arya",
+    "name": "Priyansh Arya",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BATTERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 75,
+        "plc": 76,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 12,
+        "ecn": 18,
+        "dth": 10,
+        "var": 12
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "azmatullah_omarzai",
+    "name": "Azmatullah Omarzai",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1.5,
+    "stats": {
+      "bat": {
+        "pwr": 80,
+        "con": 77,
+        "plc": 77,
+        "clt": 80
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 78,
+        "dth": 76,
+        "var": 76
+      },
+      "fld": 82
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "suryansh_shedge",
+    "name": "Suryansh Shedge",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 70,
+        "plc": 70,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 70,
+        "dth": 68,
+        "var": 68
+      },
+      "fld": 80
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "mitchell_owen",
+    "name": "Mitchell Owen",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "ALL_ROUNDERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 88,
+        "con": 72,
+        "plc": 72,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 70,
+        "dth": 68,
+        "var": 70
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "pyla_avinash",
+    "name": "Pyla Avinash",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 72,
+        "plc": 73,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "harnoor_pannu",
+    "name": "Harnoor Pannu",
+    "role": "BAT",
+    "hand": "LHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 75,
+        "con": 76,
+        "plc": 78,
+        "clt": 72
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "musheer_khan",
+    "name": "Musheer Khan",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 76,
+        "con": 78,
+        "plc": 78,
+        "clt": 76
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 74,
+        "dth": 62,
+        "var": 70
+      },
+      "fld": 80
+    },
+    "traits": [
+      "SHEET_ANCHOR"
+    ]
+  },
+  {
+    "id": "vishnu_vinod",
+    "name": "Vishnu Vinod",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 82,
+        "con": 72,
+        "plc": 72,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "xavier_bartlett",
+    "name": "Xavier Bartlett",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "PACERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 44,
+        "plc": 42,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 80,
+        "dth": 78,
+        "var": 78
+      },
+      "fld": 80
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "vyshak_vijaykumar",
+    "name": "Vyshak Vijaykumar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 26,
+        "con": 28,
+        "plc": 26,
+        "clt": 32
+      },
+      "bowl": {
+        "wkt": 79,
+        "ecn": 77,
+        "dth": 81,
+        "var": 82
+      },
+      "fld": 76
+    },
+    "traits": [
+      "DEATH_SPECIALIST"
+    ]
+  },
+  {
+    "id": "nishant_sindhu",
+    "name": "Nishant Sindhu",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 74,
+        "con": 74,
+        "plc": 75,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 72,
+        "ecn": 76,
+        "dth": 64,
+        "var": 72
+      },
+      "fld": 80
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "manav_suthar",
+    "name": "Manav Suthar",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 42,
+        "con": 46,
+        "plc": 46,
+        "clt": 48
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 80,
+        "dth": 68,
+        "var": 76
+      },
+      "fld": 78
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "jayant_yadav",
+    "name": "Jayant Yadav",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "OFF_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 56,
+        "con": 62,
+        "plc": 64,
+        "clt": 62
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 82,
+        "dth": 68,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "prasidh_krishna",
+    "name": "Prasidh Krishna",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "PACERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 85,
+        "ecn": 81,
+        "dth": 82,
+        "var": 78
+      },
+      "fld": 76
+    },
+    "traits": [
+      "EXPRESS_PACE",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "gurnoor_brar",
+    "name": "Gurnoor Brar",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 72,
+        "dth": 72,
+        "var": 70
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "mitchell_marsh",
+    "name": "Mitchell Marsh",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": true,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 91,
+        "con": 80,
+        "plc": 79,
+        "clt": 85
+      },
+      "bowl": {
+        "wkt": 75,
+        "ecn": 74,
+        "dth": 72,
+        "var": 74
+      },
+      "fld": 84
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER",
+      "DESTROYER"
+    ]
+  },
+  {
+    "id": "josh_inglis",
+    "name": "Josh Inglis",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 87,
+        "con": 82,
+        "plc": 83,
+        "clt": 84
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 86
+    },
+    "traits": [
+      "UNORTHODOX_360",
+      "SPIN_BASHER"
+    ]
+  },
+  {
+    "id": "matthew_breetzke",
+    "name": "Matthew Breetzke",
+    "role": "WK",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": true,
+    "overseas": true,
+    "set": "WICKETKEEPERS",
+    "basePriceCr": 1,
+    "stats": {
+      "bat": {
+        "pwr": 83,
+        "con": 79,
+        "plc": 80,
+        "clt": 78
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 82
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "himmat_singh",
+    "name": "Himmat Singh",
+    "role": "BAT",
+    "hand": "RHB",
+    "bowlStyle": "NONE",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 74,
+        "plc": 75,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 10,
+        "ecn": 15,
+        "dth": 10,
+        "var": 10
+      },
+      "fld": 78
+    },
+    "traits": [
+      "DEATH_FINISHER"
+    ]
+  },
+  {
+    "id": "arshin_kulkarni",
+    "name": "Arshin Kulkarni",
+    "role": "AR",
+    "hand": "RHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 78,
+        "con": 72,
+        "plc": 73,
+        "clt": 74
+      },
+      "bowl": {
+        "wkt": 70,
+        "ecn": 72,
+        "dth": 66,
+        "var": 68
+      },
+      "fld": 80
+    },
+    "traits": [
+      "POWERPLAY_ENFORCER"
+    ]
+  },
+  {
+    "id": "mohammed_shami",
+    "name": "Mohammed Shami",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "MARQUEE",
+    "basePriceCr": 2,
+    "stats": {
+      "bat": {
+        "pwr": 28,
+        "con": 30,
+        "plc": 28,
+        "clt": 36
+      },
+      "bowl": {
+        "wkt": 89,
+        "ecn": 84,
+        "dth": 83,
+        "var": 82
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING",
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "m_siddharth",
+    "name": "M Siddharth",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "LEFT_ARM_ORTHODOX",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 80,
+        "dth": 68,
+        "var": 76
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST"
+    ]
+  },
+  {
+    "id": "digvesh_rathi",
+    "name": "Digvesh Rathi",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "LEG_SPIN",
+    "isWK": false,
+    "overseas": false,
+    "set": "SPINNERS",
+    "basePriceCr": 0.75,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 30
+      },
+      "bowl": {
+        "wkt": 82,
+        "ecn": 81,
+        "dth": 72,
+        "var": 85
+      },
+      "fld": 76
+    },
+    "traits": [
+      "CHOKE_ARTIST",
+      "PARTNERSHIP_BREAKER"
+    ]
+  },
+  {
+    "id": "prince_yadav",
+    "name": "Prince Yadav",
+    "role": "BOWL",
+    "hand": "RHB",
+    "bowlStyle": "FAST",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 22,
+        "con": 26,
+        "plc": 24,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 74,
+        "dth": 76,
+        "var": 72
+      },
+      "fld": 74
+    },
+    "traits": [
+      "EXPRESS_PACE"
+    ]
+  },
+  {
+    "id": "akash_singh",
+    "name": "Akash Singh",
+    "role": "BOWL",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 20,
+        "con": 24,
+        "plc": 22,
+        "clt": 28
+      },
+      "bowl": {
+        "wkt": 76,
+        "ecn": 75,
+        "dth": 72,
+        "var": 72
+      },
+      "fld": 74
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  },
+  {
+    "id": "arjun_tendulkar",
+    "name": "Arjun Tendulkar",
+    "role": "AR",
+    "hand": "LHB",
+    "bowlStyle": "FAST_MED",
+    "isWK": false,
+    "overseas": false,
+    "set": "BUDGET_STEALS",
+    "basePriceCr": 0.5,
+    "stats": {
+      "bat": {
+        "pwr": 54,
+        "con": 56,
+        "plc": 56,
+        "clt": 58
+      },
+      "bowl": {
+        "wkt": 74,
+        "ecn": 74,
+        "dth": 72,
+        "var": 72
+      },
+      "fld": 76
+    },
+    "traits": [
+      "NEW_BALL_SWING"
+    ]
+  }
+]

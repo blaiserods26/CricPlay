@@ -1,0 +1,134 @@
+{
+  "battingTraits": {
+    "DESTROYER": {
+      "id": "DESTROYER",
+      "name": "Destroyer",
+      "category": "batting",
+      "upside": "Favors lofted boundaries and punishes slot balls or missed yorkers.",
+      "counter": "Higher mistime/wicket risk and dot %; vulnerable to accurate wide yorkers."
+    },
+    "SHEET_ANCHOR": {
+      "id": "SHEET_ANCHOR",
+      "name": "Sheet Anchor",
+      "category": "batting",
+      "upside": "Prioritizes low-risk strike rotation (1s/2s) and stabilizes collapses.",
+      "counter": "Lower natural boundary intent; struggles to accelerate solo if RRR > 12."
+    },
+    "POWERPLAY_ENFORCER": {
+      "id": "POWERPLAY_ENFORCER",
+      "name": "Powerplay Enforcer",
+      "category": "batting",
+      "upside": "Surges in power and placement during Overs 1–6 against field restrictions.",
+      "counter": "Loses control after Over 7, especially against middle-over spin."
+    },
+    "DEATH_FINISHER": {
+      "id": "DEATH_FINISHER",
+      "name": "Death Finisher",
+      "category": "batting",
+      "upside": "Spikes power and clutch execution in Overs 16–20 and tight chases.",
+      "counter": "Elevated wicket risk if forced to rebuild before Over 10."
+    },
+    "SPIN_BASHER": {
+      "id": "SPIN_BASHER",
+      "name": "Spin Basher",
+      "category": "batting",
+      "upside": "Attacks all spin styles comfortably with higher boundary intent and lower wicket risk.",
+      "counter": "Vulnerable to Express Pace and well-directed short-ball plans."
+    },
+    "UNORTHODOX_360": {
+      "id": "UNORTHODOX_360",
+      "name": "360° Unorthodox",
+      "category": "batting",
+      "upside": "Accesses unconventional wagon-wheel zones to pierce defensive fields.",
+      "counter": "Innovative scoops and ramps carry elevated mistime/edge risk."
+    }
+  },
+  "bowlingTraits": {
+    "NEW_BALL_SWING": {
+      "id": "NEW_BALL_SWING",
+      "name": "New-Ball Swing",
+      "category": "bowling",
+      "upside": "High air movement, dot-ball pressure, and wicket threat in Overs 1–6.",
+      "counter": "Loses bite after Over 12 with higher boundary risk at the death."
+    },
+    "DEATH_SPECIALIST": {
+      "id": "DEATH_SPECIALIST",
+      "name": "Death Specialist",
+      "category": "bowling",
+      "upside": "Elite yorker/wide-line execution, economy, and wicket threat in Overs 16–20.",
+      "counter": "Standard threat in the Powerplay."
+    },
+    "CHOKE_ARTIST": {
+      "id": "CHOKE_ARTIST",
+      "name": "Choke Artist",
+      "category": "bowling",
+      "upside": "Dominates Overs 7–15 and doubles dot-ball pressure.",
+      "counter": "Effectiveness drops significantly when 2nd-innings dew is active."
+    },
+    "EXPRESS_PACE": {
+      "id": "EXPRESS_PACE",
+      "name": "Express Pace",
+      "category": "bowling",
+      "upside": "Extra bounce and wicket threat against Spin Bashers and tailenders.",
+      "counter": "Higher wide and boundary risk when execution misses."
+    },
+    "PARTNERSHIP_BREAKER": {
+      "id": "PARTNERSHIP_BREAKER",
+      "name": "Partnership Breaker",
+      "category": "bowling",
+      "upside": "Elevated wicket threat against set batters (20+ balls faced) via variations.",
+      "counter": "Higher base economy and boundary exposure."
+    }
+  },
+  "synergies": {
+    "BLITZKRIEG": {
+      "id": "BLITZKRIEG",
+      "name": "Blitzkrieg",
+      "type": "batting",
+      "trigger": "Two active batters with DESTROYER or POWERPLAY_ENFORCER.",
+      "effect": "Boundaries drop bowler composure for the rest of the over; resets on a wicket."
+    },
+    "FIRE_AND_ICE": {
+      "id": "FIRE_AND_ICE",
+      "name": "Fire & Ice",
+      "type": "batting",
+      "trigger": "SHEET_ANCHOR paired with DESTROYER or DEATH_FINISHER.",
+      "effect": "Anchor absorbs dot pressure, lowering rash-shot wicket risk for the aggressor."
+    },
+    "LEFT_RIGHT_DISRUPTION": {
+      "id": "LEFT_RIGHT_DISRUPTION",
+      "name": "Left-Right Disruption",
+      "type": "batting",
+      "trigger": "Active LHB and RHB batters at the crease.",
+      "effect": "Applies a small control penalty to the bowler due to shifting lines."
+    },
+    "COLLAPSE_PENALTY": {
+      "id": "COLLAPSE_PENALTY",
+      "name": "Collapse Penalty",
+      "type": "anti_synergy",
+      "trigger": "4+ DESTROYER/POWERPLAY_ENFORCER batters with zero SHEET_ANCHOR after 2 Powerplay wickets.",
+      "effect": "Triggers a 2-over Panic debuff increasing wicket risk."
+    },
+    "TWIN_THREAT": {
+      "id": "TWIN_THREAT",
+      "name": "Twin Threat",
+      "type": "bowling",
+      "trigger": "2+ NEW_BALL_SWING or EXPRESS_PACE bowlers opening in the Powerplay.",
+      "effect": "Dot-ball pressure from Over 1 carries into Over 2 for extra early wicket threat."
+    },
+    "SPIN_CHOKEHOLD": {
+      "id": "SPIN_CHOKEHOLD",
+      "name": "The Spin Chokehold",
+      "type": "bowling",
+      "trigger": "2+ CHOKE_ARTIST bowlers operating in Overs 7–15.",
+      "effect": "Two consecutive overs under 6 runs apply a Squeeze debuff raising rash-shot wicket risk."
+    },
+    "DEATH_LOCK": {
+      "id": "DEATH_LOCK",
+      "name": "Death Lock",
+      "type": "bowling",
+      "trigger": "DEATH_SPECIALIST + PARTNERSHIP_BREAKER bowling in Overs 16–20.",
+      "effect": "Neutralizes batting Death Finisher surge and suppresses sixes in the final 4 overs."
+    }
+  }
+}

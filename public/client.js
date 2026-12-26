@@ -1,9 +1,47 @@
 /* CricPlay Client - Core */
 const socket = io();
-let myId = null, roomCode = null, isHost = false, teamMeta = {}, myTeam = null, mySquad = [], myXI = [], myImpact = [];
-
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
+
+let myId = null, roomCode = null, isHost = false, teamMeta = {}, myTeam = null, mySquad = [], myXI = [], myImpact = [];
+let roomConfig = { maxOvers: 20, maxOversPerBowler: 4, maxOverseasXI: 4, purseCr: 120, minSquad: 18, maxSquad: 25, maxOverseas: 8, impactSubEnabled: true };
+
+// Persistent stable playerToken so refreshing or returning restores team & host ownership
+function getPlayerToken() {
+  let tok = localStorage.getItem('cp_player_token');
+  if (!tok) {
+    tok = 'tok_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem('cp_player_token', tok);
+  }
+  return tok;
+}
+const myPlayerToken = getPlayerToken();
+
+// Populate saved name & Resume Last Room banner on load
+(function initResumeBanner() {
+  const savedName = localStorage.getItem('cp_name');
+  if (savedName && $('#landingName')) $('#landingName').value = savedName;
+  const lastRoom = localStorage.getItem('cp_last_room');
+  if (lastRoom && $('#resumeRoomBanner')) {
+    $('#resumeRoomBanner').style.display = 'flex';
+    $('#resumeRoomText').textContent = `Room ${lastRoom}`;
+    $('#btnResumeLastRoom').onclick = () => {
+      const name = ($('#landingName')?.value || savedName || 'Player').trim();
+      localStorage.setItem('cp_name', name);
+      socket.emit('join-room', { code: lastRoom, playerName: name, playerToken: myPlayerToken });
+    };
+  }
+})();
+
+function getRoomConfigFromUI() {
+  const maxOvers = parseInt($('#cfgOvers')?.value || '20', 10);
+  const purseCr = Number($('#cfgPurse')?.value || '120');
+  const [minSquad, maxSquad] = ($('#cfgSquadSize')?.value || '18-25').split('-').map(Number);
+  const maxOverseasXI = parseInt($('#cfgMaxOsXI')?.value || '4', 10);
+  const maxOverseas = parseInt($('#cfgMaxOsSquad')?.value || '8', 10);
+  const impactSubEnabled = ($('#cfgImpactSub')?.value || 'true') === 'true';
+  return { maxOvers, purseCr, minSquad, maxSquad, maxOverseasXI, maxOverseas, impactSubEnabled };
+}
 
 // ─── Screen Nav ───
 function showScreen(id) {
@@ -42,80 +80,161 @@ $('#btnJoinRoom').onclick = () => {
   if(!name) return toast('Enter your name','error');
   if(!code||code.length<4) return toast('Enter room code','error');
   localStorage.setItem('cp_name', name);
-  socket.emit('join-room', { code, playerName: name });
+  socket.emit('join-room', { code, playerName: name, playerToken: myPlayerToken });
 };
 
-// ─── Create Room: Upload & OCR ───
-const IPL_TEAMS = ["Chennai Super Kings","Royal Challengers Bengaluru","Royal Challengers Bangalore","Mumbai Indians","Kolkata Knight Riders","Rajasthan Royals","Sunrisers Hyderabad","Delhi Capitals","Punjab Kings","Gujarat Titans","Lucknow Super Giants"];
-let uploadedImages = [], extractedTeams = {};
+// ─── Create Room: 3-Mode Selector & Manual Player Search Builder (OCR removed) ───
+const IPL_TEAM_NAMES = [
+  'Chennai Super Kings', 'Royal Challengers Bengaluru', 'Mumbai Indians',
+  'Kolkata Knight Riders', 'Rajasthan Royals', 'Sunrisers Hyderabad',
+  'Delhi Capitals', 'Punjab Kings', 'Gujarat Titans', 'Lucknow Super Giants'
+];
 
-$('#uploadZone').ondragover = e => { e.preventDefault(); $('#uploadZone').classList.add('dragover'); };
-$('#uploadZone').ondragleave = () => $('#uploadZone').classList.remove('dragover');
-$('#uploadZone').ondrop = e => { e.preventDefault(); $('#uploadZone').classList.remove('dragover'); handleFiles(e.dataTransfer.files); };
-$('#imageInput').onchange = e => handleFiles(e.target.files);
+let allCuratedPlayers = [];
+let manualTeams = {};
+let activeManualTeam = IPL_TEAM_NAMES[0];
 
-function handleFiles(files) {
-  for(const f of files){ if(!f.type.startsWith('image/'))continue;
-    const r=new FileReader(); r.onload=e=>{uploadedImages.push(e.target.result);renderPreviews();$('#btnExtract').style.display='flex';}; r.readAsDataURL(f);
+async function ensurePlayersLoaded() {
+  if (allCuratedPlayers.length > 0) return allCuratedPlayers;
+  const res = await fetch('/api/players');
+  if (!res.ok) throw new Error('Failed to load players');
+  allCuratedPlayers = await res.json();
+  return allCuratedPlayers;
+}
+
+function getAssignedPlayerNames() {
+  const assigned = new Set();
+  for (const list of Object.values(manualTeams)) {
+    for (const n of list) assigned.add(n);
   }
-}
-function renderPreviews() {
-  const c=$('#imagePreviews'); c.innerHTML='';
-  uploadedImages.forEach((src,i)=>{const d=document.createElement('div');d.className='preview-card';
-  d.innerHTML=`<img src="${src}" alt="img${i}"/><button class="remove-preview" onclick="uploadedImages.splice(${i},1);renderPreviews();if(!uploadedImages.length)$('#btnExtract').style.display='none';">×</button>`;
-  c.appendChild(d);});
+  return assigned;
 }
 
-$('#btnExtract').onclick = async () => {
-  if(!uploadedImages.length) return toast('Upload images first','error');
-  const name=localStorage.getItem('cp_name')||'Player';
-  $('#btnExtract').disabled=true; $('#btnExtract').textContent='Extracting...';
-  $('#ocrProgress').style.display='block'; $('#progressFill').style.width='0%';
-  extractedTeams={};
-  try {
-    const worker = await Tesseract.createWorker('eng',1,{logger:m=>{
-      if(m.status==='recognizing text'){$('#progressFill').style.width=Math.round(m.progress*100)+'%';$('#progressText').textContent=`Recognizing... ${Math.round(m.progress*100)}%`;}
-    }});
-    for(let i=0;i<uploadedImages.length;i++){
-      $('#progressText').textContent=`Image ${i+1}/${uploadedImages.length}...`;
-      const res=await worker.recognize(uploadedImages[i]);
-      const parsed=parseOCR(res.data.text);
-      if(parsed.team&&!extractedTeams[parsed.team]) extractedTeams[parsed.team]=parsed.names;
-      else if(parsed.names.length){const k=parsed.team||`Team ${Object.keys(extractedTeams).length+1}`;extractedTeams[k]=parsed.names;}
+function renderManualBuilder() {
+  const sel = $('#manualTeamSelect');
+  if (sel && sel.options.length === 0) {
+    sel.innerHTML = IPL_TEAM_NAMES.map(t => `<option value="${t}">${t}</option>`).join('');
+    sel.value = activeManualTeam;
+    sel.onchange = () => { activeManualTeam = sel.value; renderManualBuilder(); };
+  }
+
+  const query = ($('#manualPlayerSearch')?.value || '').trim().toLowerCase();
+  const assigned = getAssignedPlayerNames();
+  const filtered = allCuratedPlayers.filter(p => {
+    if (!query) return true;
+    const hay = `${p.name} ${p.role} ${p.bowlStyle} ${(p.traits || []).join(' ')}`.toLowerCase();
+    return hay.includes(query);
+  }).slice(0, 40);
+
+  const resEl = $('#manualSearchResults');
+  if (resEl) {
+    resEl.innerHTML = filtered.map(p => {
+      const isTaken = assigned.has(p.name);
+      return `
+        <div class="manual-player-row ${isTaken ? 'taken' : ''}">
+          <div>
+            <strong>${p.name}</strong>${p.overseas ? ' ✈️' : ''}
+            <div class="dim">${p.role} • ${p.hand} • ${(p.traits || []).map(t => t.replace(/_/g, ' ')).join(', ')}</div>
+          </div>
+          <button class="btn btn-secondary btn-small" ${isTaken ? 'disabled' : ''} data-add-player="${p.name}">
+            ${isTaken ? 'Added' : '+ Add'}
+          </button>
+        </div>`;
+    }).join('');
+    resEl.querySelectorAll('[data-add-player]').forEach(btn => {
+      btn.onclick = () => {
+        const pName = btn.dataset.addPlayer;
+        if (!manualTeams[activeManualTeam]) manualTeams[activeManualTeam] = [];
+        if (manualTeams[activeManualTeam].length >= 25) return toast('Max 25 players per team', 'error');
+        manualTeams[activeManualTeam].push(pName);
+        renderManualBuilder();
+      };
+    });
+  }
+
+  const rostersEl = $('#manualRostersList');
+  let readyCount = 0;
+  if (rostersEl) {
+    const entries = Object.entries(manualTeams).filter(([, list]) => list.length > 0);
+    rostersEl.innerHTML = entries.length === 0
+      ? '<p class="dim">Search and add players on the left to build at least 2 teams (11+ players each).</p>'
+      : entries.map(([team, list]) => {
+          if (list.length >= 11) readyCount++;
+          return `
+            <div class="manual-team-box ${team === activeManualTeam ? 'active' : ''}">
+              <div class="manual-team-box-head">
+                <strong>${team} (${list.length})</strong>
+                <span class="${list.length >= 11 ? 'an-good' : 'an-warn'}">${list.length >= 11 ? 'Ready ✓' : `Need ${11 - list.length} more`}</span>
+              </div>
+              <div class="manual-chip-wrap">
+                ${list.map(n => `<span class="manual-chip">${n} <button data-rm-team="${team}" data-rm-player="${n}">×</button></span>`).join('')}
+              </div>
+            </div>`;
+        }).join('');
+    rostersEl.querySelectorAll('[data-rm-player]').forEach(btn => {
+      btn.onclick = () => {
+        const t = btn.dataset.rmTeam, p = btn.dataset.rmPlayer;
+        manualTeams[t] = (manualTeams[t] || []).filter(x => x !== p);
+        renderManualBuilder();
+      };
+    });
+  }
+  if ($('#manualReadyTeamsCount')) $('#manualReadyTeamsCount').textContent = String(readyCount);
+}
+
+if ($('#btnModeAuction')) {
+  $('#btnModeAuction').onclick = async () => {
+    const name = localStorage.getItem('cp_name') || 'Player';
+    try {
+      const res = await fetch('/api/default-squads');
+      const squads = await res.json();
+      socket.emit('create-room', { playerName: name, playerToken: myPlayerToken, geminiKey: '', teams: squads, mode: 'auction', config: getRoomConfigFromUI() });
+    } catch (e) {
+      toast('Failed to start auction room', 'error');
     }
-    await worker.terminate();
-    renderExtractedTeams();
-    if(Object.keys(extractedTeams).length>=2){
-      socket.emit('create-room',{playerName:name,geminiKey:'',teams:extractedTeams});
-    } else toast('Need at least 2 teams. Upload more images.','error');
-  } catch(e){console.error(e);toast('OCR failed','error');}
-  finally{$('#btnExtract').disabled=false;$('#btnExtract').textContent='Extract Teams & Create Room';$('#ocrProgress').style.display='none';}
-};
-
-function parseOCR(text){
-  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
-  const names=[];let teamName=null;
-  const skip=[/^(bought|players?|overseas|spent|remaining|ipl|auction|squad|play\s*now)/i,/playauctiongame/i,/^\d+(\.\d+)?\s*(cr|l|ccr)$/i,/^(os|0s|\d+)$/i,/^\d+$/,/^[^a-zA-Z]*$/];
-  for(let i=0;i<lines.length;i++){const line=lines[i];
-    if(!teamName){const m=IPL_TEAMS.find(t=>line.toLowerCase().replace(/[^a-z]/g,'').includes(t.toLowerCase().replace(/[^a-z]/g,'')));
-    if(m){teamName=m==="Royal Challengers Bangalore"?"Royal Challengers Bengaluru":m;continue;}}
-    if(skip.some(p=>p.test(line)))continue;
-    if(IPL_TEAMS.some(t=>line.toLowerCase().replace(/[^a-z]/g,'').includes(t.toLowerCase().replace(/[^a-z]/g,''))))continue;
-    let c=line.replace(/\d+(\.\d+)?\s*(cr|CR|ccr|l|L)\s*$/i,'').replace(/(?:\.\s*)?(?:cr|ccr|l|o|ol)$/i,'').replace(/\b(os|OS|0s|Os|O|Ol)\b/g,'').replace(/\d+/g,'').replace(/\|/g,'').replace(/[^\w\s.'-]/g,'').trim();
-    if(c.length<3||c.split(/\s+/).length>5)continue;
-    c=c.split(/\s+/).filter(w=>w.length>0).map(w=>w[0].toUpperCase()+w.slice(1).toLowerCase()).join(' ');
-    if(c.length>=3)names.push(c);
-  }
-  return{names,team:teamName};
+  };
 }
 
-function renderExtractedTeams(){
-  const g=$('#teamsGrid');g.innerHTML='';$('#extractedTeams').style.display='block';
-  for(const[team,players]of Object.entries(extractedTeams)){
-    const d=document.createElement('div');d.className='team-preview-card';
-    d.innerHTML=`<h4>${team} (${players.length})</h4><div class="player-list">${players.join(', ')}</div>`;
-    g.appendChild(d);
-  }
+if ($('#btnShowManualBuilder')) {
+  $('#btnShowManualBuilder').onclick = async () => {
+    try {
+      await ensurePlayersLoaded();
+      $('#manualBuilder').style.display = 'block';
+      renderManualBuilder();
+    } catch (e) {
+      toast('Failed to load player database', 'error');
+    }
+  };
+}
+
+if ($('#manualPlayerSearch')) {
+  $('#manualPlayerSearch').oninput = () => renderManualBuilder();
+}
+
+if ($('#btnManualAutofill')) {
+  $('#btnManualAutofill').onclick = () => {
+    if (!manualTeams[activeManualTeam]) manualTeams[activeManualTeam] = [];
+    const assigned = getAssignedPlayerNames();
+    const available = allCuratedPlayers.filter(p => !assigned.has(p.name));
+    while (manualTeams[activeManualTeam].length < 15 && available.length > 0) {
+      manualTeams[activeManualTeam].push(available.shift().name);
+    }
+    renderManualBuilder();
+  };
+}
+
+if ($('#btnCreateManualRoom')) {
+  $('#btnCreateManualRoom').onclick = () => {
+    const name = localStorage.getItem('cp_name') || 'Player';
+    const validTeams = {};
+    for (const [team, list] of Object.entries(manualTeams)) {
+      if (list.length >= 11) validTeams[team] = list;
+    }
+    if (Object.keys(validTeams).length < 2) {
+      return toast('Build at least 2 teams with 11+ players each', 'error');
+    }
+    socket.emit('create-room', { playerName: name, playerToken: myPlayerToken, geminiKey: '', teams: validTeams, mode: 'manual', config: getRoomConfigFromUI() });
+  };
 }
 
 // ─── Socket Events ───
@@ -124,17 +243,44 @@ socket.on('error-msg', msg => toast(msg, 'error'));
 
 socket.on('room-created', data => {
   roomCode=data.code; isHost=true; teamMeta=data.teamMeta||{};
+  localStorage.setItem('cp_last_room', roomCode);
+  if (data.config) roomConfig = data.config;
   $('#roomBadge').style.display='inline-block'; $('#roomCodeDisplay').textContent=roomCode;
   $('#playerBadge').style.display='inline-block'; $('#playerBadge').textContent=localStorage.getItem('cp_name');
+  if ($('#teamSelectRoomCode')) $('#teamSelectRoomCode').textContent = roomCode;
+  if ($('#auctionRulesSubtitle') && roomConfig) {
+    $('#auctionRulesSubtitle').textContent = `Room Rules: ${roomConfig.maxOvers} Overs • ₹${roomConfig.purseCr} Cr Purse • Squad ${roomConfig.minSquad}–${roomConfig.maxSquad} • Max ${roomConfig.maxOverseas} OS (${roomConfig.maxOverseasXI} in XI)`;
+  }
+  if (data.phase === 'team-select') {
+    showScreen('TeamSelect');
+    renderTeamCards(data.teams, data.takenTeams || {});
+    if ($('#tsHostControls')) $('#tsHostControls').style.display = 'flex';
+    toast(`Room ${roomCode} created (${roomConfig.maxOvers} overs)! Pick your team.`,'success');
+    return;
+  }
   showScreen('Lobby'); $('#lobbyCode').textContent=roomCode;
   $('#btnStartGame').style.display='inline-flex';
-  toast(`Room ${roomCode} created!`,'success');
+  if($('#hostLobbyOptions')) $('#hostLobbyOptions').style.display='flex';
+  if($('#chkUseAuction')) $('#chkUseAuction').checked = (data.mode === 'auction');
+  toast(`Room ${roomCode} created (${data.mode === 'auction' ? 'Live Auction' : 'Standard'} • ${roomConfig.maxOvers} ov)!`,'success');
 });
 
 socket.on('room-joined', data => {
-  roomCode=data.code; teamMeta=data.teamMeta||{};
+  roomCode=data.code; isHost = Boolean(data.isHost); teamMeta=data.teamMeta||{};
+  localStorage.setItem('cp_last_room', roomCode);
+  if (data.config) roomConfig = data.config;
   $('#roomBadge').style.display='inline-block'; $('#roomCodeDisplay').textContent=roomCode;
   $('#playerBadge').style.display='inline-block'; $('#playerBadge').textContent=localStorage.getItem('cp_name');
+  if ($('#teamSelectRoomCode')) $('#teamSelectRoomCode').textContent = roomCode;
+  if ($('#auctionRulesSubtitle') && roomConfig) {
+    $('#auctionRulesSubtitle').textContent = `Room Rules: ${roomConfig.maxOvers} Overs • ₹${roomConfig.purseCr} Cr Purse • Squad ${roomConfig.minSquad}–${roomConfig.maxSquad} • Max ${roomConfig.maxOverseas} OS (${roomConfig.maxOverseasXI} in XI)`;
+  }
+  if (data.phase === 'team-select') {
+    showScreen('TeamSelect');
+    renderTeamCards(data.teams, data.takenTeams || {});
+    toast('Joined room! Pick your team.','success');
+    return;
+  }
   showScreen('Lobby'); $('#lobbyCode').textContent=roomCode;
   toast('Joined room!','success');
 });
@@ -150,20 +296,109 @@ socket.on('players-updated', players => {
 
 socket.on('player-left', ({name}) => toast(`${name} left the room`,'info'));
 
-$('#btnStartGame').onclick = () => socket.emit('start-game');
+$('#btnStartGame').onclick = () => {
+  const useAuction = Boolean($('#chkUseAuction')?.checked);
+  const aiTeamsCount = parseInt($('#selAiTeams')?.value || '0', 10);
+  socket.emit('start-game', { useAuction, aiTeamsCount });
+};
 $('#btnCopyCode').onclick = () => { navigator.clipboard.writeText(roomCode); toast('Code copied!','success'); };
 
-// ─── Team Selection ───
+// ─── Team Selection & Auction Room ───
 socket.on('phase-changed', ({phase, teams, takenTeams}) => {
   if(phase==='team-select'){
     showScreen('TeamSelect');
+    if ($('#teamSelectRoomCode')) $('#teamSelectRoomCode').textContent = roomCode || '------';
     renderTeamCards(teams, takenTeams);
-    if(isHost) $('#btnConfirmTeams').style.display='inline-flex';
+    if(isHost && $('#tsHostControls')) $('#tsHostControls').style.display='flex';
+  } else if (phase==='auction') {
+    showScreen('Auction');
   }
 });
 
-socket.on('team-selected', ({playerId, teamName, takenTeams}) => {
-  if(playerId===myId) myTeam=teamName;
+if ($('#btnCopyCodeTS')) {
+  $('#btnCopyCodeTS').onclick = () => { navigator.clipboard.writeText(roomCode); toast('Room ID copied!','success'); };
+}
+
+let auctionPaused = false;
+function syncAuctionPauseUI() {
+  if ($('#btnAuctionPause')) {
+    $('#btnAuctionPause').style.display = isHost ? 'inline-flex' : 'none';
+    $('#btnAuctionPause').textContent = auctionPaused ? '▶ Resume Auction' : '⏸ Pause Auction';
+    $('#btnAuctionPause').classList.toggle('btn-primary', auctionPaused);
+    $('#btnAuctionPause').classList.toggle('btn-secondary', !auctionPaused);
+  }
+  if ($('#auctionPausedBadge')) {
+    $('#auctionPausedBadge').style.display = auctionPaused ? 'inline-block' : 'none';
+  }
+}
+
+socket.on('auction:pause-state', ({ isPaused, pausedBy }) => {
+  auctionPaused = Boolean(isPaused);
+  if ($('#auctionPausedBadge')) {
+    $('#auctionPausedBadge').textContent = `⏸ Paused (${pausedBy || 'Room Owner'})`;
+  }
+  syncAuctionPauseUI();
+  if ($('#btnAuctionBid')) $('#btnAuctionBid').disabled = auctionPaused;
+  if ($('#btnAuctionPass')) $('#btnAuctionPass').disabled = auctionPaused;
+});
+
+if ($('#btnAuctionPause')) {
+  $('#btnAuctionPause').onclick = () => socket.emit('auction:toggle-pause');
+}
+
+socket.on('auction:state', (snap) => {
+  showScreen('Auction');
+  syncAuctionPauseUI();
+  const lot = snap.currentLot;
+  if (lot) {
+    $('#auctionClock').textContent = `${lot.clockSec}s`;
+    $('#lotSet').textContent = lot.player.set;
+    $('#lotName').textContent = lot.player.name + (lot.player.overseas ? ' ✈️' : '');
+    $('#lotMeta').textContent = `${lot.player.role} • ${lot.player.hand} • ${lot.player.bowlStyle} • Base ₹${lot.basePriceCr} Cr`;
+    $('#lotBidAmount').textContent = lot.highestBidderId ? `₹${lot.currentBidCr.toFixed(2)} Cr` : `₹${lot.basePriceCr.toFixed(2)} Cr`;
+    $('#lotBidLeader').textContent = lot.highestBidderId ? `Highest: ${lot.highestBidderId}` : 'Opening Bid';
+    const b = lot.player.stats.bat, bw = lot.player.stats.bowl;
+    $('#lotStatsGrid').innerHTML = `
+      <div class="stat-pill">PWR <strong>${b.pwr}</strong></div>
+      <div class="stat-pill">CON <strong>${b.con}</strong></div>
+      <div class="stat-pill">PLC <strong>${b.plc}</strong></div>
+      <div class="stat-pill">CLT <strong>${b.clt}</strong></div>
+      <div class="stat-pill">WKT <strong>${bw.wkt}</strong></div>
+      <div class="stat-pill">ECN <strong>${bw.ecn}</strong></div>
+      <div class="stat-pill">DTH <strong>${bw.dth}</strong></div>
+      <div class="stat-pill">VAR <strong>${bw.var}</strong></div>
+      <div class="stat-pill">FLD <strong>${lot.player.stats.fld}</strong></div>`;
+    $('#lotTraits').innerHTML = (lot.player.traits || []).map(t => `<span class="trait-pill" data-trait-code="${t}">${t.replace(/_/g, ' ')}</span>`).join('');
+    $('#lotSynergyPreviews').innerHTML = (lot.synergyPreviews || []).map(s => `<span class="synergy-preview-badge">🔥 ${s}</span>`).join('');
+    $('#btnAuctionBid').textContent = `Bid ₹${lot.requiredNextBidCr.toFixed(2)} Cr`;
+    $('#btnAuctionBid').disabled = auctionPaused || lot.highestBidderId === myTeam || lot.passedTeamIds.includes(myTeam) || lot.maxAllowedBidCr < lot.requiredNextBidCr;
+    $('#btnAuctionPass').disabled = auctionPaused || lot.highestBidderId === myTeam || lot.passedTeamIds.includes(myTeam);
+    $('#lotMaxBidHint').textContent = `Max Allowed: ₹${lot.maxAllowedBidCr.toFixed(2)} Cr`;
+  }
+  $('#auctionTeamsBoard').innerHTML = (snap.teams || []).map(t => `
+    <div class="auction-team-row ${t.id === myTeam ? 'mine' : ''}">
+      <div><strong>${t.name}</strong>${t.isAI ? ' 🤖' : ''}</div>
+      <div>₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount}/${snap.rules.maxSquad} (OS ${t.overseasCount})</div>
+    </div>`).join('');
+});
+
+socket.on('auction:tick', ({ clockSec }) => {
+  if ($('#auctionClock')) $('#auctionClock').textContent = `${clockSec}s`;
+});
+
+socket.on('auction:lot-closed', ({ outcome }) => {
+  if (outcome.type === 'sold') {
+    toast(`SOLD! ${outcome.player.name} → ${outcome.teamName} for ₹${outcome.priceCr} Cr`, 'success');
+  } else {
+    toast(`UNSOLD: ${outcome.player.name}`, 'info');
+  }
+});
+
+if ($('#btnAuctionBid')) $('#btnAuctionBid').onclick = () => socket.emit('auction:bid', {});
+if ($('#btnAuctionPass')) $('#btnAuctionPass').onclick = () => socket.emit('auction:pass');
+
+socket.on('team-selected', ({playerToken, teamName, takenTeams}) => {
+  if(playerToken===myPlayerToken) myTeam=teamName;
   renderTeamCards(Object.keys(teamMeta).length?Object.keys(teamMeta):Object.keys(takenTeams), takenTeams);
 });
 
@@ -180,61 +415,21 @@ function renderTeamCards(teams, taken={}) {
   });
 }
 
-$('#btnConfirmTeams').onclick = () => socket.emit('confirm-teams');
+$('#btnConfirmTeams').onclick = () => {
+  const aiCountEl = $('#selAiTeamsTS');
+  const aiTeamsCount = aiCountEl ? parseInt(aiCountEl.value || '0', 10) : undefined;
+  socket.emit('confirm-teams', { aiTeamsCount });
+};
 
-$('#btnDefaultTeams').onclick = () => {
+$('#btnDefaultTeams').onclick = async () => {
   const name = localStorage.getItem('cp_name') || 'Player';
-  const defaultSquads = {
-    'Chennai Super Kings': [
-      'Ruturaj Gaikwad', 'Rachin Ravindra', 'Ajinkya Rahane', 'Daryl Mitchell', 'Shivam Dube',
-      'Ravindra Jadeja', 'MS Dhoni', 'Mitchell Santner', 'Shardul Thakur', 'Deepak Chahar',
-      'Mustafizur Rahman', 'Tushar Deshpande', 'Matheesha Pathirana', 'Sameer Rizvi', 'Devon Conway'
-    ],
-    'Royal Challengers Bengaluru': [
-      'Virat Kohli', 'Faf du Plessis', 'Rajat Patidar', 'Glenn Maxwell', 'Cameron Green',
-      'Dinesh Karthik', 'Mahipal Lomror', 'Will Jacks', 'Anuj Rawat', 'Karn Sharma',
-      'Mohammed Siraj', 'Yash Dayal', 'Lockie Ferguson', 'Mayank Dagar', 'Alzarri Joseph'
-    ],
-    'Mumbai Indians': [
-      'Rohit Sharma', 'Ishan Kishan', 'Suryakumar Yadav', 'Tilak Varma', 'Hardik Pandya',
-      'Tim David', 'Romario Shepherd', 'Gerald Coetzee', 'Jasprit Bumrah', 'Akash Madhwal',
-      'Piyush Chawla', 'Naman Dhir', 'Nehal Wadhera', 'Nuwan Thushara', 'Mohammad Nabi'
-    ],
-    'Kolkata Knight Riders': [
-      'Phil Salt', 'Sunil Narine', 'Angkrish Raghuvanshi', 'Shreyas Iyer', 'Venkatesh Iyer',
-      'Rinku Singh', 'Andre Russell', 'Ramandeep Singh', 'Mitchell Starc', 'Harshit Rana',
-      'Varun Chakaravarthy', 'Suyash Sharma', 'Vaibhav Arora', 'Manish Pandey', 'Rahmanullah Gurbaz'
-    ],
-    'Rajasthan Royals': [
-      'Yashasvi Jaiswal', 'Jos Butter', 'Sanju Samson', 'Riyan Parag', 'Dhruv Jurel',
-      'Shimron Hetmyer', 'Ravichandran Ashwin', 'Trent Boult', 'Avesh Khan', 'Sandeep Sharma',
-      'Yuzvendra Chahal', 'Rovman Powell', 'Nandre Burger', 'Tanush Kotian', 'Keshav Maharaj'
-    ],
-    'Sunrisers Hyderabad': [
-      'Travis Head', 'Abhishek Sharma', 'Aiden Markram', 'Heinrich Klaasen', 'Nitish Kumar Reddy',
-      'Abdul Samad', 'Shahbaz Ahmed', 'Pat Cummins', 'Bhuvneshwar Kumar', 'Jaydev Unadkat',
-      'T Natarajan', 'Mayank Markande', 'Umran Malik', 'Glenn Phillips', 'Washington Sundar'
-    ],
-    'Delhi Capitals': [
-      'Prithvi Shaw', 'Jake Fraser-McGurk', 'Abishek Porel', 'Shai Hope', 'Rishabh Pant',
-      'Tristan Stubbs', 'Axar Patel', 'Kuldeep Yadav', 'Khaleel Ahmed', 'Mukesh Kumar',
-      'Ishant Sharma', 'Anrich Nortje', 'Jhye Richardson', 'Lalit Yadav', 'Kumar Kushagra'
-    ],
-    'Punjab Kings': [
-      'Shikhar Dhawan', 'Jonny Bairstow', 'Prabhsimran Singh', 'Sam Curran', 'Jitesh Sharma',
-      'Liam Livingstone', 'Shashank Singh', 'Ashutosh Sharma', 'Harpreet Brar', 'Harshal Patel',
-      'Kagiso Rabada', 'Arshdeep Singh', 'Rahul Chahar', 'Nathan Ellis', 'Vidwath Kaverappa'
-    ],
-    'Gujarat Titans': [
-      'Shubman Gill', 'Sai Sudharsan', 'Kane Williamson', 'Sharath BR', 'Vijay Shankar',
-      'Rahul Tewatia', 'Rashid Khan', 'Umesh Yadav', 'Spencer Johnson', 'Mohit Sharma',
-      'Noor Ahmad', 'Darshan Nalkande', 'David Miller', 'Shahrukh Khan', 'Sai Kishore'
-    ],
-    'Lucknow Super Giants': [
-      'KL Rahul', 'Quinton de Kock', 'Devdutt Padikkal', 'Marcus Stoinis', 'Nicholas Pooran',
-      'Ayush Badoni', 'Krunal Pandya', 'Ravi Bishnoi', 'Yash Thakur', 'Naveen-ul-Haq',
-      'Mayank Yadav', 'Amit Mishra', 'Mohsin Khan', 'Shamar Joseph', 'Arshad Khan'
-    ]
-  };
-  socket.emit('create-room', { playerName: name, geminiKey: '', teams: defaultSquads });
+  try {
+    const res = await fetch('/api/default-squads');
+    if (!res.ok) throw new Error('Failed to load squads');
+    const defaultSquads = await res.json();
+    socket.emit('create-room', { playerName: name, playerToken: myPlayerToken, geminiKey: '', teams: defaultSquads, mode: 'prebuilt', config: getRoomConfigFromUI() });
+  } catch (e) {
+    console.error(e);
+    toast('Failed to load IPL 2026 squads', 'error');
+  }
 };

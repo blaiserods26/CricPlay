@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "Multiplayer Cricket Match Simulator with Gemini AI",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node --test tests"
   },
   "dependencies": {
     "express": "^4.21.0",

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "chepauk",
+    "name": "M.A. Chidambaram Stadium, Chennai",
+    "shortName": "Chepauk",
+    "homeTeam": "Chennai Super Kings",
+    "parScore": 168,
+    "pitchType": "slow",
+    "boundaryFactor": 1.03,
+    "dewChance": 0.45
+  },
+  {
+    "id": "chinnaswamy",
+    "name": "M. Chinnaswamy Stadium, Bengaluru",
+    "shortName": "Chinnaswamy",
+    "homeTeam": "Royal Challengers Bengaluru",
+    "parScore": 196,
+    "pitchType": "flat",
+    "boundaryFactor": 0.86,
+    "dewChance": 0.55
+  },
+  {
+    "id": "wankhede",
+    "name": "Wankhede Stadium, Mumbai",
+    "shortName": "Wankhede",
+    "homeTeam": "Mumbai Indians",
+    "parScore": 190,
+    "pitchType": "flat",
+    "boundaryFactor": 0.90,
+    "dewChance": 0.72
+  },
+  {
+    "id": "eden_gardens",
+    "name": "Eden Gardens, Kolkata",
+    "shortName": "Eden Gardens",
+    "homeTeam": "Kolkata Knight Riders",
+    "parScore": 186,
+    "pitchType": "fast",
+    "boundaryFactor": 0.93,
+    "dewChance": 0.65
+  },
+  {
+    "id": "sawai_mansingh",
+    "name": "Sawai Mansingh Stadium, Jaipur",
+    "shortName": "Jaipur",
+    "homeTeam": "Rajasthan Royals",
+    "parScore": 176,
+    "pitchType": "balanced",
+    "boundaryFactor": 1.04,
+    "dewChance": 0.50
+  },
+  {
+    "id": "uppal",
+    "name": "Rajiv Gandhi Intl Stadium, Hyderabad",
+    "shortName": "Hyderabad",
+    "homeTeam": "Sunrisers Hyderabad",
+    "parScore": 192,
+    "pitchType": "flat",
+    "boundaryFactor": 0.92,
+    "dewChance": 0.50
+  },
+  {
+    "id": "arun_jaitley",
+    "name": "Arun Jaitley Stadium, Delhi",
+    "shortName": "Kotla",
+    "homeTeam": "Delhi Capitals",
+    "parScore": 184,
+    "pitchType": "flat",
+    "boundaryFactor": 0.89,
+    "dewChance": 0.55
+  },
+  {
+    "id": "mohali",
+    "name": "IS Bindra Stadium, Mohali",
+    "shortName": "Mohali",
+    "homeTeam": "Punjab Kings",
+    "parScore": 182,
+    "pitchType": "fast",
+    "boundaryFactor": 0.98,
+    "dewChance": 0.62
+  },
+  {
+    "id": "narendra_modi",
+    "name": "Narendra Modi Stadium, Ahmedabad",
+    "shortName": "Ahmedabad",
+    "homeTeam": "Gujarat Titans",
+    "parScore": 178,
+    "pitchType": "balanced",
+    "boundaryFactor": 1.06,
+    "dewChance": 0.58
+  },
+  {
+    "id": "ekana",
+    "name": "BRSABV Ekana Stadium, Lucknow",
+    "shortName": "Ekana",
+    "homeTeam": "Lucknow Super Giants",
+    "parScore": 162,
+    "pitchType": "slow",
+    "boundaryFactor": 1.08,
+    "dewChance": 0.42
+  },
+  {
+    "id": "neutral",
+    "name": "Neutral Venue",
+    "shortName": "Neutral",
+    "homeTeam": null,
+    "parScore": 175,
+    "pitchType": "balanced",
+    "boundaryFactor": 1.00,
+    "dewChance": 0.50
+  }
+]

@@ -257,3 +257,226 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 #winProbBowlingText {
   color: var(--accent2);
 }
+
+/* ─── Upgraded Broadcast, Tactics, SVG, Auction & Hub Styles ─── */
+.host-lobby-options { display:flex; flex-direction:column; gap:10px; margin:14px 0; padding:12px 16px; background:rgba(255,255,255,0.04); border-radius:10px; border:1px solid var(--border); }
+.option-toggle { display:flex; align-items:center; gap:10px; font-size:0.95rem; cursor:pointer; }
+.option-toggle select { padding:6px 10px; border-radius:6px; background:var(--bg2); color:var(--text1); border:1px solid var(--border); }
+
+.auction-layout { display:grid; grid-template-columns:1fr 300px; gap:20px; }
+.auction-header-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.auction-clock { font-size:1.8rem; font-weight:800; color:var(--accent); background:rgba(255,183,77,0.12); padding:6px 16px; border-radius:10px; }
+.auction-lot-card { background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:20px; }
+.lot-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+.lot-set-badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:6px; background:var(--accent); color:#000; margin-bottom:6px; }
+.lot-bid-box { text-align:right; }
+.lot-bid-amount { font-size:1.7rem; font-weight:800; color:#66bb6a; }
+.lot-stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); gap:8px; margin:12px 0; }
+.stat-pill { background:rgba(255,255,255,0.05); padding:6px 8px; border-radius:8px; text-align:center; font-size:0.85rem; }
+.lot-traits, .lot-synergy-previews { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.trait-badge { background:rgba(79,195,247,0.16); color:#4fc3f7; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+.synergy-preview-badge { background:rgba(255,183,77,0.18); color:#ffb74d; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:600; }
+.auction-actions { display:flex; align-items:center; gap:12px; margin-top:16px; }
+.max-bid-hint { color:var(--text3); font-size:0.85rem; margin-left:auto; }
+.auction-team-row { padding:10px; border-radius:8px; background:rgba(255,255,255,0.04); margin-bottom:8px; font-size:0.88rem; }
+.auction-team-row.mine { border:1px solid var(--accent); }
+
+.squad-analysis-box { padding:12px 16px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid var(--border); margin-bottom:14px; display:flex; flex-wrap:wrap; gap:10px; font-size:0.9rem; }
+.an-good { color:#66bb6a; }
+.an-warn { color:#ffb74d; }
+
+.hub-tabs, .sc-tabs { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
+.hub-tab, .sc-tab, .speed-btn, .tactic-btn, .react-btn { padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg2); color:var(--text1); cursor:pointer; font-size:0.82rem; }
+.hub-tab.active, .sc-tab.active, .speed-btn.active, .tactic-btn.active { background:var(--accent); color:#000; font-weight:700; border-color:var(--accent); }
+.tactic-select { padding:5px 8px; border-radius:6px; background:var(--bg2); color:var(--text1); border:1px solid var(--border); font-size:0.82rem; }
+
+.live-top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.host-speed-bar { display:flex; align-items:center; gap:6px; font-size:0.85rem; }
+.broadcast-strip { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:10px 14px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid var(--border); margin:10px 0; font-size:0.9rem; }
+.ball.mini { width:26px; height:26px; font-size:0.75rem; display:inline-flex; align-items:center; justify-content:center; margin-right:4px; }
+.synergy-live-badge { background:rgba(255,183,77,0.2); color:#ffb74d; padding:3px 8px; border-radius:999px; font-size:0.78rem; font-weight:600; margin-right:4px; }
+.synergy-live-badge.anti_synergy { background:rgba(244,67,54,0.2); color:#ef5350; }
+.tactics-bar { display:flex; flex-wrap:wrap; gap:10px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border); margin-bottom:10px; }
+.tactic-group { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:0.85rem; }
+.reaction-bar { display:flex; align-items:center; gap:6px; margin-bottom:10px; }
+.reaction-feed { color:var(--accent); font-size:0.88rem; margin-left:8px; }
+.milestone-banner { padding:8px 14px; border-radius:8px; background:linear-gradient(90deg, rgba(255,183,77,0.25), rgba(102,187,106,0.25)); border:1px solid var(--accent); font-weight:700; text-align:center; margin-bottom:10px; }
+
+.svg-visuals-grid { display:grid; grid-template-columns:150px 120px 1fr; gap:10px; margin-bottom:12px; }
+.svg-card { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:8px; text-align:center; }
+.svg-card h4 { font-size:0.78rem; color:var(--text3); margin:0 0 4px 0; }
+.ball-comm-row { display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.9rem; }
+.ball-comm-row.is-wicket { background:rgba(244,67,54,0.12); }
+.ball-comm-row.is-boundary { background:rgba(255,183,77,0.09); }
+.comm-over { font-size:0.78rem; color:var(--text3); min-width:34px; }
+.fow-chip { display:inline-block; padding:4px 8px; border-radius:6px; background:rgba(255,255,255,0.05); margin:4px; font-size:0.82rem; }
+.pundit-desk { margin:14px 0; padding:12px 16px; border-radius:10px; background:rgba(79,195,247,0.1); border:1px solid rgba(79,195,247,0.35); text-align:left; font-size:0.92rem; }
+.potm-badge { margin:10px 0; padding:8px 16px; border-radius:999px; background:rgba(255,183,77,0.2); border:1px solid var(--accent); font-weight:700; }
+.venue-report { margin:8px 0 12px; font-size:0.9rem; color:var(--text2); }
+.toss-decision-btns { display:flex; justify-content:center; gap:12px; margin:14px 0; }
+.dim { color:var(--text3); font-size:0.82rem; }
+
+@media (max-width: 900px) {
+  .auction-layout, .svg-visuals-grid { grid-template-columns:1fr; }
+}
+
+/* ─── Variant A: TV Broadcast Command Center + Hoverable Trait Tooltips ─── */
+.va-scorebug {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+  background:linear-gradient(135deg, rgba(22,34,58,0.95), rgba(14,22,39,0.95));
+  border:1px solid var(--border); border-radius:14px; padding:12px 18px; margin-bottom:12px;
+}
+.scoreboard.compact { margin:0; padding:0; background:transparent; border:none; gap:14px; }
+.scorebug-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.live-controls-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.paused-badge { color:#ffb74d; font-size:0.84rem; font-weight:700; }
+.this-over-row { display:flex; align-items:center; gap:6px; }
+
+.va-arena-grid { display:grid; grid-template-columns:255px 1fr 255px; gap:14px; align-items:start; }
+.va-card { background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:14px; }
+.va-card-title { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text3); margin:0 0 10px 0; }
+
+.player-dna-block { padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--border); }
+.player-dna-block.secondary { margin-bottom:10px; }
+.dna-header { display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:6px; font-size:0.92rem; }
+.dna-score { font-weight:800; font-size:0.9rem; }
+.dna-score.gold { color:#ffb74d; }
+.dna-score.purple { color:#ba68c8; }
+
+.stat-bar-row { display:grid; grid-template-columns:34px 1fr 26px; align-items:center; gap:7px; font-size:0.76rem; margin:4px 0; }
+.stat-code { color:var(--text3); font-weight:600; }
+.stat-track { height:6px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden; }
+.stat-fill { height:100%; border-radius:99px; transition:width 0.3s ease; }
+.stat-num { text-align:right; font-size:0.78rem; }
+
+.pill-wrap { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0; }
+.trait-pill {
+  position:relative; display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px;
+  font-size:0.72rem; font-weight:700; cursor:help;
+  background:rgba(79,195,247,0.14); color:#4fc3f7; border:1px solid rgba(79,195,247,0.35);
+}
+.trait-pill.bowl { background:rgba(186,104,200,0.15); color:#ce93d8; border-color:rgba(186,104,200,0.38); }
+.trait-pill.synergy { background:rgba(255,183,77,0.16); color:#ffb74d; border-color:rgba(255,183,77,0.42); }
+.trait-tooltip {
+  display:none; position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  width:230px; padding:10px 12px; border-radius:10px; background:#070b14;
+  border:1px solid rgba(255,255,255,0.22); box-shadow:0 12px 30px rgba(0,0,0,0.7);
+  z-index:999; text-align:left; pointer-events:none;
+}
+.trait-pill:hover .trait-tooltip { display:block; }
+.tt-title { font-size:0.82rem; font-weight:800; color:#fff; margin-bottom:4px; }
+.tt-up { font-size:0.74rem; color:#66bb6a; margin-bottom:4px; line-height:1.3; }
+.tt-down { font-size:0.74rem; color:#ef5350; line-height:1.3; }
+
+.odds-bar-seg { display:flex; height:26px; border-radius:8px; overflow:hidden; margin-bottom:8px; font-size:0.74rem; font-weight:800; color:#fff; }
+.odds-bar-seg > div { display:flex; align-items:center; justify-content:center; transition:width 0.35s ease; white-space:nowrap; overflow:hidden; }
+.odds-impacts { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.odds-chip { font-size:0.73rem; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,0.05); }
+.odds-chip.good { color:#66bb6a; }
+.odds-chip.bad { color:#ef5350; }
+
+.tactic-stack { display:flex; flex-direction:column; gap:6px; }
+.tactic-btn-row { display:flex; gap:5px; }
+.tactic-btn-row .tactic-btn { flex:1; padding:5px 4px; font-size:0.74rem; text-align:center; }
+.tactic-btn-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.tactic-btn-grid .tactic-btn { padding:5px 4px; font-size:0.74rem; text-align:center; }
+.tactic-select.full { width:100%; padding:6px 8px; }
+
+@media (max-width: 1180px) {
+  .va-arena-grid { grid-template-columns:1fr; }
+}
+
+/* ─── 3-Mode Create Room & Manual Player Search Builder ─── */
+.create-mode-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:20px; }
+.mode-card {
+  background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:18px;
+  display:flex; flex-direction:column; gap:10px; justify-content:space-between;
+}
+.mode-card:hover { border-color:var(--accent); }
+.mode-icon { font-size:2rem; }
+.mode-card h3 { margin:0; font-size:1.1rem; }
+
+.manual-builder {
+  background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:18px; margin-top:10px;
+}
+.manual-builder-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+.manual-team-selector { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.manual-builder-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.manual-search-results { max-height:360px; overflow-y:auto; margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+.manual-player-row {
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.04); border:1px solid var(--border); font-size:0.88rem;
+}
+.manual-player-row.taken { opacity:0.5; }
+.manual-rosters-pane { max-height:405px; overflow-y:auto; }
+.manual-team-box { padding:10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border); margin-bottom:10px; }
+.manual-team-box.active { border-color:var(--accent); }
+.manual-team-box-head { display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.88rem; }
+.manual-chip-wrap { display:flex; flex-wrap:wrap; gap:5px; }
+.manual-chip { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgba(79,195,247,0.14); font-size:0.76rem; }
+.manual-chip button { background:none; border:none; color:#ef5350; cursor:pointer; font-weight:800; }
+
+@media (max-width: 900px) {
+  .create-mode-grid, .manual-builder-grid { grid-template-columns:1fr; }
+}
+
+/* ─── Variant A Squad Builder (War Room) + Viewport-Clamped Floating Tooltip ─── */
+#floatingTooltip {
+  display:none; position:fixed; z-index:2500;
+  width:248px; padding:10px 12px; border-radius:10px; background:#060911;
+  border:1px solid rgba(255,255,255,0.24); box-shadow:0 12px 28px rgba(0,0,0,0.8);
+  text-align:left; pointer-events:none;
+}
+.sb-compliance-bar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px;
+  padding:10px 14px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid var(--border);
+}
+.cpill { padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:700; background:var(--bg2); border:1px solid var(--border); }
+.cpill.ok { color:#66bb6a; border-color:rgba(102,187,106,0.45); background:rgba(102,187,106,0.12); }
+.cpill.warn { color:#ffb74d; border-color:rgba(255,183,77,0.45); background:rgba(255,183,77,0.12); }
+.cpill.bad { color:#ef5350; border-color:rgba(239,83,80,0.5); background:rgba(239,83,80,0.14); }
+
+.sb-warroom-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:16px; align-items:start; }
+.sb-pool-controls { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.sb-role-filters { display:flex; gap:5px; flex-wrap:wrap; }
+.sb-scout-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); gap:10px; max-height:68vh; overflow-y:auto; padding-right:4px; }
+.sb-scout-card { background:rgba(255,255,255,0.035); border:1px solid var(--border); border-radius:12px; padding:10px; }
+.sb-scout-card.in-xi { border-color:var(--accent); opacity:0.72; }
+.sb-scout-card.in-imp { border-color:#ce93d8; opacity:0.72; }
+.sb-card-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:0.9rem; }
+.role-tag { font-size:0.68rem; font-weight:800; padding:2px 6px; border-radius:5px; background:rgba(255,255,255,0.08); color:var(--text2); }
+.role-tag.WK { background:rgba(255,183,77,0.2); color:#ffb74d; }
+.role-tag.AR { background:rgba(102,187,106,0.2); color:#66bb6a; }
+.role-tag.BOWL { background:rgba(186,104,200,0.2); color:#ce93d8; }
+.role-tag.BAT { background:rgba(79,195,247,0.2); color:#4fc3f7; }
+
+.sb-mini-bars { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:6px; }
+.sb-mbar-top { display:flex; justify-content:space-between; font-size:0.68rem; color:var(--text3); margin-bottom:2px; }
+.sb-card-actions { display:flex; gap:6px; margin-top:8px; }
+
+.sb-phase-sep { font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text3); margin:10px 0 5px; }
+.sb-xi-row {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid var(--border); margin-bottom:6px;
+  cursor:grab;
+}
+.sb-xi-row.dragging { opacity:0.4; border-style:dashed; }
+.sb-xi-row.drag-over { border-color:var(--accent); background:rgba(255,183,77,0.12); }
+
+@media (max-width: 1020px) {
+  .sb-warroom-grid { grid-template-columns:1fr; }
+}
+
+/* ─── Colored Cap Emojis for Orange & Purple Cap ─── */
+.cap-emoji { display:inline-block; line-height:1; }
+.cap-orange { filter: hue-rotate(178deg) saturate(2.1) brightness(1.08); }
+.cap-purple { filter: hue-rotate(68deg) saturate(1.7) brightness(1.02); }
+
+/* ─── Room Creator Customization Panel ─── */
+.room-config-panel {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(165px, 1fr)); gap:12px;
+  background:var(--bg2); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:18px;
+}
+.rc-field { display:flex; flex-direction:column; gap:5px; }
+.rc-field label { font-size:0.76rem; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:0.05em; }
+.rc-field .tactic-select { width:100%; padding:7px 10px; font-size:0.86rem; }
