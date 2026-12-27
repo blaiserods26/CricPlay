@@ -8,6 +8,7 @@ const {
   passLot,
   closeCurrentLot,
   runAiBidderStep,
+  toggleTeamReadyToFinish,
   analyzeSquad,
   validatePlayingXI,
   getAuctionSnapshot,
@@ -116,4 +117,47 @@ test('Post-auction Squad Analyzer and Playing XI validator catch missing WK, bow
   const invalidCheck = validatePlayingXI(tooManyOS);
   assert.equal(invalidCheck.valid, false);
   assert.ok(invalidCheck.errors.some(e => e.includes('overseas')));
+});
+
+test('Auction Ready-to-Finish activates after minSquad, ends immediately when all humans agree, and hides upcoming queue', () => {
+  const auction = createAuctionState({
+    seed: 'ready-test-1',
+    teams: [
+      { id: 't1', name: 'MI', isAI: false },
+      { id: 't2', name: 'CSK', isAI: false },
+    ],
+    config: { purseCr: 120, minSquad: 2, maxSquad: 5, minBasePriceCr: 0.5 },
+  });
+
+  // Before minSquad is met, ready-to-finish must be rejected
+  const earlyReady = toggleTeamReadyToFinish(auction, 't1');
+  assert.equal(earlyReady.ok, false);
+
+  // Draft 2 players for each team
+  for (let i = 0; i < 4; i++) {
+    const lot = openNextLot(auction);
+    assert.ok(lot);
+    const buyer = i % 2 === 0 ? 't1' : 't2';
+    const other = buyer === 't1' ? 't2' : 't1';
+    placeBid(auction, buyer);
+    passLot(auction, other);
+  }
+
+  const snap = getAuctionSnapshot(auction, 't1');
+  assert.equal(snap.allMinSquadMet, true);
+  assert.equal(snap.soldLog.length, 4);
+  assert.ok(Array.isArray(snap.unsoldLog));
+  assert.equal('remainingInQueue' in snap, false, 'Snapshot must not expose upcoming player queue');
+
+  // First human marks ready -> still active
+  const r1 = toggleTeamReadyToFinish(auction, 't1');
+  assert.equal(r1.ok, true);
+  assert.equal(r1.allReady, false);
+  assert.equal(auction.status, 'active');
+
+  // Second human marks ready -> immediately completes auction
+  const r2 = toggleTeamReadyToFinish(auction, 't2');
+  assert.equal(r2.ok, true);
+  assert.equal(r2.allReady, true);
+  assert.equal(auction.status, 'completed');
 });

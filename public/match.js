@@ -770,6 +770,69 @@ socket.on('match:over-end', ({ inningsNum, overNum, runsThisOver, totalRuns, wic
   updateBowlerDropdown(eligibleBowlers);
 });
 
+// ─── 3s Next Bowler & 5s Next Batter Live Selection Prompts ───
+let promptCountdownTimer = null;
+function clearQuickPrompt() {
+  if (promptCountdownTimer) { clearInterval(promptCountdownTimer); promptCountdownTimer = null; }
+  if ($('#quickDecisionBanner')) $('#quickDecisionBanner').style.display = 'none';
+}
+
+socket.on('match:select-bowler-prompt', ({ durationSec, bowlingTeam, eligibleBowlers }) => {
+  if (myTeam !== bowlingTeam || !$('#quickDecisionBanner')) return;
+  clearQuickPrompt();
+  let sec = durationSec;
+  const banner = $('#quickDecisionBanner');
+  banner.style.display = 'block';
+  banner.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>⚾ Select Next Bowler</strong>
+      <span class="qd-timer" id="qdTimer">${sec}s</span>
+    </div>
+    <div class="qd-btn-wrap">
+      ${(eligibleBowlers || []).map(b => `<button class="tactic-btn qd-bowler-btn" data-bid="${b.id}">${b.name} <span class="dim">(${b.oversBowled}/${b.maxOvers} ov)</span></button>`).join('')}
+    </div>`;
+  banner.querySelectorAll('.qd-bowler-btn').forEach(btn => {
+    btn.onclick = () => {
+      socket.emit('bowler:queue', { bowlerId: btn.dataset.bid, bowlingPlan: $('#selBowlPlan')?.value || 'AUTO' });
+      clearQuickPrompt();
+    };
+  });
+  promptCountdownTimer = setInterval(() => {
+    sec--;
+    if ($('#qdTimer')) $('#qdTimer').textContent = `${Math.max(0, sec)}s`;
+    if (sec <= 0) clearQuickPrompt();
+  }, 1000);
+});
+socket.on('match:select-bowler-close', clearQuickPrompt);
+
+socket.on('match:select-batter-prompt', ({ durationSec, battingTeam, currentIncomingId, availableBatters }) => {
+  if (myTeam !== battingTeam || !$('#quickDecisionBanner')) return;
+  clearQuickPrompt();
+  let sec = durationSec;
+  const banner = $('#quickDecisionBanner');
+  banner.style.display = 'block';
+  banner.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>🏏 Wicket! Choose Next Batter</strong>
+      <span class="qd-timer" id="qdTimer">${sec}s</span>
+    </div>
+    <div class="qd-btn-wrap">
+      ${(availableBatters || []).map(b => `<button class="tactic-btn ${b.id === currentIncomingId ? 'active' : ''} qd-batter-btn" data-pid="${b.id}">${b.name} <span class="role-tag ${b.role}">${b.role}</span></button>`).join('')}
+    </div>`;
+  banner.querySelectorAll('.qd-batter-btn').forEach(btn => {
+    btn.onclick = () => {
+      socket.emit('batter:select', { batterId: btn.dataset.pid });
+      clearQuickPrompt();
+    };
+  });
+  promptCountdownTimer = setInterval(() => {
+    sec--;
+    if ($('#qdTimer')) $('#qdTimer').textContent = `${Math.max(0, sec)}s`;
+    if (sec <= 0) clearQuickPrompt();
+  }, 1000);
+});
+socket.on('match:select-batter-close', clearQuickPrompt);
+
 socket.on('match:pundit-desk', ({ stage, text, source }) => {
   const el = stage === 'innings_break' ? $('#breakPunditDesk') : $('#resultPunditDesk');
   if (el) {

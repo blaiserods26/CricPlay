@@ -271,8 +271,23 @@
             <div class="auction-actions">
               <button class="btn btn-primary btn-lg" id="btnAuctionBid">Bid</button>
               <button class="btn btn-secondary btn-lg" id="btnAuctionPass">Pass</button>
+              <button class="btn btn-primary" id="btnAuctionReadyFinish" style="display:none;background:#66bb6a;color:#0b101b;">✅ Ready to Start Tournament</button>
               <span class="max-bid-hint" id="lotMaxBidHint"></span>
             </div>
+          </div>
+
+          <!-- Auction Intel Panel: My Squad, Other Teams, Sold & Unsold (NO upcoming spoilers!) -->
+          <div class="auction-intel-panel">
+            <div class="sc-tabs" id="auctionIntelTabs">
+              <button class="sc-tab active" data-auc-tab="mine">🏏 My Squad</button>
+              <button class="sc-tab" data-auc-tab="others">🏟️ Other Teams</button>
+              <button class="sc-tab" data-auc-tab="sold">✅ Sold (<span id="aucSoldCount">0</span>)</button>
+              <button class="sc-tab" data-auc-tab="unsold">⏭️ Unsold (<span id="aucUnsoldCount">0</span>)</button>
+            </div>
+            <div class="auc-tab-panel" id="aucTabMine"></div>
+            <div class="auc-tab-panel" id="aucTabOthers" style="display:none;"></div>
+            <div class="auc-tab-panel" id="aucTabSold" style="display:none;"></div>
+            <div class="auc-tab-panel" id="aucTabUnsold" style="display:none;"></div>
           </div>
         </div>
         <aside class="auction-sidebar">
@@ -439,8 +454,9 @@
               </div>
             </div>
 
-            <!-- Milestone Banner -->
+            <!-- Milestone Banner & Quick Captain Decision Prompts (3s Bowler / 5s Batter) -->
             <div class="milestone-banner" id="milestoneBanner" style="display:none;"></div>
+            <div class="quick-decision-banner" id="quickDecisionBanner" style="display:none;"></div>
 
             <!-- 3-Column Broadcast Arena -->
             <div class="va-arena-grid">

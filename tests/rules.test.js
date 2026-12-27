@@ -10,6 +10,7 @@ const {
   createMatchState,
   setCurrentBowler,
   applyDelivery,
+  selectIncomingBatter,
   startSecondInnings,
   finalizeMatch,
   getScorecard,
@@ -240,4 +241,30 @@ test('Official IPL Impact Sub rule blocks overseas sub when starting XI has 4 ov
   const xiWith3OS = xiWith4OS.map((p, idx) => idx === 1 ? resolvePlayer('Robin Minz', 1) : p);
   const allowedOS = canActivateImpactSub({ startingXI: xiWith3OS, subInDna: overseasSub });
   assert.equal(allowedOS.allowed, true);
+});
+
+test('Part-time pure batsmen are excluded from primary eligible bowlers and selectIncomingBatter swaps incoming 0-ball batter', () => {
+  const state = makeMatch();
+  const miXI = state.squads['Mumbai Indians'];
+
+  // Tilak Varma & Tim David are pure BATters (low bowling stats) -> must NOT appear in primary eligible bowlers
+  const miEligible = getEligibleBowlers(miXI, {}, null, 4);
+  assert.ok(!miEligible.some(p => p.id === 'tilak_varma'), 'Pure batter Tilak Varma must not be offered as primary bowler');
+  assert.ok(!miEligible.some(p => p.id === 'tim_david'), 'Pure batter Tim David must not be offered as primary bowler');
+  assert.ok(miEligible.some(p => p.id === 'jasprit_bumrah'));
+  assert.ok(miEligible.some(p => p.id === 'hardik_pandya'));
+
+  // Wicket falls -> default #3 (Suryakumar Yadav) comes in at 0 balls; swap to Hardik Pandya
+  setCurrentBowler(state, 'deepak_chahar');
+  applyDelivery(state, { bowlerId: 'deepak_chahar', batterRuns: 0, wicket: { type: 'bowled' } });
+  const inn = state.innings[1];
+  assert.equal(inn.strikerId, 'suryakumar_yadav');
+
+  const swapRes = selectIncomingBatter(state, 'hardik_pandya');
+  assert.equal(swapRes.ok, true);
+  assert.equal(inn.strikerId, 'hardik_pandya');
+  assert.equal(inn.batters['hardik_pandya'].balls, 0);
+  // Suryakumar Yadav should still be available to bat later
+  assert.equal(Boolean(inn.batters['suryakumar_yadav'].out), false);
+  assert.ok(inn.battingOrder.includes('suryakumar_yadav'));
 });

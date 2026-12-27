@@ -80,7 +80,9 @@ function createAuctionState({
     queue: orderedQueue,
     queueIdx: 0,
     unsold: [],
+    soldLog: [],
     soldPlayerIds: new Set(),
+    readyToFinishTeamIds: [],
     teams: teamStates,
     currentLot: null,
     eventLog: [],
@@ -223,9 +225,19 @@ function closeCurrentLot(auction) {
       throw new Error(`Invariant violation: player ${lot.player.id} already sold`);
     }
     winner.purseCr = roundCr(winner.purseCr - lot.currentBidCr);
-    winner.roster.push(lot.player);
+    winner.roster.push({ ...lot.player, boughtPriceCr: lot.currentBidCr });
     if (lot.player.overseas) winner.overseasCount += 1;
     auction.soldPlayerIds.add(lot.player.id);
+    auction.soldLog = auction.soldLog || [];
+    auction.soldLog.push({
+      playerId: lot.player.id,
+      playerName: lot.player.name,
+      role: lot.player.role,
+      overseas: lot.player.overseas,
+      teamId: winner.id,
+      teamName: winner.name,
+      priceCr: lot.currentBidCr,
+    });
 
     outcome = {
       type: 'sold',
@@ -421,16 +433,47 @@ function validatePlayingXI(xiPlayers, { maxOverseasXI = 4 } = {}) {
   return { valid: errors.length === 0, errors };
 }
 
+function areAllTeamsAtMinSquad(auction) {
+  return Object.values(auction.teams).every(t => t.roster.length >= auction.rules.minSquad);
+}
+
+function toggleTeamReadyToFinish(auction, teamId) {
+  if (!areAllTeamsAtMinSquad(auction)) {
+    return { ok: false, error: `All teams must draft at least ${auction.rules.minSquad} players first` };
+  }
+  auction.readyToFinishTeamIds = auction.readyToFinishTeamIds || [];
+  if (!auction.readyToFinishTeamIds.includes(teamId)) {
+    auction.readyToFinishTeamIds.push(teamId);
+  }
+  const humanTeams = Object.values(auction.teams).filter(t => !t.isAI);
+  const allHumansReady = humanTeams.every(t => auction.readyToFinishTeamIds.includes(t.id));
+  if (allHumansReady) {
+    auction.status = 'completed';
+    auction.currentLot = null;
+  }
+  return { ok: true, allReady: allHumansReady, readyTeamIds: [...auction.readyToFinishTeamIds] };
+}
+
 function getAuctionSnapshot(auction, viewingTeamId = null) {
   const lot = auction.currentLot;
   const viewingTeam = viewingTeamId ? auction.teams[viewingTeamId] : null;
+  const allMinSquadMet = areAllTeamsAtMinSquad(auction);
   return {
     roomId: auction.roomId,
     status: auction.status,
     sequence: auction.sequence,
     rules: auction.rules,
-    remainingInQueue: Math.max(0, auction.queue.length - auction.queueIdx),
+    allMinSquadMet,
+    readyToFinishTeamIds: [...(auction.readyToFinishTeamIds || [])],
     unsoldCount: auction.unsold.length,
+    soldLog: [...(auction.soldLog || [])],
+    unsoldLog: (auction.unsold || []).map(p => ({
+      playerId: p.id,
+      playerName: p.name,
+      role: p.role,
+      overseas: p.overseas,
+      basePriceCr: p.basePriceCr,
+    })),
     currentLot: lot ? {
       player: lot.player,
       basePriceCr: lot.basePriceCr,
@@ -468,5 +511,7 @@ module.exports = {
   runAiBidderStep,
   analyzeSquad,
   validatePlayingXI,
+  areAllTeamsAtMinSquad,
+  toggleTeamReadyToFinish,
   getAuctionSnapshot,
 };

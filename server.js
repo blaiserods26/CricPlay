@@ -10,6 +10,7 @@ const { getEligibleBowlers } = require('./engine/rules');
 const { createRng } = require('./engine/rng');
 const {
   createMatchState,
+  selectIncomingBatter,
   startSecondInnings,
   finalizeMatch,
   getScorecard,
@@ -36,6 +37,7 @@ const {
   closeCurrentLot,
   runAiBidderStep,
   analyzeSquad,
+  toggleTeamReadyToFinish,
   getAuctionSnapshot,
 } = require('./engine/auctionManager');
 const {
@@ -209,34 +211,40 @@ function startAuctionClock(code) {
   }, 1000);
 }
 
+function finishAuctionAndMoveToSquadBuild(code) {
+  const room = roomStore.getRoom(code);
+  if (!room || !room.auction) return;
+  clearAuctionTimer(room);
+  for (const t of Object.values(room.auction.teams)) {
+    room.teams[t.name] = t.roster.map(p => p.name);
+    const ownerToken = room.teamOwners[t.name];
+    if (ownerToken && room.players[ownerToken]?.isAI) {
+      room.players[ownerToken].xi = t.roster.slice(0, 11).map(p => p.name);
+      room.players[ownerToken].impact = t.roster.slice(11, 14).map(p => ({ name: p.name, role: 'batting' }));
+      room.players[ownerToken].ready = true;
+    }
+  }
+  room.phase = 'squad-build';
+  roomStore.saveRoom(code);
+  io.to(code).emit('auction:complete', { teams: room.auction.teams });
+  for (const pdata of Object.values(room.players)) {
+    if (pdata.isAI || !pdata.socketId) continue;
+    const squadNames = room.teams[pdata.team] || [];
+    const squadDna = squadNames.map((n, i) => resolvePlayer(n, i));
+    io.to(pdata.socketId).emit('phase-squad-build', {
+      teamName: pdata.team,
+      squad: squadNames,
+      analysis: analyzeSquad(squadDna),
+    });
+  }
+}
+
 function advanceAuctionLot(code) {
   const room = roomStore.getRoom(code);
   if (!room || !room.auction) return;
   const lot = openNextLot(room.auction);
   if (!lot) {
-    clearAuctionTimer(room);
-    for (const t of Object.values(room.auction.teams)) {
-      room.teams[t.name] = t.roster.map(p => p.name);
-      const ownerToken = room.teamOwners[t.name];
-      if (ownerToken && room.players[ownerToken]?.isAI) {
-        room.players[ownerToken].xi = t.roster.slice(0, 11).map(p => p.name);
-        room.players[ownerToken].impact = t.roster.slice(11, 14).map(p => ({ name: p.name, role: 'batting' }));
-        room.players[ownerToken].ready = true;
-      }
-    }
-    room.phase = 'squad-build';
-    roomStore.saveRoom(code);
-    io.to(code).emit('auction:complete', { teams: room.auction.teams });
-    for (const pdata of Object.values(room.players)) {
-      if (pdata.isAI || !pdata.socketId) continue;
-      const squadNames = room.teams[pdata.team] || [];
-      const squadDna = squadNames.map((n, i) => resolvePlayer(n, i));
-      io.to(pdata.socketId).emit('phase-squad-build', {
-        teamName: pdata.team,
-        squad: squadNames,
-        analysis: analyzeSquad(squadDna),
-      });
-    }
+    finishAuctionAndMoveToSquadBuild(code);
     return;
   }
   roomStore.saveRoom(code);
@@ -473,6 +481,22 @@ io.on('connection', (socket) => {
     }
   });
 
+  // AUCTION READY TO FINISH (once all teams hit minSquad)
+  socket.on('auction:ready-finish', () => {
+    const code = socket.roomCode;
+    const room = roomStore.getRoom(code);
+    const pdata = roomStore.getPlayerBySocket(code, socket.id);
+    if (!room || !room.auction || !pdata?.team) return;
+    const res = toggleTeamReadyToFinish(room.auction, pdata.team);
+    if (!res.ok) return socket.emit('error-msg', res.error);
+    roomStore.saveRoom(code);
+    if (res.allReady) {
+      finishAuctionAndMoveToSquadBuild(code);
+    } else {
+      emitAuctionState(code);
+    }
+  });
+
   // SUBMIT SQUAD
   socket.on('submit-squad', ({ xi, impact }) => {
     const code = socket.roomCode;
@@ -594,6 +618,30 @@ io.on('connection', (socket) => {
     match.tactics.queuedBowlerId = bowlerId;
     if (bowlingPlan) match.tactics.bowlingPlan = bowlingPlan;
     socket.emit('bowler:queued', { bowlerId, bowlingPlan: match.tactics.bowlingPlan });
+    if (typeof match.bowlerSelectResolver === 'function') {
+      const resolve = match.bowlerSelectResolver;
+      match.bowlerSelectResolver = null;
+      resolve();
+    }
+  });
+
+  // SELECT NEXT BATTER ON WICKET (5s timer window)
+  socket.on('batter:select', ({ batterId }) => {
+    const code = socket.roomCode;
+    const room = roomStore.getRoom(code);
+    const match = room?.currentMatch;
+    const pdata = roomStore.getPlayerBySocket(code, socket.id);
+    if (!room || !match || !match.engineState || !pdata) return;
+    const inn = match.engineState.innings[match.engineState.inningsNum];
+    if (!inn || pdata.team !== inn.battingTeam) return;
+    const res = selectIncomingBatter(match.engineState, batterId);
+    if (!res.ok) return socket.emit('error-msg', res.error);
+    io.to(code).emit('match:batter-selected', { batterId: res.batterId, name: match.engineState.playerDna[res.batterId]?.name });
+    if (typeof match.batterSelectResolver === 'function') {
+      const resolve = match.batterSelectResolver;
+      match.batterSelectResolver = null;
+      resolve();
+    }
   });
 
   // HOST SPEED CONTROL
@@ -990,6 +1038,72 @@ async function startInnings(code, inningsNum, { resuming = false } = {}) {
 
     const delayMs = getBallDelayMs(ev, room.speedMode, milestones);
     if (delayMs > 0) await sleep(delayMs);
+
+    // 5-second Next Batter selection window on wicket (if batting team is human-controlled)
+    if (ev.wicket && !inn.isComplete && room.speedMode !== 'instant') {
+      const batOwner = room.players[room.teamOwners[battingTeam]];
+      if (batOwner && !batOwner.isAI) {
+        const incomingId = inn.batters[inn.strikerId]?.balls === 0 ? inn.strikerId : inn.nonStrikerId;
+        const availableBatters = inn.battingOrder
+          .filter(id => id === incomingId || (!inn.batters[id].batted && !inn.batters[id].dismissed))
+          .map(id => ({
+            id,
+            name: state.playerDna[id]?.name || id,
+            role: state.playerDna[id]?.role || 'BAT',
+            traits: state.playerDna[id]?.traits || [],
+          }));
+        if (availableBatters.length > 1) {
+          io.to(code).emit('match:select-batter-prompt', {
+            durationSec: 5,
+            battingTeam,
+            currentIncomingId: incomingId,
+            availableBatters,
+          });
+          await new Promise(resolve => {
+            match.batterSelectResolver = resolve;
+            setTimeout(() => {
+              if (match.batterSelectResolver === resolve) {
+                match.batterSelectResolver = null;
+                resolve();
+              }
+            }, 5000);
+          });
+          io.to(code).emit('match:select-batter-close');
+        }
+      }
+    }
+
+    // 3-second Next Bowler selection pause at end of over (if bowling team is human-controlled & unqueued)
+    if (ev.isOverComplete && !inn.isComplete && room.speedMode !== 'instant' && !match.tactics.queuedBowlerId) {
+      const bowlOwner = room.players[room.teamOwners[bowlingTeam]];
+      if (bowlOwner && !bowlOwner.isAI) {
+        const legalMap = {};
+        for (const [pid, bw] of Object.entries(inn.bowlers)) legalMap[pid] = bw.legalBalls;
+        const eligible = getEligibleBowlers(state.squads[bowlingTeam], legalMap, inn.lastBowlerId, state.rules.maxOversPerBowler).map(p => ({
+          id: p.id,
+          name: p.name,
+          bowlStyle: p.bowlStyle,
+          oversBowled: Math.floor((legalMap[p.id] || 0) / 6),
+          maxOvers: state.rules.maxOversPerBowler,
+          traits: p.traits,
+        }));
+        io.to(code).emit('match:select-bowler-prompt', {
+          durationSec: 3,
+          bowlingTeam,
+          eligibleBowlers: eligible,
+        });
+        await new Promise(resolve => {
+          match.bowlerSelectResolver = resolve;
+          setTimeout(() => {
+            if (match.bowlerSelectResolver === resolve) {
+              match.bowlerSelectResolver = null;
+              resolve();
+            }
+          }, 3000);
+        });
+        io.to(code).emit('match:select-bowler-close');
+      }
+    }
   }
 
   match.loopActive = false;

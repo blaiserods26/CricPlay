@@ -82,6 +82,19 @@ $('#btnJoinRoom').onclick = () => {
   localStorage.setItem('cp_name', name);
   socket.emit('join-room', { code, playerName: name, playerToken: myPlayerToken });
 };
+if ($('#joinCode')) {
+  $('#joinCode').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('#btnJoinRoom').click(); }
+  });
+}
+if ($('#landingName')) {
+  $('#landingName').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && $('#joinPanel')?.style.display !== 'none') {
+      e.preventDefault();
+      $('#btnJoinRoom').click();
+    }
+  });
+}
 
 // ─── Create Room: 3-Mode Selector & Manual Player Search Builder (OCR removed) ───
 const IPL_TEAM_NAMES = [
@@ -380,7 +393,70 @@ socket.on('auction:state', (snap) => {
       <div><strong>${t.name}</strong>${t.isAI ? ' 🤖' : ''}</div>
       <div>₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount}/${snap.rules.maxSquad} (OS ${t.overseasCount})</div>
     </div>`).join('');
+
+  // Ready to finish auction button (visible once ALL teams reach minSquad)
+  const readyBtn = $('#btnAuctionReadyFinish');
+  if (readyBtn) {
+    if (snap.allMinSquadMet) {
+      const humanCount = (snap.teams || []).filter(t => !t.isAI).length;
+      const readyCount = (snap.readyToFinishTeamIds || []).length;
+      const iAmReady = (snap.readyToFinishTeamIds || []).includes(myTeam);
+      readyBtn.style.display = 'inline-flex';
+      readyBtn.disabled = iAmReady;
+      readyBtn.textContent = iAmReady ? `✅ Ready (${readyCount}/${humanCount})` : `✅ Ready to Start Tournament (${readyCount}/${humanCount})`;
+    } else {
+      readyBtn.style.display = 'none';
+    }
+  }
+
+  // Auction Intel Tabs: My Squad, Other Teams, Sold, Unsold (no upcoming spoilers)
+  const myTeamObj = (snap.teams || []).find(t => t.id === myTeam);
+  if ($('#aucTabMine')) {
+    const mine = myTeamObj?.roster || [];
+    $('#aucTabMine').innerHTML = mine.length === 0
+      ? '<p class="dim">You have not purchased any players yet.</p>'
+      : mine.map(p => `<div class="auc-list-row"><span><strong>${p.name}</strong>${p.overseas ? ' ✈️' : ''} <span class="role-tag ${p.role}">${p.role}</span></span><span class="dim">₹${(p.boughtPriceCr ?? p.basePriceCr).toFixed(2)} Cr</span></div>`).join('');
+  }
+  if ($('#aucTabOthers')) {
+    const others = (snap.teams || []).filter(t => t.id !== myTeam);
+    $('#aucTabOthers').innerHTML = others.map(t => `
+      <div class="auc-other-box">
+        <div class="auc-other-head"><strong>${t.name}${t.isAI ? ' 🤖' : ''}</strong><span class="dim">₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount} players (OS ${t.overseasCount})</span></div>
+        <div class="auc-other-chips">${(t.roster || []).map(p => `<span class="manual-chip">${p.name}${p.overseas ? '✈️' : ''} (${p.role})</span>`).join('') || '<span class="dim">No players yet</span>'}</div>
+      </div>`).join('');
+  }
+  if ($('#aucSoldCount')) $('#aucSoldCount').textContent = String((snap.soldLog || []).length);
+  if ($('#aucTabSold')) {
+    const sold = [...(snap.soldLog || [])].reverse();
+    $('#aucTabSold').innerHTML = sold.length === 0
+      ? '<p class="dim">No players sold yet.</p>'
+      : sold.map(s => `<div class="auc-list-row"><span><strong>${s.playerName}</strong>${s.overseas ? ' ✈️' : ''} <span class="role-tag ${s.role}">${s.role}</span></span><span>→ <strong>${s.teamName}</strong> (₹${s.priceCr.toFixed(2)} Cr)</span></div>`).join('');
+  }
+  if ($('#aucUnsoldCount')) $('#aucUnsoldCount').textContent = String((snap.unsoldLog || []).length);
+  if ($('#aucTabUnsold')) {
+    const unsold = [...(snap.unsoldLog || [])].reverse();
+    $('#aucTabUnsold').innerHTML = unsold.length === 0
+      ? '<p class="dim">No unsold players yet.</p>'
+      : unsold.map(u => `<div class="auc-list-row"><span><strong>${u.playerName}</strong>${u.overseas ? ' ✈️' : ''} <span class="role-tag ${u.role}">${u.role}</span></span><span class="dim">Base ₹${u.basePriceCr.toFixed(2)} Cr</span></div>`).join('');
+  }
 });
+
+// Auction Intel Tab Switcher
+$$('[data-auc-tab]').forEach(btn => {
+  btn.onclick = () => {
+    $$('[data-auc-tab]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.aucTab;
+    ['Mine', 'Others', 'Sold', 'Unsold'].forEach(k => {
+      const el = $(`#aucTab${k}`);
+      if (el) el.style.display = k.toLowerCase() === target ? 'block' : 'none';
+    });
+  };
+});
+
+if ($('#btnAuctionReadyFinish')) {
+  $('#btnAuctionReadyFinish').onclick = () => socket.emit('auction:ready-finish');
+}
 
 socket.on('auction:tick', ({ clockSec }) => {
   if ($('#auctionClock')) $('#auctionClock').textContent = `${clockSec}s`;
@@ -409,7 +485,7 @@ function renderTeamCards(teams, taken={}) {
     const isTaken=taken[t]; const isMine=myTeam===t;
     d.className=`team-card${isMine?' selected':''}${isTaken&&!isMine?' taken':''}`;
     d.style.borderColor=isMine?meta.color:'';
-    d.innerHTML=`<div class="tc-short" style="color:${meta.color}">${meta.short}</div><div class="tc-name">${t}</div><div class="tc-ground">${meta.ground}</div>${isTaken?`<div class="tc-owner">${isTaken}</div>`:''}`;
+    d.innerHTML=`<div class="tc-short" style="color:${meta.color}">${meta.short}</div><div class="tc-name">${t}</div><div class="tc-ground">${meta.ground}</div><div class="tc-owner ${isTaken ? 'filled' : 'empty'}">${isTaken || '&nbsp;'}</div>`;
     if(!isTaken||isMine) d.onclick=()=>socket.emit('select-team',{teamName:t});
     c.appendChild(d);
   });

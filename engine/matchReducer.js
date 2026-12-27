@@ -515,6 +515,43 @@ function applyDelivery(state, input) {
   return event;
 }
 
+function selectIncomingBatter(state, chosenBatterId) {
+  const inn = getActiveInnings(state);
+  if (!inn || inn.isComplete) return { ok: false, error: 'Innings not active' };
+  const chosen = inn.batters[chosenBatterId];
+  if (!chosen || chosen.dismissed) return { ok: false, error: 'Batter not available' };
+
+  // Identify the newly arrived batter (0 balls faced) and swap with chosen unbatted player
+  const striker = inn.batters[inn.strikerId];
+  const nonStriker = inn.batters[inn.nonStrikerId];
+  const replaceSlot = (striker && striker.balls === 0 && !striker.dismissed)
+    ? 'strikerId'
+    : (nonStriker && nonStriker.balls === 0 && !nonStriker.dismissed)
+      ? 'nonStrikerId'
+      : null;
+
+  if (!replaceSlot) return { ok: false, error: 'No new batter slot available to swap' };
+  if (inn[replaceSlot] === chosenBatterId) return { ok: true, batterId: chosenBatterId };
+  if (chosen.batted) return { ok: false, error: 'Batter has already batted' };
+
+  const currentIncomingId = inn[replaceSlot];
+  const currIdx = inn.battingOrder.indexOf(currentIncomingId);
+  const chosenIdx = inn.battingOrder.indexOf(chosenBatterId);
+  if (currIdx < 0 || chosenIdx < 0) return { ok: false, error: 'Batter not in batting order' };
+
+  // Swap positions in battingOrder and transfer active crease slot
+  inn.battingOrder[currIdx] = chosenBatterId;
+  inn.battingOrder[chosenIdx] = currentIncomingId;
+  inn.batters[currentIncomingId].batted = false;
+  inn.batters[chosenBatterId].batted = true;
+  inn[replaceSlot] = chosenBatterId;
+
+  if (inn.currentPartnership) {
+    inn.currentPartnership.batters = [inn.strikerId, inn.nonStrikerId].filter(Boolean);
+  }
+  return { ok: true, batterId: chosenBatterId };
+}
+
 function startSecondInnings(state) {
   const inn1 = state.innings[1];
   if (!inn1 || !inn1.isComplete) {
@@ -647,6 +684,7 @@ function getMatchSnapshot(state) {
 module.exports = {
   createMatchState,
   setCurrentBowler,
+  selectIncomingBatter,
   applyDelivery,
   startSecondInnings,
   finalizeMatch,

@@ -31,8 +31,14 @@ function isDismissalAllowedOnFreeHit(dismissalType) {
 
 function isBowlerProfile(playerDna) {
   if (!playerDna) return false;
-  if (playerDna.bowlStyle && playerDna.bowlStyle !== 'NONE') return true;
-  return playerDna.role === 'BOWL' || playerDna.role === 'AR';
+  if (playerDna.role === 'BOWL' || playerDna.role === 'AR') return true;
+  // Exclude pure batters with occasional part-time bowling (wkt < 60) from primary bowler pool
+  if (playerDna.bowlStyle && playerDna.bowlStyle !== 'NONE') {
+    const wkt = playerDna.stats?.bowl?.wkt || 0;
+    const ecn = playerDna.stats?.bowl?.ecn || 0;
+    return wkt >= 60 || ecn >= 64;
+  }
+  return false;
 }
 
 /**
