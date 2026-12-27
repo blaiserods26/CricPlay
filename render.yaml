@@ -11,3 +11,5 @@ services:
         value: 20.18.0
       - key: NODE_ENV
         value: production
+      - key: GA_MEASUREMENT_ID
+        sync: false

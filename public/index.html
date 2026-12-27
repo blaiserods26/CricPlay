@@ -12,12 +12,15 @@
 <body>
   <div class="bg-particles" id="bgParticles"></div>
 
-  <!-- HEADER -->
+  <!-- HEADER (Variant B: Hamburger + Slide-Over Drawer on Mobile, Topbar on Desktop) -->
   <header class="header">
     <div class="header-inner">
-      <div class="logo" onclick="showScreen('landing')">
-        <div class="logo-icon">🏏</div>
-        <div class="logo-text"><h1>CricPlay</h1><span class="logo-subtitle">Multiplayer Cricket Simulator</span></div>
+      <div class="header-left">
+        <button class="btn-icon mobile-hamburger" id="btnMobileMenu" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <div class="logo" onclick="showScreen('landing')">
+          <div class="logo-icon">🏏</div>
+          <div class="logo-text"><h1>CricPlay</h1><span class="logo-subtitle">Multiplayer Cricket Simulator</span></div>
+        </div>
       </div>
       <div class="header-right">
         <button class="btn btn-secondary btn-small" id="btnToggleSfx" title="Toggle Sound Effects">🔊 SFX</button>
@@ -26,6 +29,30 @@
       </div>
     </div>
   </header>
+
+  <!-- MOBILE SLIDE-OVER NAVIGATION DRAWER (Variant B) -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-head">
+      <strong>🏏 CricPlay Menu</strong>
+      <button class="btn-icon" id="btnCloseMobileDrawer" aria-label="Close navigation menu">✕</button>
+    </div>
+    <div class="mobile-drawer-meta">
+      <div class="drawer-meta-row" id="drawerRoomRow" style="display:none;">
+        <span class="dim">Room Code</span>
+        <strong id="drawerRoomCode" style="color:var(--accent);letter-spacing:0.08em;"></strong>
+      </div>
+      <div class="drawer-meta-row" id="drawerPlayerRow" style="display:none;">
+        <span class="dim">Player</span>
+        <strong id="drawerPlayerName"></strong>
+      </div>
+    </div>
+    <nav class="mobile-drawer-links">
+      <button class="drawer-link" id="drawerHomeBtn">🏠 Home / Landing</button>
+      <button class="drawer-link" id="drawerSfxBtn">🔊 Toggle Sound Effects</button>
+      <button class="drawer-link" id="drawerHubBtn" style="display:none;">📊 Jump to Points Table &amp; Hub</button>
+    </nav>
+  </aside>
 
   <main class="main-content">
     <!-- ═══ SCREEN: LANDING ═══ -->
@@ -458,6 +485,56 @@
             <div class="milestone-banner" id="milestoneBanner" style="display:none;"></div>
             <div class="quick-decision-banner" id="quickDecisionBanner" style="display:none;"></div>
 
+            <!-- Captaincy Controls (Immediately below Scoreboard for instant Batting & Bowling decisions) -->
+            <div class="captaincy-panel captaincy-top-bar" id="tacticsBar" style="display:none;">
+              <div class="captaincy-top-head">
+                <h3 class="va-card-title" style="margin:0;">🎯 Captaincy Controls</h3>
+                <span class="dim">Live impact on next delivery</span>
+              </div>
+              <div class="tactic-stack" id="battingTacticGroup" style="display:none;">
+                <div class="dim">Batting Intent</div>
+                <div class="tactic-btn-row">
+                  <button class="tactic-btn" data-bat-intent="CONSOLIDATE">🛡️ Consolidate</button>
+                  <button class="tactic-btn active" data-bat-intent="BALANCED">⚖️ Balanced</button>
+                  <button class="tactic-btn" data-bat-intent="ATTACK">🔥 Attack</button>
+                </div>
+              </div>
+              <div class="tactic-stack" id="bowlingTacticGroup" style="display:none;">
+                <div class="bowling-top-grid">
+                  <div class="bowling-ctrl-group">
+                    <div class="dim">Bowling Intent</div>
+                    <div class="tactic-btn-row">
+                      <button class="tactic-btn" data-bowl-intent="CONTAIN">Contain</button>
+                      <button class="tactic-btn active" data-bowl-intent="BALANCED">Balanced</button>
+                      <button class="tactic-btn" data-bowl-intent="STRIKE">Strike</button>
+                    </div>
+                  </div>
+                  <div class="bowling-ctrl-group">
+                    <div class="dim">Field Setup Preset</div>
+                    <div class="tactic-btn-grid">
+                      <button class="tactic-btn" data-field="ATTACKING">Attacking</button>
+                      <button class="tactic-btn active" data-field="RING">Ring</button>
+                      <button class="tactic-btn" data-field="BOUNDARY_RIDERS">Boundary</button>
+                      <button class="tactic-btn" data-field="LEG_SIDE_TRAP">Leg Trap</button>
+                    </div>
+                  </div>
+                  <div class="bowling-ctrl-group">
+                    <div class="dim">Next Over Bowler &amp; Plan</div>
+                    <div class="bowling-select-row">
+                      <select id="selNextBowler" class="tactic-select full"><option value="">Auto Next Bowler</option></select>
+                      <select id="selBowlPlan" class="tactic-select full">
+                        <option value="AUTO">Plan: Auto</option>
+                        <option value="ATTACK_STUMPS">Attack Stumps</option>
+                        <option value="WIDE_YORKERS">Wide Yorkers</option>
+                        <option value="PACE_OFF">Pace Off</option>
+                        <option value="SHORT">Short Ball</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- 3-Column Broadcast Arena -->
             <div class="va-arena-grid">
               <!-- LEFT: Batters + Stats + Hoverable Traits & Synergies -->
@@ -525,46 +602,10 @@
                 <div class="sc-panel" id="scFow" style="display:none;"></div>
               </div>
 
-              <!-- RIGHT: Current Bowler Card & Full Captaincy Controls -->
+              <!-- RIGHT: Current Bowler Card -->
               <div class="va-card" id="bowlerCaptainCard">
                 <h3 class="va-card-title">⚾ Current Bowler</h3>
                 <div id="bowlerCard" class="player-dna-block"></div>
-
-                <div class="captaincy-panel" id="tacticsBar" style="display:none;">
-                  <h3 class="va-card-title" style="margin-top:14px;">🎯 Captaincy Controls</h3>
-                  <div class="tactic-stack" id="battingTacticGroup" style="display:none;">
-                    <div class="dim">Batting Intent</div>
-                    <div class="tactic-btn-row">
-                      <button class="tactic-btn" data-bat-intent="CONSOLIDATE">Consolidate</button>
-                      <button class="tactic-btn active" data-bat-intent="BALANCED">Balanced</button>
-                      <button class="tactic-btn" data-bat-intent="ATTACK">Attack</button>
-                    </div>
-                  </div>
-                  <div class="tactic-stack" id="bowlingTacticGroup" style="display:none;">
-                    <div class="dim">Bowling Intent</div>
-                    <div class="tactic-btn-row">
-                      <button class="tactic-btn" data-bowl-intent="CONTAIN">Contain</button>
-                      <button class="tactic-btn active" data-bowl-intent="BALANCED">Balanced</button>
-                      <button class="tactic-btn" data-bowl-intent="STRIKE">Strike</button>
-                    </div>
-                    <div class="dim" style="margin-top:8px;">Field Setup Preset</div>
-                    <div class="tactic-btn-grid">
-                      <button class="tactic-btn" data-field="ATTACKING">Attacking</button>
-                      <button class="tactic-btn active" data-field="RING">Ring</button>
-                      <button class="tactic-btn" data-field="BOUNDARY_RIDERS">Boundary</button>
-                      <button class="tactic-btn" data-field="LEG_SIDE_TRAP">Leg Trap</button>
-                    </div>
-                    <div class="dim" style="margin-top:8px;">Next Over Bowler & Plan</div>
-                    <select id="selNextBowler" class="tactic-select full"><option value="">Auto Next Bowler</option></select>
-                    <select id="selBowlPlan" class="tactic-select full">
-                      <option value="AUTO">Plan: Auto</option>
-                      <option value="ATTACK_STUMPS">Attack Stumps</option>
-                      <option value="WIDE_YORKERS">Wide Yorkers</option>
-                      <option value="PACE_OFF">Pace Off</option>
-                      <option value="SHORT">Short Ball</option>
-                    </select>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

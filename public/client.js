@@ -43,11 +43,79 @@ function getRoomConfigFromUI() {
   return { maxOvers, purseCr, minSquad, maxSquad, maxOverseasXI, maxOverseas, impactSubEnabled };
 }
 
-// ─── Screen Nav ───
+// ─── Screen Nav & Mobile Drawer (Variant B) ───
+function syncMobileDrawerMeta() {
+  const codeText = $('#roomCodeDisplay')?.textContent?.trim();
+  const playerText = $('#playerBadge')?.textContent?.trim();
+  if ($('#drawerRoomRow')) {
+    $('#drawerRoomRow').style.display = codeText ? 'flex' : 'none';
+    if ($('#drawerRoomCode')) $('#drawerRoomCode').textContent = codeText || '';
+  }
+  if ($('#drawerPlayerRow')) {
+    $('#drawerPlayerRow').style.display = playerText ? 'flex' : 'none';
+    if ($('#drawerPlayerName')) $('#drawerPlayerName').textContent = playerText || '';
+  }
+  const onMatch = $('#screenMatch')?.classList.contains('active');
+  if ($('#drawerHubBtn')) $('#drawerHubBtn').style.display = onMatch ? 'flex' : 'none';
+  if ($('#drawerSfxBtn') && $('#btnToggleSfx')) {
+    $('#drawerSfxBtn').textContent = `${$('#btnToggleSfx').textContent} (Sound)`;
+  }
+}
+
+function setMobileDrawer(open) {
+  const drawer = $('#mobileDrawer');
+  const backdrop = $('#mobileDrawerBackdrop');
+  const btn = $('#btnMobileMenu');
+  if (!drawer || !backdrop) return;
+  if (open) syncMobileDrawerMeta();
+  drawer.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+}
+
+if ($('#btnMobileMenu')) $('#btnMobileMenu').onclick = () => setMobileDrawer(!$('#mobileDrawer')?.classList.contains('open'));
+if ($('#btnCloseMobileDrawer')) $('#btnCloseMobileDrawer').onclick = () => setMobileDrawer(false);
+if ($('#mobileDrawerBackdrop')) $('#mobileDrawerBackdrop').onclick = () => setMobileDrawer(false);
+if ($('#drawerHomeBtn')) $('#drawerHomeBtn').onclick = () => { setMobileDrawer(false); showScreen('landing'); };
+if ($('#drawerSfxBtn')) $('#drawerSfxBtn').onclick = () => { $('#btnToggleSfx')?.click(); syncMobileDrawerMeta(); };
+if ($('#drawerHubBtn')) $('#drawerHubBtn').onclick = () => {
+  setMobileDrawer(false);
+  const sidebar = document.querySelector('.match-sidebar');
+  if (sidebar) sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#mobileDrawer')?.classList.contains('open')) setMobileDrawer(false);
+});
+
+// ─── Optional Free Google Analytics 4 (loaded only if GA_MEASUREMENT_ID is set on server) ───
+let gaReady = false;
+function trackEvent(eventName, params = {}) {
+  if (!gaReady || typeof window.gtag !== 'function') return;
+  try { window.gtag('event', eventName, params); } catch (_) {}
+}
+(function initAnalytics() {
+  fetch('/api/config').then(r => r.json()).then(({ gaMeasurementId }) => {
+    if (!gaMeasurementId || !/^G-[A-Z0-9]+$/i.test(gaMeasurementId)) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaMeasurementId, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
+    document.head.appendChild(s);
+    gaReady = true;
+  }).catch(() => {});
+})();
+
 function showScreen(id) {
   $$('.screen').forEach(s => s.classList.remove('active'));
   const el = $(`#screen${id.charAt(0).toUpperCase()+id.slice(1)}`);
   if (el) el.classList.add('active');
+  setMobileDrawer(false);
+  syncMobileDrawerMeta();
+  trackEvent('screen_view', { screen_name: id });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function toast(msg, type='info') {
@@ -258,6 +326,7 @@ socket.on('room-created', data => {
   roomCode=data.code; isHost=true; teamMeta=data.teamMeta||{};
   localStorage.setItem('cp_last_room', roomCode);
   if (data.config) roomConfig = data.config;
+  trackEvent('room_created', { mode: data.mode || 'standard', overs: roomConfig.maxOvers });
   $('#roomBadge').style.display='inline-block'; $('#roomCodeDisplay').textContent=roomCode;
   $('#playerBadge').style.display='inline-block'; $('#playerBadge').textContent=localStorage.getItem('cp_name');
   if ($('#teamSelectRoomCode')) $('#teamSelectRoomCode').textContent = roomCode;
@@ -282,6 +351,7 @@ socket.on('room-joined', data => {
   roomCode=data.code; isHost = Boolean(data.isHost); teamMeta=data.teamMeta||{};
   localStorage.setItem('cp_last_room', roomCode);
   if (data.config) roomConfig = data.config;
+  trackEvent('room_joined', { phase: data.phase || 'lobby' });
   $('#roomBadge').style.display='inline-block'; $('#roomCodeDisplay').textContent=roomCode;
   $('#playerBadge').style.display='inline-block'; $('#playerBadge').textContent=localStorage.getItem('cp_name');
   if ($('#teamSelectRoomCode')) $('#teamSelectRoomCode').textContent = roomCode;

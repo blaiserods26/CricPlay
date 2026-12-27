@@ -500,3 +500,256 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 }
 .qd-timer { background:var(--accent); color:#0b101b; font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.82rem; }
 .qd-btn-wrap { display:flex; flex-wrap:wrap; gap:6px; }
+
+/* ==========================================================================
+   VARIANT B RESPONSIVE SYSTEM (375px -> 1440px+)
+   Restrained WCAG AA tokens, fluid clamp() typography, >=44px mobile touch
+   targets, slide-over mobile drawer, responsive tables & zero overflow.
+   ========================================================================== */
+:root {
+  --bg: #0b0f17;
+  --bg2: #111827;
+  --bg3: #131926;
+  --bg3h: #192233;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --text: #f1f5f9;
+  --text1: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #7c8ca3; /* WCAG AA on #0b0f17 and #131926 */
+  --accent: #f59e0b;
+  --accent-ink: #0b0f17;
+  --green: #22c55e;
+  --red: #ef4444;
+  --space-sm: clamp(0.65rem, 0.55rem + 0.35vw, 0.9rem);
+  --space-md: clamp(0.9rem, 0.75rem + 0.5vw, 1.25rem);
+  --space-lg: clamp(1.25rem, 1rem + 0.85vw, 1.85rem);
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Prevent CSS Grid & Flex children from causing horizontal overflow */
+.section, .match-main, .match-sidebar, .auction-main, .auction-sidebar,
+.va-card, .mode-card, .manual-search-pane, .manual-rosters-pane, .sb-warroom-grid > * {
+  min-width: 0;
+}
+
+/* Crisp WCAG Keyboard Focus Ring & Disabled States */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button:disabled, input:disabled, select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Fluid Typography */
+.hero-title { font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.6rem); line-height: 1.15; }
+.hero-desc { font-size: clamp(0.92rem, 0.88rem + 0.25vw, 1.05rem); }
+.section-header h2 { font-size: clamp(1.1rem, 0.98rem + 0.55vw, 1.45rem); }
+.code-display {
+  font-size: clamp(1.85rem, 1.3rem + 2.4vw, 3rem);
+  letter-spacing: clamp(4px, 1.6vw, 12px);
+}
+.winner-name { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.3rem); }
+
+/* Header & Variant B Mobile Slide-Over Drawer */
+.header { padding: 0 var(--space-md); }
+.header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.btn-icon {
+  min-width: 44px; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-sm); border: 1px solid var(--border);
+  background: var(--bg3); color: var(--text); font-size: 1.15rem; cursor: pointer;
+}
+.btn-icon:hover { border-color: var(--accent); }
+.mobile-hamburger { display: none; }
+
+.mobile-drawer-backdrop {
+  position: fixed; inset: 0; z-index: 190;
+  background: rgba(11, 15, 23, 0.78);
+  display: none;
+}
+.mobile-drawer-backdrop.open { display: block; }
+
+.mobile-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 200;
+  width: min(82vw, 300px);
+  background: var(--bg3);
+  border-right: 1px solid var(--border-strong);
+  padding: var(--space-md);
+  display: flex; flex-direction: column; gap: 12px;
+  transform: translateX(-100%);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.mobile-drawer-meta { display: flex; flex-direction: column; gap: 8px; }
+.drawer-meta-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border-radius: var(--r-sm);
+  background: var(--bg); border: 1px solid var(--border); font-size: 0.88rem;
+}
+.mobile-drawer-links { display: flex; flex-direction: column; gap: 8px; }
+.drawer-link {
+  min-height: 44px; width: 100%; padding: 0 14px;
+  display: flex; align-items: center; gap: 10px;
+  border-radius: var(--r-sm); border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; text-align: left;
+}
+.drawer-link:hover { border-color: var(--accent); background: var(--bg3h); }
+
+/* Responsive Tables — Horizontal Scroll Wrapper on All Scorecard & Points Tables */
+#pointsTableContainer, #scBat, #scBowl {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pts-table { min-width: 100%; }
+#scBat .pts-table, #scBowl .pts-table { min-width: 440px; }
+.pts-table th, .pts-table td { white-space: nowrap; }
+
+/* Responsive SVGs */
+.svg-card svg { max-width: 100%; height: auto; margin: 0 auto; }
+
+/* ── Tablet & Narrow Desktop (<= 1024px) ── */
+@media (max-width: 1024px) {
+  .main-content { padding: var(--space-md) var(--space-sm) 64px; }
+  .section { padding: var(--space-md); border-radius: var(--r-lg); }
+
+  /* Match Day: Put Live Match FIRST, Tournament Hub SECOND on mobile/tablet */
+  .match-layout { grid-template-columns: 1fr; gap: 16px; }
+  .match-main { order: 1; }
+  .match-sidebar { order: 2; }
+
+  /* Auction: Stack Purses below Main Lot on tablet/mobile */
+  .auction-layout { grid-template-columns: 1fr; }
+  .va-arena-grid { grid-template-columns: 1fr; }
+  .sb-warroom-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Mobile (<= 768px, tested down to 375px) ── */
+@media (max-width: 768px) {
+  .mobile-hamburger { display: inline-flex; }
+  .header-inner { height: 58px; gap: 8px; }
+  .logo-subtitle { display: none; }
+  .logo h1 { font-size: 1.25rem; }
+  .header-right .player-badge,
+  .header-right #btnToggleSfx { display: none !important; }
+  .room-badge { padding: 4px 10px; font-size: 0.76rem; }
+
+  /* Touch targets >= 44px on mobile */
+  .btn, .input-group input, .input-group select, .tactic-select, .search-input,
+  .hub-tab, .sc-tab, .speed-btn, .tactic-btn, .react-btn {
+    min-height: 44px;
+  }
+  .btn-small { min-height: 40px; padding: 6px 12px; }
+
+  /* Landing / Home */
+  .landing-hero { padding: 28px 8px; }
+  .hero-icon { font-size: 48px; margin-bottom: 10px; }
+  #resumeRoomBanner { flex-direction: column; align-items: stretch !important; text-align: center; }
+  .landing-btns { flex-direction: column; }
+  .join-panel { flex-direction: column; align-items: stretch; }
+  .join-panel .btn { width: 100%; height: 44px; }
+
+  /* Create Room & Manual Builder */
+  .room-config-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+  .create-mode-grid { grid-template-columns: 1fr; }
+  .manual-builder-grid { grid-template-columns: 1fr; }
+  .search-input { width: 100%; }
+
+  /* Lobby */
+  .lobby-code-card { width: 100%; padding: 20px 14px; }
+  .option-toggle { flex-wrap: wrap; font-size: 0.86rem; }
+
+  /* Team Select */
+  .team-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .team-card { padding: 14px 10px; min-height: 132px; }
+  .team-card .tc-short { font-size: 1.55rem; }
+
+  /* Live Auction */
+  .auction-header-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lot-top { flex-direction: column; gap: 10px; }
+  .lot-bid-box { text-align: left; }
+  .auction-actions { flex-wrap: wrap; }
+  .auction-actions .btn { flex: 1 1 130px; justify-content: center; }
+  .max-bid-hint { margin-left: 0; width: 100%; }
+
+  /* Squad Build */
+  .sb-scout-grid { grid-template-columns: 1fr; max-height: 55vh; }
+  .sb-xi-row { flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .sb-xi-row > div:first-child { flex: 1; min-width: 0; }
+  .sb-xi-row .tactic-btn { min-height: 36px; min-width: 32px; padding: 4px 8px; }
+
+  /* Match Day */
+  .va-scorebug { padding: 12px; gap: 10px; }
+  .scoreboard.compact { flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+  .score-team { min-width: 115px; text-align: left; }
+  .score-team .st-score { font-size: 1.45rem; }
+  .scorebug-right { align-items: flex-start; width: 100%; }
+  .host-speed-bar { flex-wrap: wrap; }
+  .svg-visuals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svg-card.wide { grid-column: 1 / -1; }
+  .reaction-bar { flex-wrap: wrap; }
+  .toss-card, .break-card, .result-card, .trophy-card { padding: 20px 14px; }
+  .toss-decision-btns { flex-direction: column; }
+  .swap-row { flex-direction: column; align-items: stretch; }
+  .toast-container { left: 12px; right: 12px; bottom: 12px; }
+}
+
+/* ── Small Mobile (375px–479px) ── */
+@media (max-width: 479px) {
+  .room-config-panel { grid-template-columns: 1fr; }
+  .team-cards { grid-template-columns: 1fr; }
+  .svg-visuals-grid { grid-template-columns: 1fr; }
+  .sb-mini-bars { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ─── Top Captaincy Command Bar (Immediately Below Scoreboard) ─── */
+.captaincy-top-bar {
+  background: var(--bg2);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.captaincy-top-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.bowling-top-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.bowling-ctrl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.bowling-select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+@media (max-width: 900px) {
+  .bowling-top-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bowling-select-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 479px) {
+  .bowling-select-row { grid-template-columns: 1fr; }
+}

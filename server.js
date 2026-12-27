@@ -68,6 +68,10 @@ app.get('/health', (req, res) => {
   res.status(200).json({ ok: true, uptimeSec: Math.round(process.uptime()) });
 });
 
+app.get('/api/config', (req, res) => {
+  res.json({ gaMeasurementId: (process.env.GA_MEASUREMENT_ID || '').trim() });
+});
+
 app.get('/api/players', (req, res) => {
   res.json(getCuratedPlayers());
 });
@@ -75,18 +79,18 @@ app.get('/api/players', (req, res) => {
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' }, maxHttpBufferSize: 50e6 });
 
-// ─── IPL Team Metadata ───
+// ─── IPL Team Metadata (WCAG-readable colors on dark UI) ───
 const IPL_TEAMS = {
   'Chennai Super Kings':          { short: 'CSK',  ground: 'M.A. Chidambaram Stadium, Chennai',      color: '#f9cd05' },
-  'Royal Challengers Bengaluru':  { short: 'RCB',  ground: 'M. Chinnaswamy Stadium, Bengaluru',      color: '#d4213d' },
-  'Mumbai Indians':               { short: 'MI',   ground: 'Wankhede Stadium, Mumbai',               color: '#004ba0' },
-  'Kolkata Knight Riders':        { short: 'KKR',  ground: 'Eden Gardens, Kolkata',                  color: '#3a225d' },
-  'Rajasthan Royals':             { short: 'RR',   ground: 'Sawai Mansingh Stadium, Jaipur',         color: '#ea1a85' },
-  'Sunrisers Hyderabad':          { short: 'SRH',  ground: 'Rajiv Gandhi Intl Stadium, Hyderabad',   color: '#f26522' },
-  'Delhi Capitals':               { short: 'DC',   ground: 'Arun Jaitley Stadium, Delhi',            color: '#17479e' },
-  'Punjab Kings':                 { short: 'PBKS', ground: 'IS Bindra Stadium, Mohali',              color: '#dd1f2d' },
-  'Gujarat Titans':               { short: 'GT',   ground: 'Narendra Modi Stadium, Ahmedabad',       color: '#1c1c2b' },
-  'Lucknow Super Giants':         { short: 'LSG',  ground: 'BRSABV Ekana Stadium, Lucknow',          color: '#0057e7' },
+  'Royal Challengers Bengaluru':  { short: 'RCB',  ground: 'M. Chinnaswamy Stadium, Bengaluru',      color: '#f43f5e' },
+  'Mumbai Indians':               { short: 'MI',   ground: 'Wankhede Stadium, Mumbai',               color: '#3b82f6' },
+  'Kolkata Knight Riders':        { short: 'KKR',  ground: 'Eden Gardens, Kolkata',                  color: '#b388ff' },
+  'Rajasthan Royals':             { short: 'RR',   ground: 'Sawai Mansingh Stadium, Jaipur',         color: '#f472b6' },
+  'Sunrisers Hyderabad':          { short: 'SRH',  ground: 'Rajiv Gandhi Intl Stadium, Hyderabad',   color: '#fb923c' },
+  'Delhi Capitals':               { short: 'DC',   ground: 'Arun Jaitley Stadium, Delhi',            color: '#60a5fa' },
+  'Punjab Kings':                 { short: 'PBKS', ground: 'IS Bindra Stadium, Mohali',              color: '#ef4444' },
+  'Gujarat Titans':               { short: 'GT',   ground: 'Narendra Modi Stadium, Ahmedabad',       color: '#e2e8f0' },
+  'Lucknow Super Giants':         { short: 'LSG',  ground: 'BRSABV Ekana Stadium, Lucknow',          color: '#38bdf8' },
 };
 
 // ─── Deep RoomStore with Atomic JSON Persistence ───
