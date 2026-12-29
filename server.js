@@ -219,6 +219,8 @@ function finishAuctionAndMoveToSquadBuild(code) {
   const room = roomStore.getRoom(code);
   if (!room || !room.auction) return;
   clearAuctionTimer(room);
+  room.isPaused = false;
+  room.pausedBy = null;
   for (const t of Object.values(room.auction.teams)) {
     room.teams[t.name] = t.roster.map(p => p.name);
     const ownerToken = room.teamOwners[t.name];
@@ -230,7 +232,10 @@ function finishAuctionAndMoveToSquadBuild(code) {
   }
   room.phase = 'squad-build';
   roomStore.saveRoom(code);
-  io.to(code).emit('auction:complete', { teams: room.auction.teams });
+  io.to(code).emit('auction:complete', {
+    teams: room.auction.teams,
+    reason: room.auction.completionReason || 'completed',
+  });
   for (const pdata of Object.values(room.players)) {
     if (pdata.isAI || !pdata.socketId) continue;
     const squadNames = room.teams[pdata.team] || [];
@@ -485,7 +490,7 @@ io.on('connection', (socket) => {
     }
   });
 
-  // AUCTION READY TO FINISH (once all teams hit minSquad)
+  // AUCTION COLLECTIVE SKIP / READY TO FINISH (once all teams hit 15+ players or lack funds to bid)
   socket.on('auction:ready-finish', () => {
     const code = socket.roomCode;
     const room = roomStore.getRoom(code);
@@ -497,6 +502,13 @@ io.on('connection', (socket) => {
     if (res.allReady) {
       finishAuctionAndMoveToSquadBuild(code);
     } else {
+      io.to(code).emit('auction:skip-vote', {
+        teamId: pdata.team,
+        playerName: pdata.name,
+        voted: res.voted,
+        readyCount: res.readyTeamIds.length,
+        humanCount: res.humanCount,
+      });
       emitAuctionState(code);
     }
   });

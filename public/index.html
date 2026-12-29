@@ -298,8 +298,14 @@
             <div class="auction-actions">
               <button class="btn btn-primary btn-lg" id="btnAuctionBid">Bid</button>
               <button class="btn btn-secondary btn-lg" id="btnAuctionPass">Pass</button>
-              <button class="btn btn-primary" id="btnAuctionReadyFinish" style="display:none;background:#66bb6a;color:#0b101b;">✅ Ready to Start Tournament</button>
               <span class="max-bid-hint" id="lotMaxBidHint"></span>
+            </div>
+            <div class="auction-skip-bar" id="auctionSkipBar">
+              <div class="auction-skip-info">
+                <strong id="auctionSkipTitle">⏭️ Skip to Tournament</strong>
+                <span class="dim" id="auctionSkipHint">Unlocks once every team has 15+ players or lacks funds to bid. Every player must agree.</span>
+              </div>
+              <button class="btn btn-secondary" id="btnAuctionReadyFinish" disabled>🔒 Skip to Tournament</button>
             </div>
           </div>
 

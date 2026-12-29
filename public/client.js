@@ -429,7 +429,8 @@ if ($('#btnAuctionPause')) {
   $('#btnAuctionPause').onclick = () => socket.emit('auction:toggle-pause');
 }
 
-socket.on('auction:state', (snap) => {
+function renderAuctionState(snap) {
+  if (!snap) return;
   showScreen('Auction');
   syncAuctionPauseUI();
   const lot = snap.currentLot;
@@ -453,34 +454,78 @@ socket.on('auction:state', (snap) => {
       <div class="stat-pill">FLD <strong>${lot.player.stats.fld}</strong></div>`;
     $('#lotTraits').innerHTML = (lot.player.traits || []).map(t => `<span class="trait-pill" data-trait-code="${t}">${t.replace(/_/g, ' ')}</span>`).join('');
     $('#lotSynergyPreviews').innerHTML = (lot.synergyPreviews || []).map(s => `<span class="synergy-preview-badge">🔥 ${s}</span>`).join('');
+    const cantAffordLot = lot.maxAllowedBidCr < lot.requiredNextBidCr;
     $('#btnAuctionBid').textContent = `Bid ₹${lot.requiredNextBidCr.toFixed(2)} Cr`;
-    $('#btnAuctionBid').disabled = auctionPaused || lot.highestBidderId === myTeam || lot.passedTeamIds.includes(myTeam) || lot.maxAllowedBidCr < lot.requiredNextBidCr;
+    $('#btnAuctionBid').disabled = auctionPaused || lot.highestBidderId === myTeam || lot.passedTeamIds.includes(myTeam) || cantAffordLot;
     $('#btnAuctionPass').disabled = auctionPaused || lot.highestBidderId === myTeam || lot.passedTeamIds.includes(myTeam);
-    $('#lotMaxBidHint').textContent = `Max Allowed: ₹${lot.maxAllowedBidCr.toFixed(2)} Cr`;
+    $('#lotMaxBidHint').textContent = cantAffordLot
+      ? `Insufficient funds for this lot (Max Allowed: ₹${lot.maxAllowedBidCr.toFixed(2)} Cr)`
+      : `Max Allowed: ₹${lot.maxAllowedBidCr.toFixed(2)} Cr`;
   }
-  $('#auctionTeamsBoard').innerHTML = (snap.teams || []).map(t => `
-    <div class="auction-team-row ${t.id === myTeam ? 'mine' : ''}">
-      <div><strong>${t.name}</strong>${t.isAI ? ' 🤖' : ''}</div>
-      <div>₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount}/${snap.rules.maxSquad} (OS ${t.overseasCount})</div>
-    </div>`).join('');
 
-  // Ready to finish auction button (visible once ALL teams reach minSquad)
+  const skipMin = snap.skipMinSquad ?? Math.min(15, snap.rules?.minSquad ?? 18);
+  const teams = snap.teams || [];
+  $('#auctionTeamsBoard').innerHTML = teams.map(t => {
+    const badges = [];
+    if (t.votedSkip) badges.push('<span class="auc-badge auc-badge-skip">✅ Skip Ready</span>');
+    else if (t.insufficientFunds) badges.push('<span class="auc-badge auc-badge-nofunds">💸 No Funds</span>');
+    else if (t.meetsSkipMin) badges.push(`<span class="auc-badge auc-badge-min">✓ ${skipMin}+</span>`);
+    return `
+      <div class="auction-team-row ${t.id === myTeam ? 'mine' : ''}">
+        <div class="auction-team-top">
+          <strong>${t.name}${t.isAI ? ' 🤖' : ''}</strong>
+          <span class="auc-badge-wrap">${badges.join('')}</span>
+        </div>
+        <div>₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount}/${snap.rules.maxSquad} (OS ${t.overseasCount})</div>
+      </div>`;
+  }).join('');
+
+  // Collective Skip to Tournament control (activates at 15+ players per team OR insufficient funds)
+  const skipBar = $('#auctionSkipBar');
+  const skipHint = $('#auctionSkipHint');
   const readyBtn = $('#btnAuctionReadyFinish');
+  const myTeamObj = teams.find(t => t.id === myTeam);
   if (readyBtn) {
-    if (snap.allMinSquadMet) {
-      const humanCount = (snap.teams || []).filter(t => !t.isAI).length;
-      const readyCount = (snap.readyToFinishTeamIds || []).length;
-      const iAmReady = (snap.readyToFinishTeamIds || []).includes(myTeam);
-      readyBtn.style.display = 'inline-flex';
-      readyBtn.disabled = iAmReady;
-      readyBtn.textContent = iAmReady ? `✅ Ready (${readyCount}/${humanCount})` : `✅ Ready to Start Tournament (${readyCount}/${humanCount})`;
+    const canSkip = Boolean(snap.canSkipAuction ?? snap.allMinSquadMet);
+    const humanCount = snap.humanTeamCount ?? teams.filter(t => !t.isAI).length;
+    const readyIds = snap.readyToFinishTeamIds || [];
+    const readyCount = readyIds.length;
+    const iAmReady = Boolean(myTeam && readyIds.includes(myTeam));
+
+    if (canSkip) {
+      if (skipBar) {
+        skipBar.classList.add('unlocked');
+        skipBar.classList.toggle('voted', iAmReady);
+      }
+      readyBtn.disabled = !myTeam || Boolean(myTeamObj?.isAI);
+      readyBtn.className = iAmReady ? 'btn btn-skip-voted' : 'btn btn-skip-active';
+      readyBtn.textContent = iAmReady
+        ? `✅ Voted to Skip (${readyCount}/${humanCount}) — Cancel`
+        : `⏭️ Skip to Tournament (${readyCount}/${humanCount})`;
+      if (skipHint) {
+        if (snap.skipReason === 'insufficient_funds') {
+          skipHint.textContent = `No teams have sufficient funds to bid — click Skip to Tournament (${readyCount}/${humanCount} agreed).`;
+        } else if (snap.skipReason === 'mixed') {
+          skipHint.textContent = `All teams have ${skipMin}+ players or lack bidding funds — every player must click to skip (${readyCount}/${humanCount} agreed).`;
+        } else {
+          skipHint.textContent = `All teams have ${skipMin}+ players! Every player must click Skip to Tournament to proceed (${readyCount}/${humanCount} agreed).`;
+        }
+      }
     } else {
-      readyBtn.style.display = 'none';
+      if (skipBar) {
+        skipBar.classList.remove('unlocked', 'voted');
+      }
+      const atMinCount = snap.teamsAtSkipMinCount ?? teams.filter(t => t.rosterCount >= skipMin).length;
+      readyBtn.disabled = true;
+      readyBtn.className = 'btn btn-secondary';
+      readyBtn.textContent = `🔒 Skip to Tournament (${atMinCount}/${teams.length} at ${skipMin}+)`;
+      if (skipHint) {
+        skipHint.textContent = `Unlocks once all teams have ${skipMin}+ players or lack funds to bid. Every player must agree.`;
+      }
     }
   }
 
   // Auction Intel Tabs: My Squad, Other Teams, Sold, Unsold (no upcoming spoilers)
-  const myTeamObj = (snap.teams || []).find(t => t.id === myTeam);
   if ($('#aucTabMine')) {
     const mine = myTeamObj?.roster || [];
     $('#aucTabMine').innerHTML = mine.length === 0
@@ -488,7 +533,7 @@ socket.on('auction:state', (snap) => {
       : mine.map(p => `<div class="auc-list-row"><span><strong>${p.name}</strong>${p.overseas ? ' ✈️' : ''} <span class="role-tag ${p.role}">${p.role}</span></span><span class="dim">₹${(p.boughtPriceCr ?? p.basePriceCr).toFixed(2)} Cr</span></div>`).join('');
   }
   if ($('#aucTabOthers')) {
-    const others = (snap.teams || []).filter(t => t.id !== myTeam);
+    const others = teams.filter(t => t.id !== myTeam);
     $('#aucTabOthers').innerHTML = others.map(t => `
       <div class="auc-other-box">
         <div class="auc-other-head"><strong>${t.name}${t.isAI ? ' 🤖' : ''}</strong><span class="dim">₹${t.purseCr.toFixed(2)} Cr • ${t.rosterCount} players (OS ${t.overseasCount})</span></div>
@@ -508,6 +553,28 @@ socket.on('auction:state', (snap) => {
     $('#aucTabUnsold').innerHTML = unsold.length === 0
       ? '<p class="dim">No unsold players yet.</p>'
       : unsold.map(u => `<div class="auc-list-row"><span><strong>${u.playerName}</strong>${u.overseas ? ' ✈️' : ''} <span class="role-tag ${u.role}">${u.role}</span></span><span class="dim">Base ₹${u.basePriceCr.toFixed(2)} Cr</span></div>`).join('');
+  }
+}
+
+socket.on('auction:state', renderAuctionState);
+
+socket.on('auction:skip-vote', ({ teamId, voted, readyCount, humanCount }) => {
+  if (voted) {
+    toast(`⏭️ ${teamId} voted to skip to tournament (${readyCount}/${humanCount})`, 'info');
+  } else {
+    toast(`↩️ ${teamId} cancelled skip vote (${readyCount}/${humanCount})`, 'info');
+  }
+});
+
+socket.on('auction:complete', ({ reason } = {}) => {
+  if (reason === 'collective_skip') {
+    toast('✅ All players agreed to skip the auction! Moving to Squad Build...', 'success');
+  } else if (reason === 'insufficient_funds') {
+    toast('💸 Auction ended — no teams have sufficient funds to bid on remaining players!', 'info');
+  } else if (reason === 'all_squads_full') {
+    toast('✅ All squads are full! Moving to Squad Build...', 'success');
+  } else {
+    toast('🔨 Auction complete! Moving to Squad Build...', 'success');
   }
 });
 

@@ -1066,7 +1066,15 @@ socket.on('room:rejoin-state', (payload) => {
   if (payload.leaderboards) currentLeaderboards = payload.leaderboards;
 
   if (payload.phase === 'auction' && payload.auctionSnapshot) {
-    showScreen('Auction');
+    auctionPaused = Boolean(payload.isPaused);
+    if ($('#auctionPausedBadge')) {
+      $('#auctionPausedBadge').textContent = `⏸ Paused (${payload.pausedBy || 'Saved'})`;
+    }
+    if (typeof renderAuctionState === 'function') {
+      renderAuctionState(payload.auctionSnapshot);
+    } else {
+      showScreen('Auction');
+    }
     toast('🔄 Restored live auction session!', 'success');
     return;
   }

@@ -42,10 +42,14 @@ function createAuctionState({
 }) {
   const rng = createRng(seed);
   // Official IPL Auction defaults (configurable per room)
+  const minSquad = config.minSquad ?? 18;
+  const maxSquad = config.maxSquad ?? 25;
+  const skipMinSquad = config.skipMinSquad ?? Math.min(15, minSquad);
   const rules = {
     purseCr: config.purseCr ?? 120,
-    minSquad: config.minSquad ?? 18,
-    maxSquad: config.maxSquad ?? 25,
+    minSquad,
+    maxSquad,
+    skipMinSquad,
     maxOverseas: config.maxOverseas ?? 8,
     maxOverseasXI: config.maxOverseasXI ?? 4,
     minBasePriceCr: config.minBasePriceCr ?? 0.5,
@@ -77,6 +81,7 @@ function createAuctionState({
     seed,
     rules,
     status: 'active', // 'active' | 'accelerated' | 'completed'
+    completionReason: null,
     queue: orderedQueue,
     queueIdx: 0,
     unsold: [],
@@ -103,6 +108,51 @@ function getMaxAllowedBid(auction, teamId, player = null) {
   return Math.max(0, roundCr(team.purseCr - reserve));
 }
 
+function getSkipMinSquad(auction) {
+  return auction.rules?.skipMinSquad ?? Math.min(15, auction.rules?.minSquad ?? 18);
+}
+
+function getRemainingFuturePlayers(auction) {
+  const remaining = [];
+  for (let i = auction.queueIdx; i < auction.queue.length; i++) {
+    const p = auction.queue[i];
+    if (p && !auction.soldPlayerIds.has(p.id)) remaining.push(p);
+  }
+  if (auction.status === 'active') {
+    for (const p of (auction.unsold || [])) {
+      if (p && !auction.soldPlayerIds.has(p.id)) remaining.push(p);
+    }
+  }
+  return remaining;
+}
+
+function canTeamBidAnyRemaining(auction, teamId, { includeCurrentLot = true } = {}) {
+  const team = auction.teams[teamId];
+  if (!team) return false;
+  if (team.roster.length >= auction.rules.maxSquad) return false;
+
+  if (includeCurrentLot && auction.currentLot) {
+    const lot = auction.currentLot;
+    if (lot.highestBidderId === teamId) return true;
+    if (!lot.passedTeamIds.includes(teamId)) {
+      const required = getRequiredNextBid(lot);
+      if (getMaxAllowedBid(auction, teamId, lot.player) >= required) return true;
+    }
+  }
+
+  const futurePlayers = getRemainingFuturePlayers(auction);
+  for (const p of futurePlayers) {
+    if (getMaxAllowedBid(auction, teamId, p) >= p.basePriceCr) return true;
+  }
+  return false;
+}
+
+function canAnyTeamBidRemaining(auction, { includeCurrentLot = true } = {}) {
+  return Object.keys(auction.teams).some(teamId =>
+    canTeamBidAnyRemaining(auction, teamId, { includeCurrentLot })
+  );
+}
+
 function openNextLot(auction) {
   if (auction.status === 'completed') return null;
 
@@ -119,9 +169,25 @@ function openNextLot(auction) {
       auction.queueIdx = 0;
     } else {
       auction.status = 'completed';
+      auction.completionReason = auction.completionReason || 'pool_exhausted';
       auction.currentLot = null;
       return null;
     }
+  }
+
+  // Auto-skip if no team has sufficient funds to bid on any remaining player
+  const remainingPlayers = getRemainingFuturePlayers(auction);
+  if (remainingPlayers.length > 0 && !canAnyTeamBidRemaining(auction, { includeCurrentLot: false })) {
+    auction.status = 'completed';
+    auction.completionReason = 'insufficient_funds';
+    auction.currentLot = null;
+    auction.sequence += 1;
+    auction.eventLog.push({
+      sequence: auction.sequence,
+      type: 'auction_skipped',
+      reason: 'insufficient_funds',
+    });
+    return null;
   }
 
   const player = auction.queue[auction.queueIdx++];
@@ -172,6 +238,11 @@ function placeBid(auction, teamId, explicitAmount = null) {
   lot.currentBidCr = amount;
   lot.highestBidderId = teamId;
   lot.clockSec = auction.rules.bidResetClockSec;
+
+  // Placing a bid withdraws any active skip vote from this team so their active bid cannot be aborted
+  if (auction.readyToFinishTeamIds && auction.readyToFinishTeamIds.includes(teamId)) {
+    auction.readyToFinishTeamIds = auction.readyToFinishTeamIds.filter(id => id !== teamId);
+  }
 
   auction.sequence += 1;
   const ev = {
@@ -258,9 +329,24 @@ function closeCurrentLot(auction) {
   auction.eventLog.push({ sequence: auction.sequence, ...outcome, playerId: lot.player.id });
   auction.currentLot = null;
 
-  // Auto-complete auction if every team has reached maxSquad
+  // Auto-complete auction if every team has reached maxSquad OR no team has sufficient funds for any remaining player
   const allFull = Object.values(auction.teams).every(t => t.roster.length >= auction.rules.maxSquad);
-  if (allFull) auction.status = 'completed';
+  if (allFull) {
+    auction.status = 'completed';
+    auction.completionReason = 'all_squads_full';
+  } else {
+    const remainingPlayers = getRemainingFuturePlayers(auction);
+    if (remainingPlayers.length > 0 && !canAnyTeamBidRemaining(auction, { includeCurrentLot: false })) {
+      auction.status = 'completed';
+      auction.completionReason = 'insufficient_funds';
+      auction.sequence += 1;
+      auction.eventLog.push({
+        sequence: auction.sequence,
+        type: 'auction_skipped',
+        reason: 'insufficient_funds',
+      });
+    }
+  }
 
   return outcome;
 }
@@ -437,34 +523,116 @@ function areAllTeamsAtMinSquad(auction) {
   return Object.values(auction.teams).every(t => t.roster.length >= auction.rules.minSquad);
 }
 
+function areAllTeamsAtSkipMinSquad(auction) {
+  const skipMin = getSkipMinSquad(auction);
+  return Object.values(auction.teams).every(t => t.roster.length >= skipMin);
+}
+
+function getSkipAuctionStatus(auction) {
+  const skipMinSquad = getSkipMinSquad(auction);
+  const teams = Object.values(auction.teams);
+  const allAtSkipMin = teams.every(t => t.roster.length >= skipMinSquad);
+  let teamsAtSkipMinCount = 0;
+  let teamsWithInsufficientFunds = 0;
+  let allEligible = teams.length > 0;
+
+  for (const t of teams) {
+    const meetsMin = t.roster.length >= skipMinSquad;
+    const isFull = t.roster.length >= auction.rules.maxSquad;
+    const canBid = canTeamBidAnyRemaining(auction, t.id);
+    if (meetsMin) teamsAtSkipMinCount++;
+    if (!isFull && !canBid) teamsWithInsufficientFunds++;
+    if (!meetsMin && canBid) allEligible = false;
+  }
+
+  const noTeamCanAffordAnyRemaining = teams.length > 0 && !canAnyTeamBidRemaining(auction);
+  let skipReason = null;
+  if (allEligible) {
+    if (noTeamCanAffordAnyRemaining) skipReason = 'insufficient_funds';
+    else if (allAtSkipMin) skipReason = 'min_squad';
+    else skipReason = 'mixed';
+  }
+
+  return {
+    skipMinSquad,
+    canSkipAuction: allEligible,
+    allSkipMinSquadMet: allAtSkipMin,
+    noTeamCanAffordAnyRemaining,
+    skipReason,
+    teamsAtSkipMinCount,
+    teamsWithInsufficientFunds,
+  };
+}
+
+function canSkipAuction(auction) {
+  return getSkipAuctionStatus(auction).canSkipAuction;
+}
+
 function toggleTeamReadyToFinish(auction, teamId) {
-  if (!areAllTeamsAtMinSquad(auction)) {
-    return { ok: false, error: `All teams must draft at least ${auction.rules.minSquad} players first` };
+  const team = auction.teams[teamId];
+  if (!team) return { ok: false, error: 'Unknown team' };
+  if (team.isAI) return { ok: false, error: 'AI teams cannot vote to skip' };
+  if (auction.status === 'completed') return { ok: false, error: 'Auction already completed' };
+
+  const skipStatus = getSkipAuctionStatus(auction);
+  if (!skipStatus.canSkipAuction) {
+    return {
+      ok: false,
+      error: `All teams must draft at least ${skipStatus.skipMinSquad} players (or have insufficient funds to bid) first`,
+    };
   }
+
   auction.readyToFinishTeamIds = auction.readyToFinishTeamIds || [];
-  if (!auction.readyToFinishTeamIds.includes(teamId)) {
+  const idx = auction.readyToFinishTeamIds.indexOf(teamId);
+  let voted;
+  if (idx >= 0) {
+    auction.readyToFinishTeamIds.splice(idx, 1);
+    voted = false;
+  } else {
     auction.readyToFinishTeamIds.push(teamId);
+    voted = true;
   }
+
   const humanTeams = Object.values(auction.teams).filter(t => !t.isAI);
-  const allHumansReady = humanTeams.every(t => auction.readyToFinishTeamIds.includes(t.id));
+  const allHumansReady = humanTeams.length > 0 && humanTeams.every(t => auction.readyToFinishTeamIds.includes(t.id));
   if (allHumansReady) {
     auction.status = 'completed';
+    auction.completionReason = 'collective_skip';
     auction.currentLot = null;
+    auction.sequence += 1;
+    auction.eventLog.push({
+      sequence: auction.sequence,
+      type: 'auction_skipped',
+      reason: 'collective_skip',
+      votedTeamIds: [...auction.readyToFinishTeamIds],
+    });
   }
-  return { ok: true, allReady: allHumansReady, readyTeamIds: [...auction.readyToFinishTeamIds] };
+  return {
+    ok: true,
+    voted,
+    allReady: allHumansReady,
+    readyTeamIds: [...auction.readyToFinishTeamIds],
+    humanCount: humanTeams.length,
+  };
 }
 
 function getAuctionSnapshot(auction, viewingTeamId = null) {
   const lot = auction.currentLot;
   const viewingTeam = viewingTeamId ? auction.teams[viewingTeamId] : null;
   const allMinSquadMet = areAllTeamsAtMinSquad(auction);
+  const skipStatus = getSkipAuctionStatus(auction);
+  const readyIds = [...(auction.readyToFinishTeamIds || [])];
+  const humanTeamCount = Object.values(auction.teams).filter(t => !t.isAI).length;
   return {
     roomId: auction.roomId,
     status: auction.status,
+    completionReason: auction.completionReason || null,
     sequence: auction.sequence,
     rules: auction.rules,
     allMinSquadMet,
-    readyToFinishTeamIds: [...(auction.readyToFinishTeamIds || [])],
+    ...skipStatus,
+    humanTeamCount,
+    readyToFinishTeamIds: readyIds,
     unsoldCount: auction.unsold.length,
     soldLog: [...(auction.soldLog || [])],
     unsoldLog: (auction.unsold || []).map(p => ({
@@ -485,15 +653,23 @@ function getAuctionSnapshot(auction, viewingTeamId = null) {
       synergyPreviews: viewingTeam ? getSynergyPreviewsForCandidate(viewingTeam.roster, lot.player) : [],
       maxAllowedBidCr: viewingTeam ? getMaxAllowedBid(auction, viewingTeamId, lot.player) : 0,
     } : null,
-    teams: Object.values(auction.teams).map(t => ({
-      id: t.id,
-      name: t.name,
-      isAI: t.isAI,
-      purseCr: t.purseCr,
-      rosterCount: t.roster.length,
-      overseasCount: t.overseasCount,
-      roster: t.roster,
-    })),
+    teams: Object.values(auction.teams).map(t => {
+      const canBidRemaining = canTeamBidAnyRemaining(auction, t.id);
+      const isFull = t.roster.length >= auction.rules.maxSquad;
+      return {
+        id: t.id,
+        name: t.name,
+        isAI: t.isAI,
+        purseCr: t.purseCr,
+        rosterCount: t.roster.length,
+        overseasCount: t.overseasCount,
+        roster: t.roster,
+        canBidRemaining,
+        insufficientFunds: !isFull && !canBidRemaining,
+        meetsSkipMin: t.roster.length >= skipStatus.skipMinSquad,
+        votedSkip: readyIds.includes(t.id),
+      };
+    }),
   };
 }
 
@@ -502,6 +678,9 @@ module.exports = {
   getBidIncrement,
   createAuctionState,
   getMaxAllowedBid,
+  getSkipMinSquad,
+  canTeamBidAnyRemaining,
+  canAnyTeamBidRemaining,
   openNextLot,
   getRequiredNextBid,
   placeBid,
@@ -512,6 +691,9 @@ module.exports = {
   analyzeSquad,
   validatePlayingXI,
   areAllTeamsAtMinSquad,
+  areAllTeamsAtSkipMinSquad,
+  getSkipAuctionStatus,
+  canSkipAuction,
   toggleTeamReadyToFinish,
   getAuctionSnapshot,
 };
