@@ -50,6 +50,10 @@ app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.static('public'));
 
+app.get('/how-to-play', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'how-to-play.html'));
+});
+
 const DEFAULT_SQUADS_PATH = path.join(__dirname, 'data', 'squads.json');
 app.get('/api/default-squads', (req, res) => {
   try {

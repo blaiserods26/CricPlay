@@ -83,6 +83,16 @@ if ($('#drawerHubBtn')) $('#drawerHubBtn').onclick = () => {
   const sidebar = document.querySelector('.match-sidebar');
   if (sidebar) sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
+// Open How to Play in a new tab if currently inside an active room so the live socket session is never interrupted
+$$('.how-to-play-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    setMobileDrawer(false);
+    if (roomCode) {
+      e.preventDefault();
+      window.open(link.getAttribute('href') || '/how-to-play', '_blank', 'noopener');
+    }
+  });
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#mobileDrawer')?.classList.contains('open')) setMobileDrawer(false);
 });

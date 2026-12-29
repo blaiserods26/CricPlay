@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Play – CricPlay Multiplayer Cricket Simulator</title>
+  <meta name="description" content="Complete CricPlay guide covering game modes, live IPL auction rules, collective skip, squad building, Impact Sub, all 9 player stats, traits, synergies, live captaincy tactics, venues, and playoffs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="/" class="logo" style="text-decoration:none;color:inherit;">
+          <div class="logo-icon">🏏</div>
+          <div class="logo-text">
+            <h1>CricPlay</h1>
+            <span class="logo-subtitle">How to Play &amp; Strategy Guide</span>
+          </div>
+        </a>
+      </div>
+      <div class="header-right">
+        <a href="/" class="btn btn-primary btn-small" style="text-decoration:none;">← Back to Game</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content htp-page">
+    <!-- HERO -->
+    <section class="section htp-hero">
+      <div class="htp-hero-badge">📖 Official Game Manual</div>
+      <h2 class="hero-title">How to Play <span class="accent-text">CricPlay</span></h2>
+      <p class="hero-desc" style="margin-bottom:20px;">
+        Everything you need to run rooms, win live IPL auctions, build balanced squads, master the 9-stat Player DNA engine, trigger high-impact traits &amp; synergies, and out-captain rivals ball by ball.
+      </p>
+      <div class="htp-quick-metrics">
+        <div class="htp-metric"><strong>259</strong><span>Curated IPL Players</span></div>
+        <div class="htp-metric"><strong>4 + 4 + 1</strong><span>Core DNA Stats</span></div>
+        <div class="htp-metric"><strong>11</strong><span>Traits with Counters</span></div>
+        <div class="htp-metric"><strong>7</strong><span>Team Synergies</span></div>
+        <div class="htp-metric"><strong>10</strong><span>Calibrated Venues</span></div>
+      </div>
+    </section>
+
+    <!-- STICKY SECTION JUMP NAV -->
+    <nav class="htp-nav" aria-label="Guide Sections">
+      <a href="#quick-start" class="htp-nav-pill">1. Quick Start</a>
+      <a href="#modes-rules" class="htp-nav-pill">2. Modes &amp; Rules</a>
+      <a href="#live-auction" class="htp-nav-pill">3. Live Auction</a>
+      <a href="#squad-impact" class="htp-nav-pill">4. Squad &amp; Impact Sub</a>
+      <a href="#player-stats" class="htp-nav-pill">5. Player Stats</a>
+      <a href="#traits-synergies" class="htp-nav-pill">6. Traits &amp; Synergies</a>
+      <a href="#match-tactics" class="htp-nav-pill">7. Match &amp; Tactics</a>
+      <a href="#venues-playoffs" class="htp-nav-pill">8. Venues &amp; Playoffs</a>
+    </nav>
+
+    <!-- 1. QUICK START -->
+    <section class="section htp-section" id="quick-start">
+      <div class="section-header">
+        <div class="step-badge">1</div>
+        <div>
+          <h2>Quick Start — From Lobby to Trophy</h2>
+          <p class="section-desc">Jump into a multiplayer season with friends or AI franchises in five quick steps.</p>
+        </div>
+      </div>
+
+      <div class="htp-steps-grid">
+        <div class="htp-step-card">
+          <div class="htp-step-num">Step 1</div>
+          <h3>Create or Join a Room</h3>
+          <p>Enter your name on the home screen. Create a room with custom rules and share the <strong>6-character Room Code</strong>, or click <strong>Join Room</strong> to enter a friend's room.</p>
+        </div>
+        <div class="htp-step-card">
+          <div class="htp-step-num">Step 2</div>
+          <h3>Claim Franchises (+ AI)</h3>
+          <p>Each player picks an IPL franchise. Solo or small groups can add <strong>AI Franchises</strong> (e.g. +3 AI teams to run a full 4-team Playoffs bracket).</p>
+        </div>
+        <div class="htp-step-card">
+          <div class="htp-step-num">Step 3</div>
+          <h3>Draft or Load Squads</h3>
+          <p>Compete in a <strong>Live Multiplayer Auction</strong>, use <strong>Prebuilt IPL 2026 squads</strong>, or assemble custom teams via the <strong>Manual Team Builder</strong>.</p>
+        </div>
+        <div class="htp-step-card">
+          <div class="htp-step-num">Step 4</div>
+          <h3>Set Playing XI &amp; Subs</h3>
+          <p>Order your 11 starters (<code>#1–#11</code>) and up to <strong>3 Impact Subs</strong> while obeying wicketkeeper, bowling, and overseas rules.</p>
+        </div>
+        <div class="htp-step-card">
+          <div class="htp-step-num">Step 5</div>
+          <h3>Captain &amp; Win the Cup</h3>
+          <p>Call the toss, adjust batting/bowling intents, field presets, and bowling plans ball by ball, climb the NRR table, and lift the trophy.</p>
+        </div>
+      </div>
+
+      <div class="htp-callout info">
+        <strong>🔄 Auto-Save &amp; Safe Rejoin:</strong> Your browser stores a persistent player token. If you refresh or disconnect mid-auction or mid-match, click <strong>Resume Room</strong> on the home screen to rejoin your exact team and host controls. If all human players disconnect, the room auto-pauses safely until someone returns.
+      </div>
+    </section>
+
+    <!-- 2. MODES & CUSTOM RULES -->
+    <section class="section htp-section" id="modes-rules">
+      <div class="section-header">
+        <div class="step-badge">2</div>
+        <div>
+          <h2>Game Modes &amp; Customizable Room Rules</h2>
+          <p class="section-desc">Tailor match length, purse budgets, squad caps, overseas limits, and Impact Sub rules before starting.</p>
+        </div>
+      </div>
+
+      <div class="htp-grid-3">
+        <div class="htp-card">
+          <div class="htp-card-icon">🔨</div>
+          <h3>Live Multiplayer Auction</h3>
+          <p>Draft rosters from 259 IPL players with structured sets, Pass-to-Hammer bidding, AI rival bidders, Synergy Previews, and collective Skip to Tournament.</p>
+        </div>
+        <div class="htp-card">
+          <div class="htp-card-icon">🏏</div>
+          <h3>Prebuilt IPL 2026 Teams</h3>
+          <p>Skip the auction and jump straight into team selection and match day using all 10 prebuilt IPL 2026 franchise squads.</p>
+        </div>
+        <div class="htp-card">
+          <div class="htp-card-icon">🔍</div>
+          <h3>Manual Team Builder</h3>
+          <p>Search all 259 players by name, role, or trait to hand-pick custom rosters (11–25 players per team) or click <strong>⚡ Autofill 15</strong> for quick setups.</p>
+        </div>
+      </div>
+
+      <div class="htp-table-wrap">
+        <table class="htp-table">
+          <thead>
+            <tr>
+              <th>Room Setting</th>
+              <th>Available Options</th>
+              <th>How It Affects Gameplay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Overs / Innings</strong></td>
+              <td>5 (Super Blitz) • 10 (T10) • 15 • <strong>20 (Official T20)</strong></td>
+              <td>Bowler over limit scales automatically to <code>ceil(overs / 5)</code> (e.g., max 4 overs in T20, 2 overs in T10).</td>
+            </tr>
+            <tr>
+              <td><strong>Auction Purse</strong></td>
+              <td>₹20 Cr – ₹500 Cr (default <strong>₹120 Cr</strong>)</td>
+              <td>Total budget per franchise in Live Auction mode.</td>
+            </tr>
+            <tr>
+              <td><strong>Auction Squad Size</strong></td>
+              <td><code>13–15</code> (Quick) • <code>15–18</code> (Standard) • <strong><code>18–25</code> (Official IPL)</strong></td>
+              <td>Sets mandatory minimum squad reserve and hard maximum roster size.</td>
+            </tr>
+            <tr>
+              <td><strong>Max Overseas (XI)</strong></td>
+              <td><strong>4 (Official IPL)</strong> • 5 • Unlimited (11)</td>
+              <td>Hard cap on <code>✈️</code> overseas players allowed in your Playing XI (and governs overseas Impact Subs).</td>
+            </tr>
+            <tr>
+              <td><strong>Max Overseas (Auction)</strong></td>
+              <td>6 • <strong>8 (Official IPL)</strong> • 12</td>
+              <td>Maximum <code>✈️</code> overseas players a franchise may buy during the auction.</td>
+            </tr>
+            <tr>
+              <td><strong>Impact Sub Rule</strong></td>
+              <td><strong>Enabled (1 / Team)</strong> • Disabled</td>
+              <td>Allows each team to swap 1 Impact Sub into their Playing XI during the innings break.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. LIVE AUCTION -->
+    <section class="section htp-section" id="live-auction">
+      <div class="section-header">
+        <div class="step-badge">3</div>
+        <div>
+          <h2>Live Multiplayer Auction Rules</h2>
+          <p class="section-desc">Fast, authentic IPL auction dynamics with built-in budget guardrails, AI bidders, and unanimous skip voting.</p>
+        </div>
+      </div>
+
+      <div class="htp-grid-2">
+        <div class="htp-card">
+          <h3>📦 Auction Order (No Spoilers)</h3>
+          <p>Players enter in <strong>7 structured sets</strong> (randomly shuffled inside each set) so no one can peek ahead:</p>
+          <div class="htp-pill-row">
+            <span class="htp-tag accent">1. MARQUEE</span>
+            <span class="htp-tag">2. BATTERS</span>
+            <span class="htp-tag">3. ALL_ROUNDERS</span>
+            <span class="htp-tag">4. WICKETKEEPERS</span>
+            <span class="htp-tag">5. PACERS</span>
+            <span class="htp-tag">6. SPINNERS</span>
+            <span class="htp-tag">7. BUDGET_STEALS</span>
+          </div>
+          <p style="margin-top:10px;">Unsold players return once in an <strong>Accelerated Unsold Round</strong> after Set 7. Use the Auction Intel tabs (<strong>My Squad</strong>, <strong>Other Teams</strong>, <strong>Sold</strong>, <strong>Unsold</strong>) to track budgets and roster gaps.</p>
+        </div>
+
+        <div class="htp-card">
+          <h3>⏱️ Bidding, Increments &amp; Pass-to-Hammer</h3>
+          <ul class="htp-list">
+            <li><strong>Shot Clock:</strong> Each lot opens at <strong>10s</strong>. Every bid resets the clock to <strong>6s</strong> (anti-sniping).</li>
+            <li><strong>Pass-to-Hammer:</strong> Click <strong>Pass</strong> if you don't want the player. Once every other eligible team passes, the hammer drops immediately without waiting for the timer.</li>
+            <li><strong>Dynamic Increments:</strong>
+              <ul>
+                <li>Under ₹2.00 Cr → <strong>+₹0.20 Cr (20L)</strong></li>
+                <li>₹2.00 – ₹4.99 Cr → <strong>+₹0.25 Cr (25L)</strong></li>
+                <li>₹5.00 – ₹9.99 Cr → <strong>+₹0.50 Cr (50L)</strong></li>
+                <li>₹10.00 Cr and above → <strong>+₹1.00 Cr</strong></li>
+              </ul>
+            </li>
+            <li><strong>Max-Bid Guardrail:</strong> The server reserves <code>₹0.50 Cr × (open mandatory slots − 1)</code> so no franchise can run out of money before filling required slots.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="htp-grid-2" style="margin-top:14px;">
+        <div class="htp-card highlight-green">
+          <h3>⏭️ Collective Skip to Tournament</h3>
+          <ul class="htp-list">
+            <li><strong>When It Activates:</strong> The <strong>Skip to Tournament</strong> button unlocks once <strong>every team</strong> (including AI teams) has drafted at least <strong>15 players</strong> (or 13 in Quick <code>13–15</code> mode) <em>or</em> has insufficient funds to bid on any remaining player.</li>
+            <li><strong>Unanimous Decision:</strong> Every human manager must click <strong>Skip to Tournament</strong> to end the auction early. If even one player is still waiting for a better player, the auction keeps running!</li>
+            <li><strong>Change Your Mind Anytime:</strong> Click the button again to cancel your skip vote. Placing a bid also automatically withdraws your skip vote so an active bid can never be cut short.</li>
+            <li><strong>Insufficient Funds Auto-Skip:</strong> If <strong>no team</strong> has enough funds left to bid on any remaining player, the auction automatically completes and moves everyone to Squad Build.</li>
+          </ul>
+        </div>
+
+        <div class="htp-card">
+          <h3>🤖 AI Bidders, Synergy Previews &amp; Host Pause</h3>
+          <ul class="htp-list">
+            <li><strong>Private Synergy Previews:</strong> Whenever the current player on the block unlocks a chemistry combo with someone already on your roster, you'll see a <code>🔥 Unlocks ...</code> preview badge.</li>
+            <li><strong>Selective AI Franchises:</strong> AI teams evaluate role balance, overseas limits, purse pressure, and synergies—passing on redundant players instead of bidding blindly.</li>
+            <li><strong>Host Pause:</strong> The room owner can click <strong>⏸ Pause Auction</strong> at any time to take a break and resume cleanly.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SQUAD BUILD & IMPACT SUB -->
+    <section class="section htp-section" id="squad-impact">
+      <div class="section-header">
+        <div class="step-badge">4</div>
+        <div>
+          <h2>Squad Building, Batting Order &amp; Impact Sub</h2>
+          <p class="section-desc">Assemble a legal, balanced Playing XI and plan your mid-match tactical substitution.</p>
+        </div>
+      </div>
+
+      <div class="htp-grid-2">
+        <div class="htp-card">
+          <h3>🏏 Playing XI Checklist</h3>
+          <ul class="htp-list">
+            <li><strong>Exactly 11 Starters:</strong> Drag and drop players (or use <code>↑ / ↓</code> buttons) to set your exact batting order from openers (<code>#1–#2</code>) to tailenders (<code>#11</code>).</li>
+            <li><strong>Role Compliance:</strong> Include at least <strong>1 Wicketkeeper (WK)</strong> and at least <strong>5 Bowling Options</strong> (<code>BOWL</code> or <code>AR</code>).</li>
+            <li><strong>Overseas Cap:</strong> Stay within your room's <strong>Max Overseas in XI</strong> limit (default <strong>4 ✈️</strong>).</li>
+            <li><strong>Tools:</strong> Filter your pool by role (<code>BAT / WK / AR / BOWL</code>), hover any trait pill for details, read the automated <strong>Squad Strength &amp; Weakness Analyzer</strong>, or use <strong>⚡ Auto Fill (IPL Legal)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="htp-card highlight-purple">
+          <h3>🔄 Impact Sub Rule (Official IPL)</h3>
+          <ul class="htp-list">
+            <li><strong>Nominate 3 Subs:</strong> Before locking your squad, nominate up to <strong>3 Impact Subs</strong> alongside your Playing XI.</li>
+            <li><strong>Activate at Innings Break:</strong> Between Innings 1 and Innings 2, each team may use <strong>1 Impact Sub</strong> to replace any player in their XI (e.g., swap a specialist batter for an extra death bowler when defending, or vice versa when chasing).</li>
+            <li><strong>Overseas Impact Constraint:</strong> If your starting XI already has the maximum overseas players (e.g., 4/4), your Impact Sub <strong>must be an Indian player</strong>. Want an overseas Impact Sub? Start with at most 3 overseas players in your XI!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLAYER STATS (4 + 4 + 1) -->
+    <section class="section htp-section" id="player-stats">
+      <div class="section-header">
+        <div class="step-badge">5</div>
+        <div>
+          <h2>Player Stats Explained (The 4 + 4 + 1 DNA System)</h2>
+          <p class="section-desc">Every player is powered by 9 core attributes (0–100 scale) that directly feed into the 4-stage ball-by-ball physics engine.</p>
+        </div>
+      </div>
+
+      <h3 class="htp-subhead">🏏 Batting Attributes (4)</h3>
+      <div class="htp-stats-grid">
+        <div class="htp-stat-card bat">
+          <div class="htp-stat-head"><span class="htp-stat-code">PWR</span><strong>Power</strong></div>
+          <p>Controls six-hitting distance on middled lofted shots, natural batting aggression, and boundary ceiling in Powerplay &amp; Death overs.</p>
+        </div>
+        <div class="htp-stat-card bat">
+          <div class="htp-stat-head"><span class="htp-stat-code">CON</span><strong>Contact</strong></div>
+          <p>The #1 batting skill (<strong>45%</strong> of contact weight). Determines how often a batter middles or times the ball instead of mistiming, edging, or getting beaten.</p>
+        </div>
+        <div class="htp-stat-card bat">
+          <div class="htp-stat-head"><span class="htp-stat-code">PLC</span><strong>Placement</strong></div>
+          <p>Governs piercing infield gaps for crisp fours on timed shots and contributes <strong>30%</strong> of contact quality—key for anchors and gap-finders.</p>
+        </div>
+        <div class="htp-stat-card bat">
+          <div class="htp-stat-head"><span class="htp-stat-code">CLT</span><strong>Clutch</strong></div>
+          <p>Measures composure and execution under scoreboard pressure (tight chases, high required run rates, and death-over showdowns).</p>
+        </div>
+      </div>
+
+      <h3 class="htp-subhead" style="margin-top:20px;">⚾ Bowling Attributes (4) &amp; 🧤 Fielding (1)</h3>
+      <div class="htp-stats-grid">
+        <div class="htp-stat-card bowl">
+          <div class="htp-stat-head"><span class="htp-stat-code">WKT</span><strong>Wicket-Taking</strong></div>
+          <p>Primary strike weapon (<strong>50%</strong> of bowling duel weight). Drives beaten bats, edges, bowled/LBW chances, and breakthroughs.</p>
+        </div>
+        <div class="htp-stat-card bowl">
+          <div class="htp-stat-head"><span class="htp-stat-code">ECN</span><strong>Economy / Control</strong></div>
+          <p>Controls delivery execution accuracy (<code>perfect</code> vs <code>good</code> vs <code>missed</code>), cutting down wides, no-balls, and loose full tosses or slot balls.</p>
+        </div>
+        <div class="htp-stat-card bowl">
+          <div class="htp-stat-head"><span class="htp-stat-code">DTH</span><strong>Death Bowling</strong></div>
+          <p>Dominates execution in <strong>Overs 16–20</strong> (<strong>60%</strong> of death execution weight) for landing pinpoint yorkers and wide yorkers under assault.</p>
+        </div>
+        <div class="htp-stat-card bowl">
+          <div class="htp-stat-head"><span class="htp-stat-code">VAR</span><strong>Variations</strong></div>
+          <p>Powers slower balls, cutters, googlies, and mystery spin (<strong>55%</strong> of variation execution weight) plus 25% of overall bowling deception.</p>
+        </div>
+        <div class="htp-stat-card fld">
+          <div class="htp-stat-head"><span class="htp-stat-code">FLD</span><strong>Fielding</strong></div>
+          <p>Scales catch conversion on edges and skyed mistimes, plus tight run-out chances on 2s and 3s. Wet 2nd-innings dew reduces effective fielding skill.</p>
+        </div>
+      </div>
+
+      <div class="htp-duel-grid">
+        <div class="htp-card">
+          <h3>👁️ Eye-In &amp; Set Batters</h3>
+          <p>New batters (<strong>0–4 balls faced</strong>) face a vulnerability penalty until they get their eye in. Once set at <strong>20+ balls faced</strong>, batters gain a major contact and aggression surge—making <em>Partnership Breakers</em> crucial.</p>
+        </div>
+        <div class="htp-card">
+          <h3>🧠 Bowler Composure &amp; Dot Pressure</h3>
+          <p>Bowlers start at <strong>65 composure</strong>. Conceding boundaries drops composure (raising missed-delivery risk); dots and wickets rebuild it. <strong>3+ consecutive dots</strong> force batters to take bigger risks.</p>
+        </div>
+        <div class="htp-card">
+          <h3>💧 2nd-Innings Dew</h3>
+          <p>Each stadium has a realistic <strong>Dew Chance</strong>. When dew sets in during the chase, spinners lose grip, wide-ball risk rises, fielding gets tougher, and batting becomes noticeably easier.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ALL TRAITS & SYNERGIES -->
+    <section class="section htp-section" id="traits-synergies">
+      <div class="section-header">
+        <div class="step-badge">6</div>
+        <div>
+          <h2>Complete Traits &amp; Team Synergies Guide</h2>
+          <p class="section-desc">Every trait brings both a tactical upside (▲) and a built-in counter/risk (▼). Synergies trigger conditionally when matching players share the crease or bowling unit.</p>
+        </div>
+      </div>
+
+      <div class="htp-filter-bar">
+        <div class="htp-filter-tabs" id="htpTraitTabs">
+          <button class="tactic-btn active" data-trait-filter="all">All (18)</button>
+          <button class="tactic-btn" data-trait-filter="batting">🏏 Batting Traits (6)</button>
+          <button class="tactic-btn" data-trait-filter="bowling">⚾ Bowling Traits (5)</button>
+          <button class="tactic-btn" data-trait-filter="synergy">🔥 Synergies &amp; Anti-Synergies (7)</button>
+        </div>
+        <input type="text" class="search-input htp-search" id="htpTraitSearch" placeholder="Search trait or synergy (e.g. Destroyer, Dew, Death)..." autocomplete="off" />
+      </div>
+
+      <div id="htpBattingTraitsGroup" class="htp-trait-group">
+        <h3 class="htp-subhead">🏏 Batting Traits (6)</h3>
+        <div class="htp-traits-grid" id="htpBattingTraitsGrid"></div>
+      </div>
+
+      <div id="htpBowlingTraitsGroup" class="htp-trait-group">
+        <h3 class="htp-subhead">⚾ Bowling Traits (5)</h3>
+        <div class="htp-traits-grid" id="htpBowlingTraitsGrid"></div>
+      </div>
+
+      <div id="htpSynergiesGroup" class="htp-trait-group">
+        <h3 class="htp-subhead">🔥 Team Synergies &amp; Anti-Synergies (7)</h3>
+        <div class="htp-traits-grid" id="htpSynergiesGrid"></div>
+      </div>
+
+      <div class="htp-callout tip">
+        <strong>💡 Pro Tip:</strong> Hover over any trait or synergy badge during the Live Auction, Squad Builder, or Match Day to see its upside, counter, and trigger in a live tooltip! Combined multipliers are capped by a balanced synergy budget so smart matchups always beat blind stacking.
+      </div>
+    </section>
+
+    <!-- 7. MATCH DAY & CAPTAINCY TACTICS -->
+    <section class="section htp-section" id="match-tactics">
+      <div class="section-header">
+        <div class="step-badge">7</div>
+        <div>
+          <h2>Match Day, 4-Stage Engine &amp; Live Captaincy</h2>
+          <p class="section-desc">Direct your side in real time with zero-stall captaincy controls and broadcast visuals.</p>
+        </div>
+      </div>
+
+      <div class="htp-callout info" style="margin-top:0;margin-bottom:18px;">
+        <strong>⚙️ 4-Stage Causal Ball Engine:</strong> Every delivery resolves cleanly in four steps:
+        <strong>(1) Bowler Plan &amp; Execution</strong> (perfect / good / missed → wide, no-ball, full toss, or slot ball) →
+        <strong>(2) Batter Intent &amp; Shot Selection</strong> →
+        <strong>(3) Contact Quality &amp; Wagon-Wheel Zone</strong> (middled / timed / mistimed / edged / beaten) →
+        <strong>(4) Field Resolution, Running &amp; Extras</strong>.
+      </div>
+
+      <div class="htp-grid-2">
+        <div class="htp-card">
+          <h3>🎯 Batting &amp; Bowling Captaincy Controls</h3>
+          <ul class="htp-list">
+            <li><strong>Batting Intent (Batting Captain):</strong>
+              <ul>
+                <li><code>🛡️ Consolidate</code> — Cuts aggression to protect wickets and rotate strike.</li>
+                <li><code>⚖️ Balanced</code> — Natural game-situation pacing.</li>
+                <li><code>🔥 Attack</code> — Boosts lofted boundary intent with higher dismissal risk.</li>
+              </ul>
+            </li>
+            <li><strong>Bowling Intent (Bowling Captain):</strong> <code>Contain</code> (outside-off control), <code>Balanced</code>, or <code>Strike</code> (attacking the stumps).</li>
+            <li><strong>Field Setup Presets:</strong>
+              <ul>
+                <li><code>Attacking</code> — +18% catch conversion, but +16% boundary leakage if pierced.</li>
+                <li><code>Ring</code> — Balanced infield/outfield protection.</li>
+                <li><code>Boundary Riders</code> — −16% boundaries conceded, slightly fewer close catches.</li>
+                <li><code>Leg Trap</code> — Targets leg-side pulls and flicks.</li>
+              </ul>
+            </li>
+            <li><strong>Bowling Plans:</strong> <code>Auto</code>, <code>Attack Stumps</code> (good length + yorkers), <code>Wide Yorkers</code>, <code>Pace Off</code> (slower balls / spin variations), or <code>Short Ball</code> (bouncers).</li>
+          </ul>
+        </div>
+
+        <div class="htp-card">
+          <h3>⚡ Zero-Stall Timers, Broadcast Visuals &amp; Pacing</h3>
+          <ul class="htp-list">
+            <li><strong>3s Bowler Picker:</strong> Queue your next bowler at any time or within the <strong>3-second</strong> over-change prompt. Bowlers cannot bowl consecutive overs and cap at <code>ceil(overs / 5)</code> overs.</li>
+            <li><strong>5s Incoming Batter Picker:</strong> When a wicket falls, you get <strong>5 seconds</strong> to promote any remaining batter (e.g., send in a finisher or left-hander to trigger <em>Left-Right Disruption</em>).</li>
+            <li><strong>Live Broadcast HUD:</strong> Watch trait-adjusted <strong>Next-Ball Outcome Odds</strong>, <strong>Field Setup &amp; Wagon Wheel</strong>, <strong>Pitch Map</strong>, <strong>Worm &amp; Manhattan</strong>, <strong>Win Probability</strong>, and 4-tab Scorecards.</li>
+            <li><strong>Speed &amp; Pause:</strong> Host can switch between <code>0.5x</code>, <code>1x</code>, <code>2x</code>, <code>Over</code>, and <code>Skip</code>. Active captains or the host can <strong>Pause / Resume</strong> anytime; spectators can fire live emoji reactions!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VENUES, SUPER OVERS & PLAYOFFS -->
+    <section class="section htp-section" id="venues-playoffs">
+      <div class="section-header">
+        <div class="step-badge">8</div>
+        <div>
+          <h2>Venues, Points Table, Super Overs &amp; Playoffs</h2>
+          <p class="section-desc">Conditions change dramatically across IPL grounds—adapt your XI and toss call to the pitch.</p>
+        </div>
+      </div>
+
+      <div class="htp-table-wrap">
+        <table class="htp-table">
+          <thead>
+            <tr>
+              <th>Venue</th>
+              <th>Home Team</th>
+              <th>Pitch</th>
+              <th>Par Score</th>
+              <th>Boundary Size</th>
+              <th>Dew Chance</th>
+            </tr>
+          </thead>
+          <tbody id="htpVenuesBody">
+            <tr><td><strong>M. Chinnaswamy Stadium, Bengaluru</strong></td><td>Royal Challengers Bengaluru</td><td><span class="htp-pitch flat">Flat</span></td><td>196</td><td>Small (0.86x)</td><td>55%</td></tr>
+            <tr><td><strong>Rajiv Gandhi Intl Stadium, Hyderabad</strong></td><td>Sunrisers Hyderabad</td><td><span class="htp-pitch flat">Flat</span></td><td>192</td><td>Small (0.92x)</td><td>50%</td></tr>
+            <tr><td><strong>Wankhede Stadium, Mumbai</strong></td><td>Mumbai Indians</td><td><span class="htp-pitch flat">Flat</span></td><td>190</td><td>Small (0.90x)</td><td>72%</td></tr>
+            <tr><td><strong>Eden Gardens, Kolkata</strong></td><td>Kolkata Knight Riders</td><td><span class="htp-pitch fast">Fast</span></td><td>186</td><td>Medium-Small (0.93x)</td><td>65%</td></tr>
+            <tr><td><strong>Arun Jaitley Stadium, Delhi</strong></td><td>Delhi Capitals</td><td><span class="htp-pitch flat">Flat</span></td><td>184</td><td>Small (0.89x)</td><td>55%</td></tr>
+            <tr><td><strong>IS Bindra Stadium, Mohali</strong></td><td>Punjab Kings</td><td><span class="htp-pitch fast">Fast</span></td><td>182</td><td>Medium (0.98x)</td><td>62%</td></tr>
+            <tr><td><strong>Narendra Modi Stadium, Ahmedabad</strong></td><td>Gujarat Titans</td><td><span class="htp-pitch balanced">Balanced</span></td><td>178</td><td>Large (1.06x)</td><td>58%</td></tr>
+            <tr><td><strong>Sawai Mansingh Stadium, Jaipur</strong></td><td>Rajasthan Royals</td><td><span class="htp-pitch balanced">Balanced</span></td><td>176</td><td>Large (1.04x)</td><td>50%</td></tr>
+            <tr><td><strong>M.A. Chidambaram Stadium, Chennai</strong></td><td>Chennai Super Kings</td><td><span class="htp-pitch slow">Slow</span></td><td>168</td><td>Large (1.03x)</td><td>45%</td></tr>
+            <tr><td><strong>BRSABV Ekana Stadium, Lucknow</strong></td><td>Lucknow Super Giants</td><td><span class="htp-pitch slow">Slow</span></td><td>162</td><td>Very Large (1.08x)</td><td>42%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="htp-grid-3" style="margin-top:16px;">
+        <div class="htp-card">
+          <h3>📊 League &amp; Exact NRR</h3>
+          <p>Teams play a double round-robin (home &amp; away). Wins award <strong>2 points</strong>. Ties break by official ICC <strong>Net Run Rate</strong>—note that getting <strong>all out</strong> counts as facing the full innings over quota.</p>
+        </div>
+        <div class="htp-card">
+          <h3>⚡ Super Over Tie-Breaker</h3>
+          <p>Any tied match goes straight into a simulated <strong>1-over, 2-wicket Super Over</strong> using the same ball-by-ball engine (repeating up to 3 rounds if tied again).</p>
+        </div>
+        <div class="htp-card">
+          <h3>🏆 IPL Playoffs &amp; Caps</h3>
+          <p>In 4+ team leagues, the Top 4 advance to <strong>Qualifier 1</strong> (#1 vs #2), <strong>Eliminator</strong> (#3 vs #4), <strong>Qualifier 2</strong>, and the <strong>Final</strong>. Track <strong>Orange Cap</strong>, <strong>Purple Cap</strong>, and <strong>MVP</strong> leaders in the Match Hub!</p>
+        </div>
+      </div>
+
+      <div class="htp-footer-cta">
+        <h3>Ready to take the field?</h3>
+        <p class="section-desc">Create a room, invite friends or AI franchises, and test your auction and captaincy strategy.</p>
+        <a href="/" class="btn btn-primary btn-lg" style="text-decoration:none;margin-top:12px;">🏏 Play CricPlay Now →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Floating background particles matching main app
+    (function () {
+      const wrap = document.getElementById('bgParticles');
+      if (!wrap) return;
+      const colors = ['var(--accent)', 'var(--accent2)', 'var(--impact)', 'var(--green)'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const s = Math.random() * 5 + 2;
+        p.style.cssText = `width:${s}px;height:${s}px;background:${colors[i % 4]};left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 20}s;animation-duration:${15 + Math.random() * 15}s`;
+        wrap.appendChild(p);
+      }
+    })();
+
+    // Fallback traits catalog (hydrated live from /api/traits so guide always stays in sync)
+    const FALLBACK_CATALOG = {
+      battingTraits: {
+        DESTROYER: { id: 'DESTROYER', name: 'Destroyer', category: 'batting', upside: 'Favors lofted boundaries and punishes slot balls or missed yorkers.', counter: 'Higher mistime/wicket risk and dot %; vulnerable to accurate wide yorkers.' },
+        SHEET_ANCHOR: { id: 'SHEET_ANCHOR', name: 'Sheet Anchor', category: 'batting', upside: 'Prioritizes low-risk strike rotation (1s/2s) and stabilizes collapses.', counter: 'Lower natural boundary intent; struggles to accelerate solo if RRR > 12.' },
+        POWERPLAY_ENFORCER: { id: 'POWERPLAY_ENFORCER', name: 'Powerplay Enforcer', category: 'batting', upside: 'Surges in power and placement during Overs 1–6 against field restrictions.', counter: 'Loses control after Over 7, especially against middle-over spin.' },
+        DEATH_FINISHER: { id: 'DEATH_FINISHER', name: 'Death Finisher', category: 'batting', upside: 'Spikes power and clutch execution in Overs 16–20 and tight chases.', counter: 'Elevated wicket risk if forced to rebuild before Over 10.' },
+        SPIN_BASHER: { id: 'SPIN_BASHER', name: 'Spin Basher', category: 'batting', upside: 'Attacks all spin styles comfortably with higher boundary intent and lower wicket risk.', counter: 'Vulnerable to Express Pace and well-directed short-ball plans.' },
+        UNORTHODOX_360: { id: 'UNORTHODOX_360', name: '360° Unorthodox', category: 'batting', upside: 'Accesses unconventional wagon-wheel zones to pierce defensive fields.', counter: 'Innovative scoops and ramps carry elevated mistime/edge risk.' },
+      },
+      bowlingTraits: {
+        NEW_BALL_SWING: { id: 'NEW_BALL_SWING', name: 'New-Ball Swing', category: 'bowling', upside: 'High air movement, dot-ball pressure, and wicket threat in Overs 1–6.', counter: 'Loses bite after Over 12 with higher boundary risk at the death.' },
+        DEATH_SPECIALIST: { id: 'DEATH_SPECIALIST', name: 'Death Specialist', category: 'bowling', upside: 'Elite yorker/wide-line execution, economy, and wicket threat in Overs 16–20.', counter: 'Standard threat in the Powerplay.' },
+        CHOKE_ARTIST: { id: 'CHOKE_ARTIST', name: 'Choke Artist', category: 'bowling', upside: 'Dominates Overs 7–15 and doubles dot-ball pressure.', counter: 'Effectiveness drops significantly when 2nd-innings dew is active.' },
+        EXPRESS_PACE: { id: 'EXPRESS_PACE', name: 'Express Pace', category: 'bowling', upside: 'Extra bounce and wicket threat against Spin Bashers and tailenders.', counter: 'Higher wide and boundary risk when execution misses.' },
+        PARTNERSHIP_BREAKER: { id: 'PARTNERSHIP_BREAKER', name: 'Partnership Breaker', category: 'bowling', upside: 'Elevated wicket threat against set batters (20+ balls faced) via variations.', counter: 'Higher base economy and boundary exposure.' },
+      },
+      synergies: {
+        BLITZKRIEG: { id: 'BLITZKRIEG', name: 'Blitzkrieg', type: 'batting', trigger: 'Two active batters with DESTROYER or POWERPLAY_ENFORCER.', effect: 'Boundaries drop bowler composure for the rest of the over; resets on a wicket.' },
+        FIRE_AND_ICE: { id: 'FIRE_AND_ICE', name: 'Fire & Ice', type: 'batting', trigger: 'SHEET_ANCHOR paired with DESTROYER or DEATH_FINISHER.', effect: 'Anchor absorbs dot pressure, lowering rash-shot wicket risk for the aggressor.' },
+        LEFT_RIGHT_DISRUPTION: { id: 'LEFT_RIGHT_DISRUPTION', name: 'Left-Right Disruption', type: 'batting', trigger: 'Active LHB and RHB batters at the crease.', effect: 'Applies a small control penalty to the bowler due to shifting lines.' },
+        COLLAPSE_PENALTY: { id: 'COLLAPSE_PENALTY', name: 'Collapse Penalty', type: 'anti_synergy', trigger: '4+ DESTROYER/POWERPLAY_ENFORCER batters with zero SHEET_ANCHOR after 2 Powerplay wickets.', effect: 'Triggers a 2-over Panic debuff increasing wicket risk.' },
+        TWIN_THREAT: { id: 'TWIN_THREAT', name: 'Twin Threat', type: 'bowling', trigger: '2+ NEW_BALL_SWING or EXPRESS_PACE bowlers opening in the Powerplay.', effect: 'Dot-ball pressure from Over 1 carries into Over 2 for extra early wicket threat.' },
+        SPIN_CHOKEHOLD: { id: 'SPIN_CHOKEHOLD', name: 'The Spin Chokehold', type: 'bowling', trigger: '2+ CHOKE_ARTIST bowlers operating in Overs 7–15.', effect: 'Two consecutive overs under 6 runs apply a Squeeze debuff raising rash-shot wicket risk.' },
+        DEATH_LOCK: { id: 'DEATH_LOCK', name: 'Death Lock', type: 'bowling', trigger: 'DEATH_SPECIALIST + PARTNERSHIP_BREAKER bowling in Overs 16–20.', effect: 'Neutralizes batting Death Finisher surge and suppresses sixes in the final 4 overs.' },
+      },
+    };
+
+    let catalog = FALLBACK_CATALOG;
+    let activeFilter = 'all';
+
+    function renderTraitsAndSynergies() {
+      const q = (document.getElementById('htpTraitSearch')?.value || '').trim().toLowerCase();
+
+      const batList = Object.values(catalog.battingTraits || {}).filter(t => {
+        if (!q) return true;
+        return `${t.name} ${t.id} ${t.upside} ${t.counter}`.toLowerCase().includes(q);
+      });
+      const bowlList = Object.values(catalog.bowlingTraits || {}).filter(t => {
+        if (!q) return true;
+        return `${t.name} ${t.id} ${t.upside} ${t.counter}`.toLowerCase().includes(q);
+      });
+      const synList = Object.values(catalog.synergies || {}).filter(s => {
+        if (!q) return true;
+        return `${s.name} ${s.id} ${s.type} ${s.trigger} ${s.effect}`.toLowerCase().includes(q);
+      });
+
+      const showBat = (activeFilter === 'all' || activeFilter === 'batting') && batList.length > 0;
+      const showBowl = (activeFilter === 'all' || activeFilter === 'bowling') && bowlList.length > 0;
+      const showSyn = (activeFilter === 'all' || activeFilter === 'synergy') && synList.length > 0;
+
+      document.getElementById('htpBattingTraitsGroup').style.display = showBat ? 'block' : 'none';
+      document.getElementById('htpBowlingTraitsGroup').style.display = showBowl ? 'block' : 'none';
+      document.getElementById('htpSynergiesGroup').style.display = showSyn ? 'block' : 'none';
+
+      document.getElementById('htpBattingTraitsGrid').innerHTML = batList.map(t => `
+        <div class="htp-trait-card">
+          <div class="htp-trait-top">
+            <span class="trait-pill">${t.name}</span>
+            <span class="htp-type-chip bat">BATTING</span>
+          </div>
+          <div class="htp-trait-up"><strong>▲ Upside:</strong> ${t.upside}</div>
+          <div class="htp-trait-down"><strong>▼ Counter:</strong> ${t.counter}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('htpBowlingTraitsGrid').innerHTML = bowlList.map(t => `
+        <div class="htp-trait-card">
+          <div class="htp-trait-top">
+            <span class="trait-pill bowl">${t.name}</span>
+            <span class="htp-type-chip bowl">BOWLING</span>
+          </div>
+          <div class="htp-trait-up"><strong>▲ Upside:</strong> ${t.upside}</div>
+          <div class="htp-trait-down"><strong>▼ Counter:</strong> ${t.counter}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('htpSynergiesGrid').innerHTML = synList.map(s => {
+        const isAnti = s.type === 'anti_synergy';
+        const typeLabel = isAnti ? 'ANTI-SYNERGY' : `${String(s.type || '').toUpperCase()} SYNERGY`;
+        return `
+          <div class="htp-trait-card ${isAnti ? 'anti' : 'syn'}">
+            <div class="htp-trait-top">
+              <span class="trait-pill ${isAnti ? 'anti' : 'synergy'}">${isAnti ? '⚠️ ' : '🔥 '}${s.name}</span>
+              <span class="htp-type-chip ${isAnti ? 'anti' : 'syn'}">${typeLabel}</span>
+            </div>
+            <div class="htp-trait-trigger"><strong>Trigger:</strong> ${s.trigger}</div>
+            <div class="${isAnti ? 'htp-trait-down' : 'htp-trait-up'}"><strong>${isAnti ? '▼ Penalty:' : '▲ Effect:'}</strong> ${s.effect}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#htpTraitTabs [data-trait-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#htpTraitTabs [data-trait-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.traitFilter;
+        renderTraitsAndSynergies();
+      });
+    });
+
+    document.getElementById('htpTraitSearch')?.addEventListener('input', renderTraitsAndSynergies);
+
+    renderTraitsAndSynergies();
+    fetch('/api/traits')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.battingTraits) {
+          catalog = data;
+          renderTraitsAndSynergies();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

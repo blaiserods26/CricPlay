@@ -23,6 +23,7 @@
         </div>
       </div>
       <div class="header-right">
+        <a href="/how-to-play" class="btn btn-secondary btn-small how-to-play-link" id="btnHowToPlayHeader" style="text-decoration:none;" title="Game rules, stats & traits guide">📖 How to Play</a>
         <button class="btn btn-secondary btn-small" id="btnToggleSfx" title="Toggle Sound Effects">🔊 SFX</button>
         <span class="room-badge" id="roomBadge" style="display:none;">Room: <strong id="roomCodeDisplay"></strong></span>
         <span class="player-badge" id="playerBadge" style="display:none;"></span>
@@ -49,6 +50,7 @@
     </div>
     <nav class="mobile-drawer-links">
       <button class="drawer-link" id="drawerHomeBtn">🏠 Home / Landing</button>
+      <a href="/how-to-play" class="drawer-link how-to-play-link" id="drawerHowToPlayBtn" style="text-decoration:none;">📖 How to Play &amp; Stats Guide</a>
       <button class="drawer-link" id="drawerSfxBtn">🔊 Toggle Sound Effects</button>
       <button class="drawer-link" id="drawerHubBtn" style="display:none;">📊 Jump to Points Table &amp; Hub</button>
     </nav>
@@ -89,6 +91,9 @@
               <input type="text" id="joinCode" placeholder="e.g. ABC123" maxlength="6" style="text-transform:uppercase;" />
             </div>
             <button class="btn btn-primary" id="btnJoinRoom">Join</button>
+          </div>
+          <div style="margin-top:16px;">
+            <a href="/how-to-play" class="btn btn-ghost how-to-play-link" id="btnHowToPlayLanding" style="width:100%;justify-content:center;text-decoration:none;">📖 How to Play — Rules, Stats &amp; Traits Guide</a>
           </div>
         </div>
       </div>
