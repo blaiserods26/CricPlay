@@ -48,11 +48,13 @@ const {
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
-app.use(express.static('public'));
 
-app.get('/how-to-play', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'how-to-play.html'));
-});
+// Serve React Vite production bundle when built, with fallback to legacy public/
+const CLIENT_DIST = path.join(__dirname, 'client', 'dist');
+if (fs.existsSync(CLIENT_DIST)) {
+  app.use(express.static(CLIENT_DIST));
+}
+app.use(express.static('public'));
 
 const DEFAULT_SQUADS_PATH = path.join(__dirname, 'data', 'squads.json');
 app.get('/api/default-squads', (req, res) => {
@@ -223,8 +225,6 @@ function finishAuctionAndMoveToSquadBuild(code) {
   const room = roomStore.getRoom(code);
   if (!room || !room.auction) return;
   clearAuctionTimer(room);
-  room.isPaused = false;
-  room.pausedBy = null;
   for (const t of Object.values(room.auction.teams)) {
     room.teams[t.name] = t.roster.map(p => p.name);
     const ownerToken = room.teamOwners[t.name];
@@ -236,10 +236,7 @@ function finishAuctionAndMoveToSquadBuild(code) {
   }
   room.phase = 'squad-build';
   roomStore.saveRoom(code);
-  io.to(code).emit('auction:complete', {
-    teams: room.auction.teams,
-    reason: room.auction.completionReason || 'completed',
-  });
+  io.to(code).emit('auction:complete', { teams: room.auction.teams });
   for (const pdata of Object.values(room.players)) {
     if (pdata.isAI || !pdata.socketId) continue;
     const squadNames = room.teams[pdata.team] || [];
@@ -494,7 +491,7 @@ io.on('connection', (socket) => {
     }
   });
 
-  // AUCTION COLLECTIVE SKIP / READY TO FINISH (once all teams hit 15+ players or lack funds to bid)
+  // AUCTION READY TO FINISH (once all teams hit minSquad)
   socket.on('auction:ready-finish', () => {
     const code = socket.roomCode;
     const room = roomStore.getRoom(code);
@@ -506,13 +503,6 @@ io.on('connection', (socket) => {
     if (res.allReady) {
       finishAuctionAndMoveToSquadBuild(code);
     } else {
-      io.to(code).emit('auction:skip-vote', {
-        teamId: pdata.team,
-        playerName: pdata.name,
-        voted: res.voted,
-        readyCount: res.readyTeamIds.length,
-        humanCount: res.humanCount,
-      });
       emitAuctionState(code);
     }
   });
