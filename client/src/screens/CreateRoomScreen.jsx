@@ -56,7 +56,7 @@ export function CreateRoomScreen() {
         config: buildConfig(),
       });
     } catch {
-      toast('Failed to load IPL 2026 squads', 'error');
+      toast('Failed to load IPL 2027 squads', 'error');
     }
   };
 
@@ -181,8 +181,8 @@ export function CreateRoomScreen() {
 
         <div className="mode-card">
           <div className="mode-icon">🏏</div>
-          <h3>Prebuilt IPL 2026 Teams</h3>
-          <p className="section-desc">Jump straight into team selection and match day using all 10 official IPL 2026 squads.</p>
+          <h3>Prebuilt IPL 2027 Teams</h3>
+          <p className="section-desc">Jump straight into team selection and match day using all 10 official IPL 2027 squads.</p>
           <button className="btn btn-secondary" onClick={handleModePrebuilt}>Use Prebuilt Squads →</button>
         </div>
 

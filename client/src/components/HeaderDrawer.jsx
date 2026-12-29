@@ -19,6 +19,8 @@ export function HeaderDrawer() {
     if (sidebar) sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const initials = (playerName || 'CP').trim().slice(0, 2).toUpperCase();
+
   return (
     <>
       <header className="header">
@@ -33,14 +35,22 @@ export function HeaderDrawer() {
               ☰
             </button>
             <div className="logo" onClick={() => setScreen('landing')}>
-              <div className="logo-icon">🏏</div>
+              <div className="logo-icon">🏆</div>
               <div className="logo-text">
                 <h1>CricPlay</h1>
-                <span className="logo-subtitle">Multiplayer Cricket Simulator</span>
+                <span className="logo-subtitle">IPL 2026 · Multiplayer Engine</span>
               </div>
             </div>
           </div>
+
           <div className="header-right">
+            <a
+              href="/how-to-play"
+              className="btn btn-secondary btn-small header-htp-link"
+              style={{ textDecoration: 'none' }}
+            >
+              📖 How to Play
+            </a>
             <button
               className="btn btn-secondary btn-small"
               id="btnToggleSfx"
@@ -54,7 +64,12 @@ export function HeaderDrawer() {
                 Room: <strong>{roomCode}</strong>
               </span>
             )}
-            {playerName && roomCode && <span className="player-badge">{playerName}</span>}
+            {playerName && (
+              <span className="player-avatar-pill" title={playerName}>
+                {initials}
+                <span className="avatar-online-dot" />
+              </span>
+            )}
           </div>
         </div>
       </header>
@@ -65,7 +80,7 @@ export function HeaderDrawer() {
       />
       <aside className={`mobile-drawer ${drawerOpen ? 'open' : ''}`} aria-label="Mobile Navigation">
         <div className="mobile-drawer-head">
-          <strong>🏏 CricPlay Menu</strong>
+          <strong>🏆 CricPlay Menu</strong>
           <button className="btn-icon" aria-label="Close navigation menu" onClick={() => setDrawerOpen(false)}>
             ✕
           </button>
@@ -88,6 +103,9 @@ export function HeaderDrawer() {
           <button className="drawer-link" onClick={() => { setDrawerOpen(false); setScreen('landing'); }}>
             🏠 Home / Landing
           </button>
+          <a className="drawer-link" href="/how-to-play" style={{ textDecoration: 'none' }}>
+            📖 How to Play Guide
+          </a>
           <button className="drawer-link" onClick={() => setSfxEnabled(s => !s)}>
             {sfxEnabled ? '🔊 SFX Enabled (Mute)' : '🔇 SFX Muted (Unmute)'}
           </button>

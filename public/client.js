@@ -653,6 +653,6 @@ $('#btnDefaultTeams').onclick = async () => {
     socket.emit('create-room', { playerName: name, playerToken: myPlayerToken, geminiKey: '', teams: defaultSquads, mode: 'prebuilt', config: getRoomConfigFromUI() });
   } catch (e) {
     console.error(e);
-    toast('Failed to load IPL 2026 squads', 'error');
+    toast('Failed to load IPL 2027 squads', 'error');
   }
 };

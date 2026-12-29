@@ -347,7 +347,7 @@ export function MatchDayScreen() {
                     <div className="pill-wrap">
                       {(liveMatch.strikerDna?.traits || []).map(t => <TraitPill key={t} code={t} categoryHint="bat" />)}
                     </div>
-                    <StatBars statsObj={liveMatch.strikerDna?.stats?.bat} color="#ffb74d" />
+                    <StatBars statsObj={liveMatch.strikerDna?.stats?.bat} color="#38bdf8" />
                   </div>
                 )}
 

@@ -31,7 +31,7 @@ export function TeamSelectScreen() {
 
       <div className="team-cards">
         {list.map(t => {
-          const meta = teamMeta[t] || { short: t.substring(0, 3).toUpperCase(), ground: '', color: '#f59e0b' };
+          const meta = teamMeta[t] || { short: t.substring(0, 3).toUpperCase(), ground: '', color: '#38bdf8' };
           const owner = takenTeams[t];
           const isMine = myTeam === t;
           const isTaken = Boolean(owner) && !isMine;

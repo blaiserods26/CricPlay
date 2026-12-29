@@ -1013,3 +1013,1103 @@ button:disabled, input:disabled, select:disabled {
   .htp-search { width: 100%; }
   #btnHowToPlayHeader { display: none; }
 }
+
+/* ==========================================================================
+   MIDNIGHT BLACK + ELECTRIC STADIUM BLUE + CRISP WHITE THEME OVERHAUL
+   ========================================================================== */
+:root {
+  --bg: #050810;                        /* Deep obsidian midnight black */
+  --bg2: #0b1220;                       /* Dark navy-black surface */
+  --bg3: #0f1a2e;                       /* Elevated slate-blue card */
+  --bg3h: #162542;                      /* Hover slate-blue */
+  --border: rgba(56, 189, 248, 0.16);   /* Crisp ice-blue border */
+  --border-strong: rgba(96, 165, 250, 0.36);
+  --text: #ffffff;                      /* Pure high-contrast white */
+  --text1: #ffffff;
+  --text2: #cbd5e1;                     /* Bright cool silver */
+  --text3: #8aa0bd;                     /* WCAG AA muted slate-blue */
+  --accent: #38bdf8;                    /* Electric Stadium Sky Blue */
+  --accent-deep: #2563eb;               /* Royal Cobalt Blue */
+  --accent-g: rgba(56, 189, 248, 0.28);
+  --accent2: #60a5fa;
+  --accent-ink: #030712;
+  --green: #22c55e;
+  --red: #ef4444;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(37, 99, 235, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 88% 12%, rgba(56, 189, 248, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+.header {
+  background: rgba(5, 8, 16, 0.86);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.logo h1 {
+  background: linear-gradient(135deg, #ffffff 10%, #38bdf8 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section {
+  background: rgba(11, 18, 32, 0.86);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.38);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3b82f6, #38bdf8);
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: var(--bg3);
+  color: #ffffff;
+  border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg3h);
+  border-color: var(--accent);
+}
+
+.step-badge {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #ffffff;
+}
+
+.accent-text {
+  background: linear-gradient(135deg, #ffffff 0%, #38bdf8 55%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hub-tab.active, .sc-tab.active, .speed-btn.active, .tactic-btn.active {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  border-color: #38bdf8;
+}
+
+.win-prob-bar.batting-team-bar {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+.win-prob-bar.bowling-team-bar {
+  background: linear-gradient(90deg, #e2e8f0, #94a3b8);
+}
+#winProbBattingText { color: #38bdf8; }
+#winProbBowlingText { color: #ffffff; }
+
+.va-scorebug {
+  background: linear-gradient(135deg, rgba(15, 26, 46, 0.96), rgba(5, 8, 16, 0.96));
+  border-color: var(--border-strong);
+}
+
+.auction-clock {
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.lot-set-badge {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.quick-decision-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(56, 189, 248, 0.16));
+  border-color: #38bdf8;
+}
+.qd-timer {
+  background: #38bdf8;
+  color: #030712;
+}
+
+.milestone-banner {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.25));
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   ANIMATED CRICKET & AUCTION HOME PAGE HERO
+   ========================================================================== */
+.home-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(1.25rem, 2.8vw, 2.75rem);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.18), transparent 48%),
+    radial-gradient(circle at 82% 8%, rgba(37, 99, 235, 0.22), transparent 50%),
+    linear-gradient(180deg, rgba(11, 18, 32, 0.92), rgba(5, 8, 16, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Sweeping Stadium Floodlight Beams */
+.stadium-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.beam {
+  position: absolute;
+  top: -25%;
+  width: 38%;
+  height: 145%;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.04) 55%, transparent 85%);
+  filter: blur(18px);
+  transform-origin: top center;
+}
+.beam-left {
+  left: -4%;
+  animation: sweepLeft 9s ease-in-out infinite alternate;
+}
+.beam-right {
+  right: -4%;
+  animation: sweepRight 11s ease-in-out infinite alternate;
+}
+@keyframes sweepLeft {
+  0% { transform: rotate(-16deg) scaleX(0.95); opacity: 0.55; }
+  100% { transform: rotate(8deg) scaleX(1.1); opacity: 0.9; }
+}
+@keyframes sweepRight {
+  0% { transform: rotate(18deg) scaleX(0.95); opacity: 0.5; }
+  100% { transform: rotate(-10deg) scaleX(1.1); opacity: 0.85; }
+}
+
+.home-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+
+.home-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.live-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+
+.home-headline {
+  font-size: clamp(2rem, 1.45rem + 2.4vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.home-sub {
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+  color: var(--text2);
+  max-width: 52ch;
+}
+
+.home-play-card {
+  margin-top: 6px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(5, 8, 16, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  backdrop-filter: blur(12px);
+}
+
+.home-resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+/* Right Column: Animated Cricket & Auction Showcase */
+.home-showcase {
+  display: grid;
+  gap: 14px;
+}
+
+.anim-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, rgba(15, 26, 46, 0.9), rgba(7, 12, 24, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+.anim-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.anim-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+/* 1. Cricket Pitch & Six-Hit Arc Animation */
+.cricket-anim-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.six-arc-path {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: drawSixArc 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes drawSixArc {
+  0%, 15% { stroke-dashoffset: 280; opacity: 0.2; }
+  55%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -280; opacity: 0; }
+}
+.ball-flight {
+  offset-path: path('M 52 108 Q 165 8 288 44');
+  animation: flyBall 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes flyBall {
+  0%, 14% { offset-distance: 0%; transform: scale(0.85); opacity: 0; }
+  18% { opacity: 1; }
+  62% { offset-distance: 100%; transform: scale(1.15); opacity: 1; }
+  85%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.six-burst {
+  transform-origin: 288px 44px;
+  animation: burstPop 3.6s ease-out infinite;
+}
+@keyframes burstPop {
+  0%, 54% { opacity: 0; transform: scale(0.4); }
+  64% { opacity: 1; transform: scale(1.15); }
+  82% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+.bat-swing {
+  transform-origin: 54px 104px;
+  animation: swingBat 3.6s ease-in-out infinite;
+}
+@keyframes swingBat {
+  0%, 8% { transform: rotate(24deg); }
+  18% { transform: rotate(-34deg); }
+  36%, 100% { transform: rotate(12deg); }
+}
+
+/* 2. Live Auction Gavel Strike & Bidding Ticker Animation */
+.auction-ticker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gavel-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.gavel-svg {
+  transform-origin: 34px 36px;
+  animation: gavelStrike 2.8s ease-in-out infinite;
+}
+@keyframes gavelStrike {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  68% { transform: rotate(-28deg); }
+  78% { transform: rotate(14deg); }
+  86% { transform: rotate(-6deg); }
+}
+.sold-stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #38bdf8;
+  animation: soldPulse 2.8s ease-in-out infinite;
+}
+@keyframes soldPulse {
+  0%, 66% { opacity: 0.45; transform: scale(0.94); }
+  78%, 92% { opacity: 1; transform: scale(1.06); box-shadow: 0 0 18px rgba(56, 189, 248, 0.55); }
+  100% { opacity: 0.45; transform: scale(0.94); }
+}
+.bid-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.bid-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #ffffff);
+  animation: bidCharge 2.8s ease-in-out infinite;
+}
+@keyframes bidCharge {
+  0% { width: 18%; }
+  65% { width: 92%; }
+  80%, 100% { width: 100%; }
+}
+
+/* Feature Strip */
+.home-features {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.home-feat-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 26, 46, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  transition: transform var(--tr), border-color var(--tr);
+}
+.home-feat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.48);
+}
+.home-feat-card h4 {
+  font-size: 0.94rem;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+.home-feat-card p {
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .home-features { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .home-resume-banner { flex-direction: column; align-items: stretch; text-align: center; }
+}
+/* Right Column: Side-by-Side Auction Hammer (Left) + Batsman High Hit (Right) */
+.home-showcase.dual-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.stage-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 4px 0 10px;
+}
+.auction-mini-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* LEFT ANIMATION: Auction Hammer Swinging Down onto Paddle / Sound Block */
+.hammer-arm {
+  transform-origin: 168px 106px;
+  animation: hammerSmash 2.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+@keyframes hammerSmash {
+  0%, 35% { transform: rotate(22deg); }
+  58% { transform: rotate(34deg); }
+  70% { transform: rotate(-28deg); }
+  76% { transform: rotate(-16deg); }
+  84% { transform: rotate(-28deg); }
+  100% { transform: rotate(22deg); }
+}
+.paddle-shake {
+  transform-origin: 68px 110px;
+  animation: paddleRecoil 2.8s ease-out infinite;
+}
+@keyframes paddleRecoil {
+  0%, 68% { transform: translateY(0) scale(1); }
+  71% { transform: translateY(2.5px) scale(0.97, 0.94); }
+  76% { transform: translateY(0) scale(1.02); }
+  85% { transform: translateY(2px) scale(0.98, 0.96); }
+  92%, 100% { transform: translateY(0) scale(1); }
+}
+.hammer-impact {
+  transform-origin: 72px 100px;
+  animation: impactShock 2.8s ease-out infinite;
+}
+@keyframes impactShock {
+  0%, 67% { opacity: 0; transform: scale(0.35); }
+  71% { opacity: 1; transform: scale(1.08); }
+  80% { opacity: 0; transform: scale(1.45); }
+  84% { opacity: 0.9; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1.4); }
+}
+
+/* RIGHT ANIMATION: Ball Bowled -> Pitch Bounce -> Bat Smash -> High SIX! (4.0s synced loop) */
+.bowl-delivery-trail {
+  animation: showDeliveryTrail 4s ease-out infinite;
+}
+@keyframes showDeliveryTrail {
+  0% { opacity: 0; }
+  8%, 30% { opacity: 0.85; }
+  42%, 100% { opacity: 0; }
+}
+.bowled-ball-flight {
+  offset-path: path('M 206 78 Q 168 100 132 120 Q 106 106 78 92');
+  animation: bowlIncoming 4s linear infinite;
+}
+@keyframes bowlIncoming {
+  0% { offset-distance: 0%; opacity: 0; transform: scale(0.85); }
+  4% { opacity: 1; }
+  27% { offset-distance: 100%; opacity: 1; transform: scale(1); }
+  29%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.pitch-bounce-ring {
+  transform-origin: 132px 120px;
+  animation: pitchBounce 4s ease-out infinite;
+}
+@keyframes pitchBounce {
+  0%, 14% { opacity: 0; transform: scale(0.4); }
+  18% { opacity: 1; transform: scale(1.1); }
+  28%, 100% { opacity: 0; transform: scale(1.65); }
+}
+.batsman-bat-swing {
+  transform-origin: 59px 84px;
+  animation: batsmanFollowThrough 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes batsmanFollowThrough {
+  0%, 18% { transform: rotate(36deg); }
+  24% { transform: rotate(48deg); }
+  32% { transform: rotate(-58deg); }
+  54% { transform: rotate(-48deg); }
+  82%, 100% { transform: rotate(36deg); }
+}
+.bat-impact-flash {
+  transform-origin: 78px 92px;
+  animation: batCrack 4s ease-out infinite;
+}
+@keyframes batCrack {
+  0%, 26% { opacity: 0; transform: scale(0.3); }
+  29% { opacity: 1; transform: scale(1.2); }
+  38%, 100% { opacity: 0; transform: scale(1.55); }
+}
+.high-six-arc {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: drawHighArc 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes drawHighArc {
+  0%, 28% { stroke-dashoffset: 240; opacity: 0.1; }
+  66%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -240; opacity: 0; }
+}
+.high-ball-flight {
+  offset-path: path('M 78 92 Q 130 -6 196 34');
+  animation: flyHighBall 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes flyHighBall {
+  0%, 27% { offset-distance: 0%; transform: scale(0.9); opacity: 0; }
+  29% { opacity: 1; }
+  68% { offset-distance: 100%; transform: scale(1.15); opacity: 1; }
+  88%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.high-six-burst {
+  transform-origin: 192px 34px;
+  animation: highBurstPop 4s ease-out infinite;
+}
+@keyframes highBurstPop {
+  0%, 62% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.18); }
+  86% { opacity: 0.95; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+@media (max-width: 1120px) {
+  .home-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .home-showcase.dual-stage { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hammer-arm, .paddle-shake, .hammer-impact, .bowl-delivery-trail, .bowled-ball-flight, .pitch-bounce-ring, .batsman-bat-swing, .bat-impact-flash, .high-six-arc, .high-ball-flight, .high-six-burst,
+  .vb-gavel-arm, .vb-podium-ring, .vb-bowl-ball, .vb-six-streak, .vb-six-ball-fly, .vb-six-word, .vb-celebrate-arms, .vb-play-card {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   VARIANT B: CINEMATIC WIDESCREEN ARENA HOME PAGE + HEADER AVATAR
+   ========================================================================== */
+.player-avatar-pill {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--bg3);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.avatar-online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #050810;
+}
+
+.vb-home-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(1.25rem, 2.8vw, 2.4rem);
+  background:
+    radial-gradient(ellipse 75% 50% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(56, 189, 248, 0.18), transparent 55%),
+    linear-gradient(180deg, rgba(9, 17, 34, 0.94), rgba(3, 7, 18, 0.98));
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+}
+.vb-backdrop-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(100%, 920px);
+  height: auto;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.vb-hero-banner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+.vb-hero-h1 {
+  font-size: clamp(2.1rem, 1.4rem + 2.7vw, 3.55rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.vb-dom-word {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.vb-dom-word::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 6%;
+  bottom: -4px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #2563eb, transparent);
+}
+.vb-hero-sub {
+  color: var(--text2);
+  font-size: clamp(0.92rem, 0.88rem + 0.22vw, 1.05rem);
+  max-width: 56ch;
+  margin: 0 auto 14px;
+}
+.vb-banner-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vb-htp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 180ms ease;
+}
+.vb-htp-pill:hover {
+  background: rgba(37, 99, 235, 0.34);
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.vb-arena-3col {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.vb-play-card {
+  border-radius: 20px;
+  padding: 20px;
+  background: linear-gradient(160deg, rgba(11, 21, 42, 0.94), rgba(5, 10, 22, 0.97));
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: vbBorderGlow 4.5s ease-in-out infinite alternate;
+}
+@keyframes vbBorderGlow {
+  0% { box-shadow: 0 0 22px rgba(37, 99, 235, 0.25), inset 0 0 18px rgba(56, 189, 248, 0.06); }
+  100% { box-shadow: 0 0 36px rgba(56, 189, 248, 0.38), inset 0 0 26px rgba(56, 189, 248, 0.12); }
+}
+.vb-resume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  flex-wrap: wrap;
+}
+.vb-saved-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #4ade80;
+  margin-bottom: 3px;
+}
+.vb-pulse-green {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulseDot 1.6s infinite;
+}
+.vb-room-id-txt {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.vb-input-pencil {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  pointer-events: none;
+}
+.vb-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.vb-cta-row .btn { width: 100%; justify-content: center; }
+
+.vb-showcase-card {
+  border-radius: 18px;
+  padding: 16px;
+  background: linear-gradient(165deg, rgba(11, 21, 42, 0.9), rgba(4, 9, 20, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vb-sc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vb-sc-title { font-size: 0.94rem; font-weight: 700; color: #ffffff; }
+.vb-pill-live {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  color: #4ade80;
+}
+.vb-pill-progress {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #ffffff;
+}
+.vb-role-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.28);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+  font-weight: 700;
+}
+.vb-card-svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+/* Auction Gavel on Podium Keyframes */
+.vb-gavel-arm {
+  transform-origin: 188px 118px;
+  animation: vbGavelSmash 2.8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+@keyframes vbGavelSmash {
+  0%, 35% { transform: rotate(22deg); }
+  56% { transform: rotate(34deg); }
+  68% { transform: rotate(-22deg); }
+  74% { transform: rotate(-10deg); }
+  82% { transform: rotate(-22deg); }
+  100% { transform: rotate(22deg); }
+}
+.vb-podium-ring {
+  transform-origin: 118px 108px;
+  animation: vbPodiumPulse 2.8s ease-out infinite;
+}
+@keyframes vbPodiumPulse {
+  0%, 65% { opacity: 0.25; transform: scale(0.92); }
+  70% { opacity: 1; transform: scale(1.12); }
+  80% { opacity: 0.35; transform: scale(1.25); }
+  84% { opacity: 0.95; transform: scale(1.08); }
+  100% { opacity: 0.25; transform: scale(0.92); }
+}
+
+/* Live Match Bowled Ball -> SIX! Keyframes */
+.vb-bowl-ball {
+  offset-path: path('M 225 95 Q 178 118 142 128 Q 118 114 96 104');
+  animation: vbBowlIn 3.8s linear infinite;
+}
+@keyframes vbBowlIn {
+  0% { offset-distance: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  28% { offset-distance: 100%; opacity: 1; }
+  31%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.vb-six-streak {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: vbDrawStreak 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes vbDrawStreak {
+  0%, 28% { stroke-dashoffset: 220; opacity: 0; }
+  62%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -220; opacity: 0; }
+}
+.vb-six-ball-fly {
+  offset-path: path('M 96 104 Q 134 26 210 22');
+  animation: vbFlySix 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes vbFlySix {
+  0%, 28% { offset-distance: 0%; opacity: 0; }
+  31% { opacity: 1; }
+  66% { offset-distance: 100%; opacity: 1; }
+  86%, 100% { offset-distance: 100%; opacity: 0; }
+}
+.vb-six-word {
+  transform-origin: 150px 44px;
+  filter: drop-shadow(0 0 12px #38bdf8);
+  animation: vbSixPop 3.8s ease-out infinite;
+}
+@keyframes vbSixPop {
+  0%, 48% { opacity: 0; transform: scale(0.6) skewX(-10deg); }
+  58%, 84% { opacity: 1; transform: scale(1.06) skewX(-10deg); }
+  100% { opacity: 0; transform: scale(0.95) skewX(-10deg); }
+}
+.vb-celebrate-arms {
+  transform-origin: 112px 118px;
+  animation: vbCheerLift 3.8s ease-in-out infinite;
+}
+@keyframes vbCheerLift {
+  0%, 34% { transform: scaleY(0.96); }
+  50%, 80% { transform: scaleY(1.04) translateY(-2px); }
+  100% { transform: scaleY(0.96); }
+}
+
+/* Bottom Unified Feature Bar */
+.vb-bottom-bar {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+  border-radius: 18px;
+  padding: 18px 22px;
+  background: linear-gradient(90deg, rgba(9, 17, 34, 0.92), rgba(15, 26, 46, 0.85));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 18px;
+  align-items: center;
+}
+.vb-bb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-right: 16px;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+}
+.vb-bb-item:nth-child(3) { border-right: none; }
+.vb-bb-icon {
+  font-size: 1.45rem;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  flex-shrink: 0;
+}
+.vb-bb-item h4 { font-size: 0.92rem; color: #ffffff; margin: 0 0 3px; }
+.vb-bb-item p { font-size: 0.78rem; color: var(--text2); margin: 0; line-height: 1.45; }
+.vb-pro-script {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.75rem, 2.2vw, 2.3rem);
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  padding: 0 8px;
+  transform: rotate(-4deg);
+}
+.vb-pro-script::after {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 82%;
+  margin: -4px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #2563eb);
+}
+
+@media (max-width: 1080px) {
+  .vb-arena-3col { grid-template-columns: 1fr; }
+  .vb-bottom-bar { grid-template-columns: 1fr 1fr; }
+  .vb-bb-item { border-right: none; padding-right: 0; }
+}
+@media (max-width: 768px) {
+  .header-htp-link { display: none; }
+  .vb-cta-row, .vb-bottom-bar { grid-template-columns: 1fr; }
+  .vb-pro-script { text-align: center; }
+}
+
+/* ==========================================================================
+   UNIFIED NIGHT STADIUM BROADCAST DESIGN ACROSS ALL PAGES
+   (Create Room, Lobby, Team Select, Auction, Squad Build, Match Day, How to Play)
+   ========================================================================== */
+.section,
+.toss-card,
+.break-card,
+.result-card,
+.trophy-card {
+  background: linear-gradient(165deg, rgba(11, 21, 42, 0.92), rgba(4, 9, 20, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(125, 211, 252, 0.08);
+}
+
+.section-header h2,
+.toss-card h2,
+.break-card h2,
+.result-card h2,
+.trophy-card h2,
+.auction-header-bar h2,
+.manual-builder-header h3 {
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+/* Cards & Panels across Create, Lobby, Team Select, Auction, Squad Build & Match */
+.room-config-panel,
+.mode-card,
+.manual-builder,
+.lobby-code-card,
+.player-card,
+.team-card,
+.auction-lot-card,
+.auction-intel-panel,
+.va-card,
+.sidebar-section,
+.captaincy-top-bar,
+.win-probability-container,
+.commentary-feed,
+.htp-trait-card,
+.htp-metric,
+.htp-nav {
+  background: linear-gradient(165deg, rgba(11, 21, 42, 0.9), rgba(5, 10, 22, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.mode-card,
+.team-card,
+.sb-scout-card,
+.htp-trait-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.mode-card:hover,
+.team-card:hover,
+.sb-scout-card:hover {
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.24);
+}
+.team-card.selected {
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+/* Lobby Room Code & Badges */
+.code-display {
+  color: #38bdf8;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
+}
+.room-badge {
+  background: rgba(15, 26, 46, 0.9);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #cbd5e1;
+}
+.room-badge strong { color: #38bdf8; }
+
+/* Replace remaining amber/orange accents with Electric Blue + Crisp White */
+.lineup-slot.filled .slot-number {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #ffffff;
+}
+.toss-result,
+.potm-badge,
+.synergy-preview-badge,
+.synergy-live-badge,
+.trait-pill.synergy,
+.htp-hero-badge,
+.htp-type-chip,
+.htp-pitch.flat,
+.htp-footer-cta {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+.dna-score.gold,
+.paused-badge,
+.an-warn,
+.cpill.warn,
+.reaction-feed,
+.over-num,
+.innings-label,
+.pts-table tr:first-child td {
+  color: #38bdf8;
+}
+.cpill.warn {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(37, 99, 235, 0.18);
+}
+.ball.six {
+  background: rgba(37, 99, 235, 0.32);
+  color: #ffffff;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+.ball.four {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.48);
+}
+.ball-comm-row.is-boundary {
+  background: rgba(37, 99, 235, 0.14);
+}
+.sched-item.current {
+  background: rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.auction-team-row.mine,
+.manual-team-box.active,
+.sb-scout-card.in-xi {
+  border-color: #38bdf8;
+  background: rgba(37, 99, 235, 0.14);
+}
+.role-tag.WK {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+.winner-name {
+  background: linear-gradient(135deg, #ffffff, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.htp-nav-pill {
+  background: rgba(15, 26, 46, 0.85);
+  border-color: rgba(56, 189, 248, 0.24);
+  color: #cbd5e1;
+}
+.htp-nav-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.25);
+}

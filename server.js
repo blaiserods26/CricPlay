@@ -62,7 +62,7 @@ app.get('/api/default-squads', (req, res) => {
     const squads = JSON.parse(fs.readFileSync(DEFAULT_SQUADS_PATH, 'utf8'));
     res.json(squads);
   } catch (err) {
-    res.status(500).json({ error: 'Failed to load IPL 2026 squads' });
+    res.status(500).json({ error: 'Failed to load IPL 2027 squads' });
   }
 });
 

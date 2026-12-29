@@ -54,7 +54,7 @@ export function FieldPitchSvgs({ fieldPreset = 'RING', wagonShots = [], pitchPoi
             const dist = s.runs === 6 ? r : s.runs === 4 ? r * 0.92 : s.runs >= 2 ? r * 0.65 : r * 0.42;
             const x2 = cx + Math.cos(rad) * dist;
             const y2 = cy + Math.sin(rad) * dist;
-            const col = s.wicket ? '#ff4d4f' : s.runs === 6 ? '#ffb74d' : s.runs === 4 ? '#4fc3f7' : '#a5d6a7';
+            const col = s.wicket ? '#ef4444' : s.runs === 6 ? '#38bdf8' : s.runs === 4 ? '#60a5fa' : '#e2e8f0';
             return (
               <line key={idx} x1={cx} y1={cy} x2={x2.toFixed(1)} y2={y2.toFixed(1)} stroke={col} strokeWidth={s.runs >= 4 ? 2.2 : 1.2} opacity="0.85" />
             );

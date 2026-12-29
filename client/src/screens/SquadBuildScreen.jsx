@@ -21,10 +21,10 @@ function computeXiSynergies(list) {
 function MiniScoutBars({ dna }) {
   const showBowl = dna.role === 'BOWL';
   const src = showBowl
-    ? [['WKT', dna.stats.bowl.wkt, '#ce93d8'], ['ECN', dna.stats.bowl.ecn, '#ce93d8'], ['DTH', dna.stats.bowl.dth, '#ce93d8'], ['VAR', dna.stats.bowl.var, '#ce93d8']]
+    ? [['WKT', dna.stats.bowl.wkt, '#60a5fa'], ['ECN', dna.stats.bowl.ecn, '#60a5fa'], ['DTH', dna.stats.bowl.dth, '#38bdf8'], ['VAR', dna.stats.bowl.var, '#38bdf8']]
     : dna.role === 'AR'
-      ? [['PWR', dna.stats.bat.pwr, '#ffb74d'], ['CON', dna.stats.bat.con, '#ffb74d'], ['WKT', dna.stats.bowl.wkt, '#ce93d8'], ['ECN', dna.stats.bowl.ecn, '#ce93d8']]
-      : [['PWR', dna.stats.bat.pwr, '#ffb74d'], ['CON', dna.stats.bat.con, '#ffb74d'], ['PLC', dna.stats.bat.plc, '#4fc3f7'], ['CLT', dna.stats.bat.clt, '#66bb6a']];
+      ? [['PWR', dna.stats.bat.pwr, '#38bdf8'], ['CON', dna.stats.bat.con, '#38bdf8'], ['WKT', dna.stats.bowl.wkt, '#60a5fa'], ['ECN', dna.stats.bowl.ecn, '#60a5fa']]
+      : [['PWR', dna.stats.bat.pwr, '#38bdf8'], ['CON', dna.stats.bat.con, '#38bdf8'], ['PLC', dna.stats.bat.plc, '#60a5fa'], ['CLT', dna.stats.bat.clt, '#22c55e']];
 
   return (
     <div className="sb-mini-bars">
